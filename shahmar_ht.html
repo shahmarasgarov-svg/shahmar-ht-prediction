@@ -1,0 +1,130 @@
+
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Şahmar | AI HT Prediction Center</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1424;color:#edf4ff;font-family:Arial,sans-serif}
+header{padding:22px;background:#13243b;border-bottom:1px solid #29415f}
+h1{margin:0;font-size:23px}
+header p{color:#9db0c9;margin-bottom:0}
+main{max-width:1200px;margin:auto;padding:22px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+nav a{padding:11px 15px;background:#172b44;color:#fff;text-decoration:none;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#14243a;border:1px solid #2a405b;padding:18px;border-radius:12px;margin-bottom:15px}
+.number{font-size:27px;font-weight:bold;color:#43d6b0;margin:8px 0}
+small{color:#9db0c9}
+h2{font-size:18px}
+button{background:#168b75;color:white;border:0;padding:11px 16px;border-radius:7px;cursor:pointer}
+input{padding:10px;background:#0b1729;color:white;border:1px solid #38506d;border-radius:7px}
+table{width:100%;border-collapse:collapse;margin-top:15px;font-size:13px}
+td,th{padding:11px;border-bottom:1px solid #2b405b;text-align:left}
+th{color:#8fa8c7}
+.status{color:#43d6b0}
+.note{background:#352e19;padding:12px;border-radius:8px;color:#f1d99b;font-size:13px}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:450px){main{padding:12px}h1{font-size:19px}.grid{gap:8px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>⚽ Şahmar | AI HT Prediction Center</h1>
+<p>İlk hissə futbol analizi · W8 əsas model · W7 ehtiyat model</p>
+</header>
+<main>
+<nav>
+<a href="#home">İdarə paneli</a>
+<a href="#matches">Oyunlar</a>
+<a href="#models">W8 / W7</a>
+<a href="#archive">HT Arxivi</a>
+<a href="#coupons">Kuponlar</a>
+</nav>
+
+<section id="home">
+<h2>Ümumi vəziyyət</h2>
+<div class="grid">
+<div class="card"><small>Tarixi oyun bazası</small><div class="number">5,258</div><small>Colab məlumat bazası</small></div>
+<div class="card"><small>Yeni HT nəticələri</small><div class="number">48 / 160</div><small>Toplanmış oyunlar</small></div>
+<div class="card"><small>Əsas model</small><div class="number">W8</div><small>HT proqnozu</small></div>
+<div class="card"><small>Ehtiyat model</small><div class="number">W7</div><small>Müqayisəli analiz</small></div>
+</div>
+</section>
+
+<section id="matches" class="card">
+<h2>Qarşıdakı oyunlar</h2>
+<p class="status">Oyun məlumatlarının qoşulması gözlənilir.</p>
+<table>
+<thead><tr><th>Liqa</th><th>Ev sahibi</th><th>Qonaq</th><th>W8</th><th>W7</th></tr></thead>
+<tbody><tr><td colspan="5">Hələ oyun məlumatı yoxdur.</td></tr></tbody>
+</table>
+</section>
+
+<section id="models" class="card">
+<h2>Model göstəriciləri</h2>
+<div class="grid">
+<div><small>W8 Accuracy</small><div class="number">45.26%</div></div>
+<div><small>W7 Accuracy</small><div class="number">44.68%</div></div>
+</div>
+<p class="note">Bunlar əvvəlki test nəticələridir. Gələcək proqnozlara zəmanət vermir.</p>
+</section>
+
+<section id="archive" class="card">
+<h2>HT nəticə arxivi</h2>
+<p>Colab-dan yüklədiyin recent_ht_progress.csv faylını seç.</p>
+<input type="file" id="csvFile" accept=".csv">
+<button onclick="loadCSV()">CSV yüklə</button>
+<p id="message" class="status"></p>
+<div style="overflow-x:auto">
+<table id="results">
+<thead><tr><th>Tarix</th><th>Ev sahibi</th><th>Qonaq</th><th>HT hesabı</th><th>Nəticə</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</section>
+
+<section id="coupons" class="card">
+<h2>HT Kupon generatoru</h2>
+<p>W8 və W7 proqnozları qoşulduqdan sonra aktivləşəcək.</p>
+</section>
+</main>
+
+<script>
+function loadCSV(){
+ const file=document.getElementById("csvFile").files[0];
+ if(!file){alert("Əvvəlcə CSV faylını seç!");return;}
+ const reader=new FileReader();
+ reader.onload=function(e){
+  const lines=e.target.result.replace(/^\uFEFF/,"").trim().split(/\r?\n/);
+  const headers=lines[0].split(",");
+  const index=name=>headers.indexOf(name);
+  const tbody=document.querySelector("#results tbody");
+  tbody.innerHTML="";
+  for(let i=1;i<lines.length;i++){
+   const cols=lines[i].split(",");
+   const values=[
+    cols[index("match_date")],
+    cols[index("home_team")],
+    cols[index("away_team")],
+    cols[index("ht_home")]+" - "+cols[index("ht_away")],
+    cols[index("ht_result")]
+   ];
+   const tr=document.createElement("tr");
+   values.forEach(value=>{
+    const td=document.createElement("td");
+    td.textContent=value;
+    tr.appendChild(td);
+   });
+   tbody.appendChild(tr);
+  }
+  document.getElementById("message").textContent="Yüklənmiş oyun sayı: "+(lines.length-1);
+ };
+ reader.readAsText(file,"UTF-8");
+}
+</script>
+</body>
+</html>
