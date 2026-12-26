@@ -1,0 +1,81 @@
+{
+  "model_version": "W7_W8_5994",
+  "dataset_rows": 5994,
+  "dataset_start": "2023-08-11",
+  "dataset_end": "2026-12-21",
+  "feature_columns": [
+    "home_last5_gf",
+    "home_last5_ga",
+    "home_last20_gf",
+    "home_last20_ga",
+    "home_last5_ht_gf",
+    "home_last5_ht_ga",
+    "home_last20_ht_gf",
+    "home_last20_ht_ga",
+    "home_venue_gf",
+    "home_venue_ga",
+    "home_venue_ht_gf",
+    "home_venue_ht_ga",
+    "away_last5_gf",
+    "away_last5_ga",
+    "away_last20_gf",
+    "away_last20_ga",
+    "away_last5_ht_gf",
+    "away_last5_ht_ga",
+    "away_last20_ht_gf",
+    "away_last20_ht_ga",
+    "away_venue_gf",
+    "away_venue_ga",
+    "away_venue_ht_gf",
+    "away_venue_ht_ga",
+    "league_france1",
+    "league_germany1",
+    "league_italy1",
+    "league_premier",
+    "league_spain1"
+  ],
+  "class_order": [
+    "1",
+    "X",
+    "2"
+  ],
+  "train_rows": 5350,
+  "test_rows": 644,
+  "train_last_date": "2026-08-30T00:00:00.000000000",
+  "test_first_date": "2026-08-31T00:00:00.000000000",
+  "test_last_date": "2026-12-21T00:00:00.000000000",
+  "metrics": [
+    {
+      "Model": "W7",
+      "Accuracy %": 42.08,
+      "Macro F1": 0.4142,
+      "Log Loss": 1.1248
+    },
+    {
+      "Model": "W8",
+      "Accuracy %": 43.01,
+      "Macro F1": 0.4228,
+      "Log Loss": 1.1296
+    }
+  ],
+  "weights": {
+    "W7": {
+      "1": 1.05,
+      "X": 0.9,
+      "2": 1.1
+    },
+    "W8": {
+      "1": 1.03,
+      "X": 0.92,
+      "2": 1.08
+    }
+  },
+  "parameters": {
+    "iterations": 206,
+    "depth": 6,
+    "learning_rate": 0.03,
+    "loss_function": "MultiClass",
+    "l2_leaf_reg": 5,
+    "random_seed": 42
+  }
+}
