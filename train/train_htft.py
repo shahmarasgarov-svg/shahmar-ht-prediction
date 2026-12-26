@@ -180,28 +180,29 @@ metrics["direct_9class"] = {
     "predicted_distribution": {c: int(np.sum(direct_pred == c)) for c in CLASSES},
     "per_class": {c: {k: float(v) for k, v in direct_report[c].items()} for c in CLASSES}
 }
-# Stronger minority weighting experiment for reversal classes.
-class_weights14 = {c: (len(ytr9) / (len(CLASSES) * max(1, counts9[c]))) ** 1.4 for c in CLASSES}
-weighted_model = RandomForestClassifier(
-    n_estimators=800, max_depth=14, min_samples_leaf=3,
-    max_features=0.9, class_weight=class_weights14,
-    random_state=44, n_jobs=-1
-)
-weighted_model.fit(Xtr, ytr9)
-weighted_raw = weighted_model.predict_proba(Xte)
-weighted_p = np.zeros((len(Xte), len(CLASSES)), dtype=float)
-for j, c in enumerate(weighted_model.classes_):
-    weighted_p[:, CLASSES.index(c)] = weighted_raw[:, j]
-weighted_pred = np.asarray(CLASSES)[np.argmax(weighted_p, axis=1)]
-weighted_report = classification_report(yte9, weighted_pred, labels=CLASSES, output_dict=True, zero_division=0)
-metrics["direct_9class_weighted_1_4"] = {
-    "accuracy": float(accuracy_score(yte9, weighted_pred)),
-    "macro_f1": float(f1_score(yte9, weighted_pred, labels=CLASSES, average="macro", zero_division=0)),
-    "log_loss": float(log_loss(yte9, weighted_p, labels=CLASSES)),
-    "predicted_distribution": {c: int(np.sum(weighted_pred == c)) for c in CLASSES},
-    "per_class": {c: {k: float(v) for k, v in weighted_report[c].items()} for c in CLASSES}
-}
-artifact = {"version":"HTFT_TWO_STAGE_AND_DIRECT_RF_3", "features":FEATURES,
+# Sweep class-weight strengths to find a useful precision/recall balance.
+for exponent in (0.9, 1.0, 1.1, 1.2):
+    weights = {c: (len(ytr9) / (len(CLASSES) * max(1, counts9[c]))) ** exponent for c in CLASSES}
+    candidate = RandomForestClassifier(
+        n_estimators=500, max_depth=13, min_samples_leaf=4,
+        max_features=0.9, class_weight=weights,
+        random_state=50 + int(exponent * 10), n_jobs=-1
+    )
+    candidate.fit(Xtr, ytr9)
+    raw = candidate.predict_proba(Xte)
+    probs = np.zeros((len(Xte), len(CLASSES)), dtype=float)
+    for j, c in enumerate(candidate.classes_):
+        probs[:, CLASSES.index(c)] = raw[:, j]
+    labels = np.asarray(CLASSES)[np.argmax(probs, axis=1)]
+    rep = classification_report(yte9, labels, labels=CLASSES, output_dict=True, zero_division=0)
+    metrics[f"class_weight_exponent_{exponent:.1f}"] = {
+        "accuracy": float(accuracy_score(yte9, labels)),
+        "macro_f1": float(f1_score(yte9, labels, labels=CLASSES, average="macro", zero_division=0)),
+        "log_loss": float(log_loss(yte9, probs, labels=CLASSES)),
+        "predicted_distribution": {c: int(np.sum(labels == c)) for c in CLASSES},
+        "per_class": {c: {k: float(v) for k, v in rep[c].items()} for c in CLASSES}
+    }
+artifact = {"version":"HTFT_WEIGHT_SWEEP_4", "features":FEATURES,
             "ht_classes":RESULTS, "ft_classes":RESULTS,
             "ht_model":serialize_model(ht_model), "conditional_ft_model":serialize_model(ft_model),
             "direct_9class_model":serialize_model(direct_model),
