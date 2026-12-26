@@ -1,31 +1,5 @@
 from api.predict import load_matches
 
-_TEAM_HISTORY_INDEX = None
-
-
-def _build_team_history_index():
-    global _TEAM_HISTORY_INDEX
-    if _TEAM_HISTORY_INDEX is not None:
-        return _TEAM_HISTORY_INDEX
-    index = {}
-    for match in load_matches():
-        try:
-            hh, ha = float(match['ht_home']), float(match['ht_away'])
-            fh, fa = float(match['ft_home']), float(match['ft_away'])
-        except (KeyError, TypeError, ValueError):
-            continue
-        date = match.get('match_date', '')
-        home = match.get('home_team', '').strip().casefold()
-        away = match.get('away_team', '').strip().casefold()
-        if home:
-            index.setdefault(home, []).append((date, _result(hh, ha) + '/' + _result(fh, fa), 'home'))
-        if away:
-            index.setdefault(away, []).append((date, _result(ha, hh) + '/' + _result(fa, fh), 'away'))
-    for rows in index.values():
-        rows.sort(key=lambda row: row[0], reverse=True)
-    _TEAM_HISTORY_INDEX = index
-    return index
-
 RESULTS = ("1", "X", "2")
 COMBOS = tuple(f"{ht}/{ft}" for ht in RESULTS for ft in RESULTS)
 # Cached historical index keeps multi-fixture analysis from rescanning the CSV.
@@ -69,7 +43,7 @@ def _inverse(result):
 
 def _team_rows(team, before_date, venue, limit=20):
     target = team.strip().casefold()
-    indexed = _build_team_history_index().get(target, ())
+    indexed = _history_index().get(target, ())
     rows = []
     for date, combo, match_venue in indexed:
         if date >= before_date:
