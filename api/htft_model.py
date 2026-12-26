@@ -20,7 +20,7 @@ def _build_team_history_index():
         if home:
             index.setdefault(home, []).append((date, _result(hh, ha) + '/' + _result(fh, fa), 'home'))
         if away:
-            index.setdefault(away, []).append((date, _result(ha, hh) + '/' + _result(fa, hh), 'away'))
+            index.setdefault(away, []).append((date, _result(ha, hh) + '/' + _result(fa, fh), 'away'))
     for rows in index.values():
         rows.sort(key=lambda row: row[0], reverse=True)
     _TEAM_HISTORY_INDEX = index
