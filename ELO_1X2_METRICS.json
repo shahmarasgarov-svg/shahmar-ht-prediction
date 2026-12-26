@@ -39,5 +39,87 @@
       "2": 161
     }
   },
+  "blend_weight_sweep": {
+    "elo_weight_0.05": {
+      "accuracy": 0.45652173913043476,
+      "log_loss": 1.042945805856103,
+      "brier": 0.6284375817497413,
+      "predicted_distribution": {
+        "1": 265,
+        "X": 235,
+        "2": 144
+      }
+    },
+    "elo_weight_0.10": {
+      "accuracy": 0.4751552795031056,
+      "log_loss": 1.0383842159060244,
+      "brier": 0.6251056949542855,
+      "predicted_distribution": {
+        "1": 287,
+        "X": 206,
+        "2": 151
+      }
+    },
+    "elo_weight_0.15": {
+      "accuracy": 0.4860248447204969,
+      "log_loss": 1.0340503733935305,
+      "brier": 0.6219301644601095,
+      "predicted_distribution": {
+        "1": 314,
+        "X": 173,
+        "2": 157
+      }
+    },
+    "elo_weight_0.20": {
+      "accuracy": 0.4984472049689441,
+      "log_loss": 1.0299405672463442,
+      "brier": 0.6189109902672139,
+      "predicted_distribution": {
+        "1": 335,
+        "X": 148,
+        "2": 161
+      }
+    },
+    "elo_weight_0.25": {
+      "accuracy": 0.5108695652173914,
+      "log_loss": 1.026051683719143,
+      "brier": 0.616048172375599,
+      "predicted_distribution": {
+        "1": 354,
+        "X": 119,
+        "2": 171
+      }
+    },
+    "elo_weight_0.30": {
+      "accuracy": 0.5139751552795031,
+      "log_loss": 1.0223811765372353,
+      "brier": 0.613341710785265,
+      "predicted_distribution": {
+        "1": 378,
+        "X": 90,
+        "2": 176
+      }
+    },
+    "elo_weight_0.35": {
+      "accuracy": 0.5124223602484472,
+      "log_loss": 1.0189270442253546,
+      "brier": 0.6107916054962118,
+      "predicted_distribution": {
+        "1": 396,
+        "X": 62,
+        "2": 186
+      }
+    },
+    "elo_weight_0.40": {
+      "accuracy": 0.5248447204968945,
+      "log_loss": 1.0156878139005343,
+      "brier": 0.6083978565084388,
+      "predicted_distribution": {
+        "1": 414,
+        "X": 40,
+        "2": 190
+      }
+    }
+  },
   "note": "Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. Elo/blend are experimental and not activated."
 }
