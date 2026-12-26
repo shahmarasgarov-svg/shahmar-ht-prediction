@@ -12,7 +12,8 @@ h1{margin:0;font-size:23px}
 header p{color:#9db0c9;margin-bottom:0}
 main{max-width:1200px;margin:auto;padding:22px}
 nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-nav a{padding:11px 15px;background:#172b44;color:#fff;text-decoration:none;border-radius:8px}\n.fixture{background:#0c1a2d;border:1px solid #2a405b;padding:15px;border-radius:10px;margin:12px 0}.fixture-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.fixture-title{font-size:17px;font-weight:bold;margin:9px 0}.statsgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.statbox{background:#14243a;padding:10px;border-radius:8px;font-size:13px}.modelrow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.modelbox{background:#14243a;padding:10px;border-radius:8px}.modelbox strong{color:#43d6b0}.fixture small{color:#9db0c9}.fixture-warn{color:#f1d99b;font-size:13px;margin-top:8px}
+nav a{padding:11px 15px;background:#172b44;color:#fff;text-decoration:none;border-radius:8px}
+.fixture{background:#0c1a2d;border:1px solid #2a405b;padding:15px;border-radius:10px;margin:12px 0}.fixture-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.fixture-title{font-size:17px;font-weight:bold;margin:9px 0}.statsgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.statbox{background:#14243a;padding:10px;border-radius:8px;font-size:13px}.modelrow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.modelbox{background:#14243a;padding:10px;border-radius:8px}.modelbox strong{color:#43d6b0}.fixture small{color:#9db0c9}.fixture-warn{color:#f1d99b;font-size:13px;margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{background:#14243a;border:1px solid #2a405b;padding:18px;border-radius:12px;margin-bottom:15px}
 .number{font-size:27px;font-weight:bold;color:#43d6b0;margin:8px 0}
@@ -237,7 +238,9 @@ async function loadUpcoming(){
  }
 }
 $('refreshUpcoming').addEventListener('click',loadUpcoming);
-\ncheckApi();\nloadUpcoming();
+
+checkApi();
+loadUpcoming();
 </script>
 </body>
 </html>
