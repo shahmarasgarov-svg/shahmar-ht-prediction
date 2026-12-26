@@ -4,6 +4,7 @@ from datetime import date
 from pathlib import Path
 import numpy as np
 from catboost import CatBoostClassifier
+from api import predict as runtime_predict
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "htft_top5_leagues_dataset_CLEAN_5994.csv"
@@ -68,6 +69,7 @@ ratings=defaultdict(lambda:1500.0)
 w8_y=[]; w8_p=[]; elo_y=[]; elo_p=[]; blend_p=[]
 test_dates=[]
 test_feature_rows=[]
+runtime_feature_max_abs_diff=0.0
 for day in sorted({r["match_date"] for r in rows}):
     today=[r for r in rows if r["match_date"]==day]
     pending=[]
@@ -94,6 +96,14 @@ for day in sorted({r["match_date"] for r in rows}):
           avg(A[:5],2),avg(A[:5],3),avg(A[:20],2),avg(A[:20],3),
           avg(av,0),avg(av,1),avg(av,2),avg(av,3)]
         vals += [1.0 if m["league"]==lg else 0.0 for lg in LEAGUES]
+        # Evaluate with the exact feature builder served by api/predict.py.
+        runtime_features, _, _ = runtime_predict.build_features(m)
+        runtime_vals = [float(runtime_features[name]) for name in features]
+        runtime_feature_max_abs_diff = max(
+            runtime_feature_max_abs_diff,
+            max(abs(a-b) for a,b in zip(vals,runtime_vals))
+        )
+        vals = runtime_vals
         p_w8=catboost_predict(model,vals,classes)
         by_class={c:p_w8[i] for i,c in enumerate(classes)}
         p_w8=[by_class[c] for c in RESULTS]
@@ -158,6 +168,7 @@ metrics={
  "fixed_80_20_w8_elo_blend":metric(w8_y,blend_p),
  "blend_weight_sweep":blend_sweep,
  "feature_parity_checks":{"feature_count":len(features),"metadata_matches_model_order":features==model_features,
+                          "runtime_api_feature_builder_max_abs_difference":runtime_feature_max_abs_diff,
                           "json_vs_native_catboost_max_probability_difference":native_max_abs_diff,
                           "native_catboost_metrics":native_metric,
                           "metadata_class_weights":class_weights,
