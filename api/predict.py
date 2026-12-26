@@ -267,6 +267,15 @@ class handler(BaseHTTPRequestHandler):
                     raise RuntimeError("Both models failed. W8: " + str(w8_error) + "; W7: " + str(exc))
             used = result["primary"] or result["backup"]
             result["prediction"] = max(used, key=used.get)
+            if features and result["primary"] and match_date:
+                from api.htft_model import predict_htft
+                match_data = payload["match"]
+                result["htft"] = predict_htft(
+                    str(match_data["home_team"]).strip(),
+                    str(match_data["away_team"]).strip(),
+                    match_date,
+                    result["primary"]
+                )
             result["dataset_as_of"] = max(m["match_date"] for m in load_matches()) if features else None
             self._send(200, result)
         except ValueError as exc:
