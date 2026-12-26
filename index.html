@@ -218,7 +218,7 @@ function filterUpcomingCountry(){
  const dataCount=cards.length;
  $('upcomingStatus').textContent='Göstərilən oyun: '+visible+' / '+dataCount+' · '+(selected==='all'?'Bütün ölkələr':selected);
  if(selected!=='all'&&visible===0){
-  $('upcomingList').innerHTML='<p class="note">Seçilmiş ölkə / turnir üzrə növbəti 7 gündə başlamamış oyun tapılmadı.</p>';
+  $('upcomingStatus').textContent='Seçilmiş ölkə / turnir üzrə növbəti 7 gündə başlamamış oyun tapılmadı.';
  }
 }
 $('countryFilter').addEventListener('change',filterUpcomingCountry);
