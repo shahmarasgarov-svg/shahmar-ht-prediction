@@ -1,0 +1,68 @@
+{
+  "method": "chronological_elo_and_form_htft",
+  "train_last_date": "2026-03-09",
+  "test_dates": [
+    "2026-03-13",
+    "2026-12-21"
+  ],
+  "train_rows": 4794,
+  "test_rows": 1200,
+  "reversal_support": 66,
+  "feature_count": 33,
+  "models": {
+    "rf_elo_form": {
+      "accuracy": 0.2708333333333333,
+      "macro_f1": 0.1760990484945405,
+      "log_loss": 2.021178279043103,
+      "predicted_distribution": {
+        "X/X": 196,
+        "1/1": 349,
+        "2/2": 287,
+        "X/2": 103,
+        "1/X": 45,
+        "X/1": 110,
+        "2/X": 47,
+        "2/1": 37,
+        "1/2": 26
+      },
+      "reversal": {
+        "support": 66,
+        "predicted": 63,
+        "precision": 0.09523809523809523,
+        "recall": 0.09090909090909091,
+        "auc": 0.5439848217625995,
+        "average_precision": 0.06801063191475343,
+        "mean_probability": 0.1489622947897351
+      },
+      "1_2_auc": 0.5796337402885682,
+      "2_1_auc": 0.5678510273972603
+    },
+    "hist_elo_form": {
+      "accuracy": 0.2608333333333333,
+      "macro_f1": 0.15030877695933242,
+      "log_loss": 2.023606328562464,
+      "predicted_distribution": {
+        "1/X": 33,
+        "1/1": 421,
+        "X/1": 149,
+        "X/X": 175,
+        "2/X": 32,
+        "2/2": 263,
+        "X/2": 102,
+        "2/1": 16,
+        "1/2": 9
+      },
+      "reversal": {
+        "support": 66,
+        "predicted": 25,
+        "precision": 0.08,
+        "recall": 0.030303030303030304,
+        "auc": 0.5573325851103629,
+        "average_precision": 0.06850551615702644,
+        "mean_probability": 0.07374661141743998
+      },
+      "1_2_auc": 0.5612198567248511,
+      "2_1_auc": 0.5463131421232876
+    }
+  }
+}
