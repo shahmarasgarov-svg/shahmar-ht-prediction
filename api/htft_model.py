@@ -2,6 +2,30 @@ from api.predict import load_matches
 
 RESULTS = ("1", "X", "2")
 COMBOS = tuple(f"{ht}/{ft}" for ht in RESULTS for ft in RESULTS)
+_HISTORY_CACHE = None
+
+def _history_index():
+    global _HISTORY_CACHE
+    if _HISTORY_CACHE is not None:
+        return _HISTORY_CACHE
+    index = {}
+    for match in load_matches():
+        date = match.get("match_date", "")
+        try:
+            hh, ha = float(match["ht_home"]), float(match["ht_away"])
+            fh, fa = float(match["ft_home"]), float(match["ft_away"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        home = match.get("home_team", "").strip().casefold()
+        away = match.get("away_team", "").strip().casefold()
+        if home:
+            index.setdefault(home, []).append((date, _result(hh, ha) + "/" + _result(fh, fa), "home"))
+        if away:
+            index.setdefault(away, []).append((date, _result(ha, hh) + "/" + _result(fa, fh), "away"))
+    for rows in index.values():
+        rows.sort(key=lambda row: row[0], reverse=True)
+    _HISTORY_CACHE = index
+    return index
 
 
 def _result(a, b):
@@ -18,31 +42,17 @@ def _inverse(result):
 
 def _team_rows(team, before_date, venue, limit=20):
     target = team.strip().casefold()
+    indexed = _history_index().get(target, [])
     rows = []
-    for match in load_matches():
-        if match.get("match_date", "") >= before_date:
+    for date, combo, match_venue in indexed:
+        if date >= before_date:
             continue
-        home = match.get("home_team", "").strip().casefold()
-        away = match.get("away_team", "").strip().casefold()
-        is_home, is_away = home == target, away == target
-        if not (is_home or is_away):
+        if venue is not None and venue != match_venue:
             continue
-        if venue == "home" and not is_home:
-            continue
-        if venue == "away" and not is_away:
-            continue
-        try:
-            hh, ha = float(match["ht_home"]), float(match["ht_away"])
-            fh, fa = float(match["ft_home"]), float(match["ft_away"])
-        except (KeyError, TypeError, ValueError):
-            continue
-        if is_home:
-            rows.append((match.get("match_date", ""), _result(hh, ha) + "/" + _result(fh, fa)))
-        else:
-            rows.append((match.get("match_date", ""), _result(ha, hh) + "/" + _result(fa, fh)))
-    rows.sort(key=lambda row: row[0], reverse=True)
-    return rows[:limit]
-
+        rows.append((date, combo))
+        if len(rows) >= limit:
+            break
+    return rows
 
 def _profile(rows):
     # Smooth both the HT result and FT transition conditional on HT.
