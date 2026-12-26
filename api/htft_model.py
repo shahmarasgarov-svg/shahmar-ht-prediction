@@ -1,25 +1,34 @@
 import math
+from functools import lru_cache
 
 from api.predict import load_matches
-
 
 LABELS = ("1", "X", "2")
 COMBOS = tuple(f"{ht}/{ft}" for ht in LABELS for ft in LABELS)
 
 
-def _outcome(a, b, role):
-    if a == b:
-        return "X"
-    won = a > b
-    if role == "home":
-        return "1" if won else "2"
-    return "2" if won else "1"
+def _result(home_goals, away_goals):
+    if home_goals > away_goals:
+        return "1"
+    if home_goals < away_goals:
+        return "2"
+    return "X"
 
 
-def _team_distribution(team, before_date, role, venue, limit=20):
-    rows = []
+def _poisson_probs(rate, maximum=7):
+    rate = max(0.05, min(float(rate), 4.0))
+    values = [math.exp(-rate)]
+    for goals in range(1, maximum + 1):
+        values.append(values[-1] * rate / goals)
+    tail = max(0.0, 1.0 - sum(values))
+    values[-1] += tail
+    return values
+
+
+def _team_profile(team, before_date, venue, matches):
     target = team.strip().casefold()
-    for match in load_matches():
+    rows = []
+    for match in matches:
         if match.get("match_date", "") >= before_date:
             continue
         home = match.get("home_team", "").strip().casefold()
@@ -32,61 +41,101 @@ def _team_distribution(team, before_date, role, venue, limit=20):
         if venue == "away" and not is_away:
             continue
         try:
+            ht_h, ht_a = float(match["ht_home"]), float(match["ht_away"])
+            ft_h, ft_a = float(match["ft_home"]), float(match["ft_away"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if is_home:
+            rows.append((ht_h, ht_a, max(0.0, ft_h-ht_h), max(0.0, ft_a-ht_a)))
+        else:
+            rows.append((ht_a, ht_h, max(0.0, ft_a-ht_a), max(0.0, ft_h-ht_h)))
+    return rows[-20:]
+
+
+def _rates(rows, league_prior):
+    if not rows:
+        return league_prior, 0
+    # Empirical Bayes shrinkage avoids extreme rates for teams with little history.
+    n = len(rows)
+    prior_n = 6.0
+    cols = list(zip(*rows))
+    rates = []
+    for idx, prior in enumerate(league_prior):
+        observed = sum(cols[idx]) / n
+        rates.append((observed*n + prior*prior_n) / (n+prior_n))
+    return tuple(rates), n
+
+
+def _league_priors(matches, before_date):
+    totals = [0.0, 0.0, 0.0, 0.0]
+    count = 0
+    for match in matches:
+        if match.get("match_date", "") >= before_date:
+            continue
+        try:
             hh, ha = float(match["ht_home"]), float(match["ht_away"])
             fh, fa = float(match["ft_home"]), float(match["ft_away"])
         except (KeyError, TypeError, ValueError):
             continue
-        if is_home:
-            ht = _outcome(hh, ha, role)
-            ft = _outcome(fh, fa, role)
-        else:
-            ht = _outcome(ha, hh, role)
-            ft = _outcome(fa, fh, role)
-        rows.append((match.get("match_date", ""), ht + "/" + ft))
-    rows.sort(key=lambda x: x[0], reverse=True)
-    return rows[:limit]
-
-
-def _distribution(team, before_date, role, venue):
-    all_rows = _team_distribution(team, before_date, role, None, 20)
-    venue_rows = _team_distribution(team, before_date, role, venue, 20)
-    weights = {combo: 0.7 for combo in COMBOS}
-    for rows, factor in ((all_rows, 0.65), (venue_rows, 1.35)):
-        for index, (match_date, combo) in enumerate(rows):
-            # Newer matches receive more weight; venue matches are emphasized.
-            recency = 1.0 / (1.0 + index / 12.0)
-            weights[combo] += factor * recency
-    total = sum(weights.values())
-    return ({key: weights[key] / total for key in COMBOS},
-            len(all_rows), len(venue_rows))
+        totals[0] += hh
+        totals[1] += ha
+        totals[2] += max(0.0, fh-hh)
+        totals[3] += max(0.0, fa-ha)
+        count += 1
+    if not count:
+        return (0.65, 0.55, 0.75, 0.65)
+    return tuple(max(0.05, x/count) for x in totals)
 
 
 def predict_htft(home_team, away_team, match_date):
-    home_p, home_n, home_venue_n = _distribution(
-        home_team, match_date, "home", "home"
+    matches = load_matches()
+    prior = _league_priors(matches, match_date)
+    home_all, home_n = _rates(_team_profile(home_team, match_date, None, matches), prior)
+    away_all, away_n = _rates(_team_profile(away_team, match_date, None, matches), prior)
+    home_venue, home_vn = _rates(_team_profile(home_team, match_date, "home", matches), prior)
+    away_venue, away_vn = _rates(_team_profile(away_team, match_date, "away", matches), prior)
+
+    # Blend overall and venue-specific attack/defence rates.
+    def blend(all_rate, venue_rate):
+        return tuple(0.4*a + 0.6*v for a, v in zip(all_rate, venue_rate))
+
+    hr = blend(home_all, home_venue)
+    ar = blend(away_all, away_venue)
+    # Independent scoring intensities for each half; attack meets opponent defence.
+    lambdas = (
+        max(0.05, (hr[0] + ar[1]) / 2.0),
+        max(0.05, (ar[0] + hr[1]) / 2.0),
+        max(0.05, (hr[2] + ar[3]) / 2.0),
+        max(0.05, (ar[2] + hr[3]) / 2.0),
     )
-    away_p, away_n, away_venue_n = _distribution(
-        away_team, match_date, "away", "away"
-    )
-    # Arithmetic pooling preserves comeback patterns that appear in either
-    # team's history. A geometric intersection suppresses 2/1 and 1/2 when
-    # only one side has enough examples of those transitions.
-    combined = {
-        key: 0.5 * home_p[key] + 0.5 * away_p[key] for key in COMBOS
-    }
-    total = sum(combined.values())
-    combined = {key: round(value / total, 6) for key, value in combined.items()}
-    best = max(combined, key=combined.get)
+    distributions = [_poisson_probs(x) for x in lambdas]
+    probabilities = {combo: 0.0 for combo in COMBOS}
+    # Enumerate first-half and second-half scorelines, then aggregate into HT/FT.
+    for hh, ph in enumerate(distributions[0]):
+        for ha, pa in enumerate(distributions[1]):
+            ht = _result(hh, ha)
+            for sh, psh in enumerate(distributions[2]):
+                for sa, psa in enumerate(distributions[3]):
+                    ft = _result(hh+sh, ha+sa)
+                    probabilities[f"{ht}/{ft}"] += ph*pa*psh*psa
+
+    total = sum(probabilities.values())
+    probabilities = {key: round(value/total, 6) for key, value in probabilities.items()}
+    best = max(probabilities, key=probabilities.get)
     note = None
-    if min(home_n, away_n) < 10 or min(home_venue_n, away_venue_n) < 5:
+    if min(home_n, away_n) < 5 or min(home_vn, away_vn) < 2:
         note = "Tarixçə məhduddur; HT/FT ehtimalı aşağı etibarlılıqla qiymətləndirilməlidir."
     return {
-        "probabilities": combined,
+        "probabilities": probabilities,
         "best": best,
         "home_sample": home_n,
-        "home_venue_sample": home_venue_n,
+        "home_venue_sample": home_vn,
         "away_sample": away_n,
-        "away_venue_sample": away_venue_n,
+        "away_venue_sample": away_vn,
+        "goal_rates": {
+            "home_ht": round(lambdas[0], 3), "away_ht": round(lambdas[1], 3),
+            "home_second_half": round(lambdas[2], 3), "away_second_half": round(lambdas[3], 3)
+        },
         "note": note,
-        "method": "weighted_historical_htft"
+        "method": "poisson_half_by_half_score_simulation"
     }
