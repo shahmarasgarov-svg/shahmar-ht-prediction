@@ -155,9 +155,34 @@ metrics = {
  "per_class": {c: {k: float(v) for k,v in report[c].items()} for c in CLASSES},
  "confusion_matrix_labels": CLASSES, "confusion_matrix": cm.tolist()
 }
-artifact = {"version":"HTFT_TWO_STAGE_RF_1", "features":FEATURES,
+# Direct nine-class model: test whether stronger minority-class weighting
+# can recover reversal outcomes without multiplying two stage probabilities.
+y_all = np.asarray([f"{h}/{f}" for h, f in zip(y_ht, y_ft)])
+ytr9, yte9 = y_all[train_mask], y_all[test_mask]
+counts9 = {c: int(np.sum(ytr9 == c)) for c in CLASSES}
+class_weights9 = {c: (len(ytr9) / (len(CLASSES) * max(1, counts9[c]))) ** 0.7 for c in CLASSES}
+direct_model = RandomForestClassifier(
+    n_estimators=650, max_depth=12, min_samples_leaf=5,
+    max_features=0.9, class_weight=class_weights9,
+    random_state=43, n_jobs=-1
+)
+direct_model.fit(Xtr, ytr9)
+direct_p_raw = direct_model.predict_proba(Xte)
+direct_p = np.zeros((len(Xte), len(CLASSES)), dtype=float)
+for j, c in enumerate(direct_model.classes_):
+    direct_p[:, CLASSES.index(c)] = direct_p_raw[:, j]
+direct_pred = np.asarray(CLASSES)[np.argmax(direct_p, axis=1)]
+direct_report = classification_report(yte9, direct_pred, labels=CLASSES, output_dict=True, zero_division=0)
+metrics["direct_9class"] = {
+    "accuracy": float(accuracy_score(yte9, direct_pred)),
+    "macro_f1": float(f1_score(yte9, direct_pred, labels=CLASSES, average="macro", zero_division=0)),
+    "log_loss": float(log_loss(yte9, direct_p, labels=CLASSES)),
+    "predicted_distribution": {c: int(np.sum(direct_pred == c)) for c in CLASSES},
+    "per_class": {c: {k: float(v) for k, v in direct_report[c].items()} for c in CLASSES}
+}
+artifact = {"version":"HTFT_TWO_STAGE_AND_DIRECT_RF_2", "features":FEATURES,
             "ht_classes":RESULTS, "ft_classes":RESULTS,
-            "ht_model":serialize_model(ht_model), "conditional_ft_model":serialize_model(ft_model),
+            "ht_model":serialize_model(ht_model), "conditional_ft_model":serialize_model(ft_model),\n            "direct_9class_model":serialize_model(direct_model),
             "metrics":metrics}
 OUT.write_text(json.dumps(artifact, separators=(",", ":")), encoding="utf-8")
 METRICS.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
