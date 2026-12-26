@@ -48,7 +48,15 @@ def metric(y, probs):
     acc=sum(a==b for a,b in zip(y,pred))/len(y)
     ll=-sum(math.log(max(eps,p[RESULTS.index(a)])) for a,p in zip(y,probs))/len(y)
     brier=sum(sum((p[j]-(1.0 if RESULTS[j]==a else 0.0))**2 for j in range(3)) for a,p in zip(y,probs))/len(y)
-    return {"accuracy":acc,"log_loss":ll,"brier":brier,
+    f1=[]
+    for label in RESULTS:
+        tp=sum(a==label and b==label for a,b in zip(y,pred))
+        fp=sum(a!=label and b==label for a,b in zip(y,pred))
+        fn=sum(a==label and b!=label for a,b in zip(y,pred))
+        precision=tp/(tp+fp) if tp+fp else 0.0
+        recall=tp/(tp+fn) if tp+fn else 0.0
+        f1.append(2*precision*recall/(precision+recall) if precision+recall else 0.0)
+    return {"accuracy":acc,"macro_f1":sum(f1)/len(f1),"log_loss":ll,"brier":brier,
             "predicted_distribution":{c:pred.count(c) for c in RESULTS},
             "actual_distribution":{c:y.count(c) for c in RESULTS}}
 
@@ -177,6 +185,7 @@ metrics={
                           "metadata_weighted_metrics":metadata_weighted_metric,
                           "venue_window":"all prior home/away venue matches, matching api/predict.py",
                           "class_weights_applied_at_inference":False,
+                          "runtime_metadata_weights_used":False,
                           "metadata_weighted_variant_is_audit_only":True},
  "note":"Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. W8 probabilities are used directly: CatBoost class weights are already part of training and are not multiplied again at inference. Elo/blend are experimental and not activated."
 }
