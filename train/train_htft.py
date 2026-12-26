@@ -142,6 +142,61 @@ htr, hte = y_ht[train_mask], y_ht[test_mask]
 ftr, fte = y_ft[train_mask], y_ft[test_mask]
 yte = np.asarray([f"{h}/{f}" for h, f in zip(hte, fte)])
 
+
+# Evaluate the currently served weighted historical algorithm on the same
+# strict chronological test split, so the UI baseline is measured fairly.
+baseline_rows = []
+baseline_hist = defaultdict(list)
+for day, day_iter in groupby(matches, key=lambda x: x["match_date"]):
+    pending_baseline = []
+    for m in list(day_iter):
+        h, a = m["home_team"].strip(), m["away_team"].strip()
+        label = m.get("htft_actual") or ""
+        if label not in CLASSES:
+            continue
+        def team_dist(team, venue_role):
+            history = baseline_hist[team]
+            def outcome(x, y):
+                return "1" if x > y else ("2" if x < y else "X")
+            def make_rows(items):
+                return [(z[4], outcome(z[2], z[3]) + "/" + outcome(z[0], z[1])) for z in items]
+            all_rows = make_rows(history[-20:])
+            venue_rows = make_rows([z for z in history if z[5] == venue_role][-20:])
+            weights = {c: 0.7 for c in CLASSES}
+            for rows, factor in ((all_rows, 0.65), (venue_rows, 1.35)):
+                for idx, (_, combo) in enumerate(rows):
+                    weights[combo] += factor / (1.0 + idx / 12.0)
+            total = sum(weights.values())
+            return {c: weights[c] / total for c in CLASSES}
+        hp = team_dist(h, "H")
+        ap = team_dist(a, "A")
+        probs = [0.5 * hp[c] + 0.5 * ap[c] for c in CLASSES]
+        total = sum(probs)
+        probs = [v / total for v in probs]
+        baseline_rows.append((day, label, probs))
+        try:
+            hh, ha = float(m["ht_home"]), float(m["ht_away"])
+            fh, fa = float(m["ft_home"]), float(m["ft_away"])
+        except (ValueError, TypeError, KeyError):
+            continue
+        pending_baseline.append((h, a, fh, fa, hh, ha, day))
+    for h, a, fh, fa, hh, ha, day in pending_baseline:
+        baseline_hist[h].append((fh, fa, hh, ha, day, "H"))
+        baseline_hist[a].append((fa, fh, ha, hh, day, "A"))
+
+baseline_test = [(label, probs) for day, label, probs in baseline_rows if day > train_end_date]
+baseline_y = np.asarray([x[0] for x in baseline_test])
+baseline_p = np.asarray([x[1] for x in baseline_test], dtype=float)
+baseline_pred = np.asarray(CLASSES)[np.argmax(baseline_p, axis=1)]
+baseline_report = classification_report(baseline_y, baseline_pred, labels=CLASSES, output_dict=True, zero_division=0)
+metrics_baseline = {
+    "accuracy": float(accuracy_score(baseline_y, baseline_pred)),
+    "macro_f1": float(f1_score(baseline_y, baseline_pred, labels=CLASSES, average="macro", zero_division=0)),
+    "log_loss": float(log_loss(baseline_y, baseline_p, labels=CLASSES)),
+    "predicted_distribution": {c: int(np.sum(baseline_pred == c)) for c in CLASSES},
+    "per_class": {c: {k: float(v) for k, v in baseline_report[c].items()} for c in CLASSES}
+}
+
 params = dict(n_estimators=450, max_depth=9, min_samples_leaf=10,
               max_features=0.9, class_weight="balanced_subsample",
               random_state=42, n_jobs=-1)
@@ -177,6 +232,7 @@ metrics = {
  "rows": int(len(y_ht)), "train_rows": int(train_mask.sum()), "test_rows": int(test_mask.sum()),
  "train_last_date": str(train_end_date), "test_first_date": str(unique_dates[date_cut]),
  "test_last_date": str(unique_dates[-1]),
+ "weighted_historical_baseline": metrics_baseline,
  "ht_accuracy": float(accuracy_score(hte, np.asarray(RESULTS)[np.argmax(p_ht, axis=1)])),
  "ft_accuracy": float(accuracy_score(fte, np.asarray(RESULTS)[np.argmax(aligned_proba(ft_model, add_ht_onehot(Xte, hte), RESULTS), axis=1)])),
  "joint_accuracy": float(accuracy_score(yte, pred)),
