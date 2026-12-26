@@ -119,7 +119,7 @@ def _team_profile(team, before_date, role, venue, history_limit=20, venue_limit=
     return ht_prob, conditional, len(all_rows), len(venue_rows)
 
 
-def predict_htft(home_team, away_team, match_date, ft_probabilities=None, history_limit=20, venue_limit=20, smoothing=1.2, decay=12.0, all_weight=0.4, global_weight=0.25):
+def predict_htft(home_team, away_team, match_date, ft_probabilities=None, history_limit=20, venue_limit=20, smoothing=1.2, decay=12.0, all_weight=0.4, global_weight=0.0):
     home = _team_profile(home_team, match_date, "home", "home", history_limit, venue_limit, smoothing, decay, all_weight)
     away = _team_profile(away_team, match_date, "away", "away", history_limit, venue_limit, smoothing, decay, all_weight)
     raw_ht = {
