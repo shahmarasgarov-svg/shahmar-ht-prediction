@@ -1,0 +1,29 @@
+name: Train HTFT model
+on:
+  push:
+    branches: [backend-ht-model]
+    paths:
+      - "train/train_htft.py"
+      - "htft_top5_leagues_dataset_CLEAN_5994.csv"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: backend-ht-model
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy scikit-learn
+      - run: python train/train_htft.py
+      - name: Commit trained model artifact
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add HTFT_MODEL.json HTFT_METRICS.json
+          git commit -m "Train HTFT nine-class model" || echo "No model changes"
+          git push origin HEAD:backend-ht-model
