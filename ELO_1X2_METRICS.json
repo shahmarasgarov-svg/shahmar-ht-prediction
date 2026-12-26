@@ -1,0 +1,43 @@
+{
+  "test_first_date": "2026-08-31",
+  "test_last_date": "2026-12-21",
+  "test_rows": 644,
+  "elo_parameters": {
+    "initial_rating": 1500,
+    "k_factor": 20.0,
+    "home_advantage": 60.0,
+    "elo_scale": 400.0,
+    "draw_probability": 0.25
+  },
+  "w8_baseline": {
+    "accuracy": 0.45962732919254656,
+    "log_loss": 1.0477394896747751,
+    "brier": 0.6319258248464782,
+    "predicted_distribution": {
+      "1": 252,
+      "X": 254,
+      "2": 138
+    }
+  },
+  "elo_only": {
+    "accuracy": 0.5295031055900621,
+    "log_loss": 0.9937654789021376,
+    "brier": 0.5918686601550448,
+    "predicted_distribution": {
+      "1": 468,
+      "X": 0,
+      "2": 176
+    }
+  },
+  "fixed_80_20_w8_elo_blend": {
+    "accuracy": 0.4984472049689441,
+    "log_loss": 1.0299405672463442,
+    "brier": 0.6189109902672139,
+    "predicted_distribution": {
+      "1": 335,
+      "X": 148,
+      "2": 161
+    }
+  },
+  "note": "Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. Elo/blend are experimental and not activated."
+}
