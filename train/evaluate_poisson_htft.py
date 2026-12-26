@@ -28,7 +28,7 @@ def pred(home,away,hist,prior):
     for sa,psa in enumerate(d[3]): p[ht+"/"+res(hh+sh,ha+sa)]+=ph*pa*ps*psa
  z=sum(p.values()); return {k:v/z for k,v in p.items()}
 with DATA.open(encoding="utf-8-sig",newline="") as f: ms=sorted(csv.DictReader(f),key=lambda x:(x["match_date"],x.get("time","")))
-days=sorted({m["match_date"] for m in ms}); cut=days[int(len(days)*.8)]
+days=sorted({m["match_date"] for m in ms}); cut=days[max(1,int(len(days)*.8))-1]
 hist=defaultdict(list); th=ts=nprior=0.; y=[]; ps=[]
 for day,g in groupby(ms,key=lambda x:x["match_date"]):
  pending=[]
