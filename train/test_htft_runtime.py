@@ -21,3 +21,5 @@ print({
     "probability_sum": sum(result["probabilities"].values()),
     "method": result["method"]
 })
+
+# CI sanity test for the live HTFT predictor.
