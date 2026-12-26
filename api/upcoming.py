@@ -15,11 +15,23 @@ from api.htft_model import predict_htft
 
 BAKU = ZoneInfo("Asia/Baku")
 LEAGUE_MAP = {
-    "eng.1": ("premier", "İngiltərə — Premier League"),
-    "esp.1": ("spain1", "İspaniya — La Liga"),
-    "ita.1": ("italy1", "İtaliya — Serie A"),
-    "ger.1": ("germany1", "Almaniya — Bundesliga"),
-    "fra.1": ("france1", "Fransa — Ligue 1"),
+    "eng.1": ("premier", "İngiltərə", "Premier League"),
+    "esp.1": ("spain1", "İspaniya", "La Liga"),
+    "ita.1": ("italy1", "İtaliya", "Serie A"),
+    "ger.1": ("germany1", "Almaniya", "Bundesliga"),
+    "fra.1": ("france1", "Fransa", "Ligue 1"),
+    "ned.1": ("netherlands1", "Niderland", "Eredivisie"),
+    "por.1": ("portugal1", "Portuqaliya", "Primeira Liga"),
+    "tur.1": ("turkey1", "Türkiyə", "Süper Lig"),
+    "sco.1": ("scotland1", "Şotlandiya", "Premiership"),
+    "bel.1": ("belgium1", "Belçika", "Pro League"),
+    "usa.1": ("usa1", "ABŞ", "MLS"),
+    "mex.1": ("mexico1", "Meksika", "Liga MX"),
+    "bra.1": ("brazil1", "Braziliya", "Serie A"),
+    "arg.1": ("argentina1", "Argentina", "Primera División"),
+    "uefa.champions": ("ucl", "Avropa", "UEFA Champions League"),
+    "uefa.europa": ("uel", "Avropa", "UEFA Europa League"),
+    "uefa.europa.conf": ("uecl", "Avropa", "UEFA Conference League"),
 }
 
 def norm(value):
@@ -102,7 +114,7 @@ def get_team_index():
     return index
 
 def fetch_league(item):
-    slug, (league_code, league_name), start, end = item
+    slug, (league_code, country_name, league_name), start, end = item
     url = (
         "https://site.api.espn.com/apis/site/v2/sports/soccer/"
         + slug + "/scoreboard?dates=" + start + "-" + end + "&limit=300"
@@ -175,6 +187,7 @@ def fetch_league(item):
         output.append({
             "id": str(event.get("id") or ""),
             "league": league_code,
+            "country": country_name,
             "league_name": league_name,
             "date": local_dt.strftime("%Y-%m-%d"),
             "time": local_dt.strftime("%H:%M"),
@@ -293,6 +306,7 @@ class handler(BaseHTTPRequestHandler):
                 "dataset_as_of": max(m["match_date"] for m in load_matches()),
                 "range": {"from": start, "to": end, "timezone": "Asia/Baku"},
                 "count": len(analyzed),
+                "countries": sorted({info[1] for info in LEAGUE_MAP.values()}),
                 "matches": analyzed,
                 "source_errors": errors
             })
