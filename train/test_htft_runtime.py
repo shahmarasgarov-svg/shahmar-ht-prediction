@@ -18,6 +18,9 @@ assert abs(sum(result["probabilities"].values()) - 1.0) < 0.001
 assert set(result["reversal_probabilities"]) == {"1/2", "2/1"}
 assert result["reversal_best"] in {"1/2", "2/1"}
 assert all(0 <= p <= 1 for p in result["probabilities"].values())
+assert abs(sum(result["ht_marginal"].values()) - 1.0) < 0.001
+assert abs(sum(result["ft_marginal"].values()) - 1.0) < 0.001
+assert abs(result["reversal_total"] - sum(result["reversal_probabilities"].values())) < 0.001
 print({
     "best": result["best"],
     "reversal_best": result["reversal_best"],
