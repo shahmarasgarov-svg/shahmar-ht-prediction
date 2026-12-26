@@ -1,0 +1,23 @@
+from api.predict import load_matches
+from api.htft_model import predict_htft
+
+rows = load_matches()
+if not rows:
+    raise RuntimeError("Historical match dataset is empty.")
+sample = rows[-1]
+result = predict_htft(
+    sample["home_team"], sample["away_team"], "2026-12-22"
+)
+expected = {f"{h}/{f}" for h in ("1", "X", "2") for f in ("1", "X", "2")}
+assert set(result["probabilities"]) == expected
+assert abs(sum(result["probabilities"].values()) - 1.0) < 0.001
+assert set(result["reversal_probabilities"]) == {"1/2", "2/1"}
+assert result["reversal_best"] in {"1/2", "2/1"}
+assert all(0 <= p <= 1 for p in result["probabilities"].values())
+print({
+    "best": result["best"],
+    "reversal_best": result["reversal_best"],
+    "reversal_probabilities": result["reversal_probabilities"],
+    "probability_sum": sum(result["probabilities"].values()),
+    "method": result["method"]
+})
