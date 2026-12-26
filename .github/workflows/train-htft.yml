@@ -5,6 +5,8 @@ on:
     paths:
       - "train/train_htft.py"
       - "htft_top5_leagues_dataset_CLEAN_5994.csv"
+      - "api/htft_model.py"
+      - "train/evaluate_poisson_htft.py"
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,10 +22,11 @@ jobs:
           python-version: "3.11"
       - run: pip install numpy scikit-learn
       - run: python train/train_htft.py
+      - run: python train/evaluate_poisson_htft.py
       - name: Commit trained model artifact
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add HTFT_MODEL.json HTFT_METRICS.json
+          git add HTFT_MODEL.json HTFT_METRICS.json HTFT_POISSON_METRICS.json
           git commit -m "Train HTFT nine-class model" || echo "No model changes"
           git push origin HEAD:backend-ht-model
