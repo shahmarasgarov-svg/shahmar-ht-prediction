@@ -22,11 +22,24 @@ FEATURES = [
 "away_venue_gf","away_venue_ga","away_venue_ht_gf","away_venue_ht_ga",
 "league_france1","league_germany1","league_italy1","league_premier","league_spain1"
 ]
+HISTORY_SCOPES = ("last10", "last50", "all", "venue30")
+PROFILE_NAMES = (
+    "ht_win_rate", "ht_draw_rate", "ht_loss_rate",
+    "lead_hold_rate", "lead_draw_rate", "lead_lost_rate",
+    "trail_comeback_rate", "trail_draw_rate", "trail_stay_loss_rate",
+    "history_count"
+)
 FEATURES += [
     f"{side}_{scope}_history_{combo.replace('/', '_')}"
     for side in ("home", "away")
-    for scope in ("last20", "venue20")
+    for scope in HISTORY_SCOPES
     for combo in CLASSES
+]
+FEATURES += [
+    f"{side}_{scope}_{name}"
+    for side in ("home", "away")
+    for scope in HISTORY_SCOPES
+    for name in PROFILE_NAMES
 ]
 
 def mean(items, idx):
@@ -41,6 +54,22 @@ def combo_rates(items):
         counts[result_for(hgf, hga) + "/" + result_for(gf, ga)] += 1.0
     total = sum(counts.values())
     return [counts[c] / total for c in CLASSES]
+
+def transition_profile(items):
+    # Team-centric historical HT -> FT behaviour, with Laplace smoothing.
+    counts = {c: 1.0 for c in CLASSES}
+    for gf, ga, hgf, hga, *_ in items:
+        counts[result_for(hgf, hga) + "/" + result_for(gf, ga)] += 1.0
+    total = sum(counts.values())
+    ht_win = counts["1/1"] + counts["1/X"] + counts["1/2"]
+    ht_draw = counts["X/1"] + counts["X/X"] + counts["X/2"]
+    ht_loss = counts["2/1"] + counts["2/X"] + counts["2/2"]
+    return [
+        ht_win / total, ht_draw / total, ht_loss / total,
+        counts["1/1"] / ht_win, counts["1/X"] / ht_win, counts["1/2"] / ht_win,
+        counts["2/1"] / ht_loss, counts["2/X"] / ht_loss, counts["2/2"] / ht_loss,
+        float(np.log1p(len(items)))
+    ]
 
 def serialize_model(model):
     trees = []
@@ -85,7 +114,10 @@ for day, day_iter in groupby(matches, key=lambda x: x["match_date"]):
           mean(a5,2),mean(a5,3),mean(a20,2),mean(a20,3),
           mean(av,0),mean(av,1),mean(av,2),mean(av,3)]
         row += [1.0 if m["league"] == lg else 0.0 for lg in LEAGUES]
-        row += combo_rates(h20) + combo_rates(hv) + combo_rates(a20) + combo_rates(av)
+        h_scopes = (H[-10:], H[-50:], H, [z for z in H if z[5] == "H"][-30:])
+        a_scopes = (A[-10:], A[-50:], A, [z for z in A if z[5] == "A"][-30:])
+        for items in h_scopes + a_scopes:
+            row += combo_rates(items) + transition_profile(items)
         X.append(row)
         y_ht.append(label.split("/")[0])
         y_ft.append(label.split("/")[1])
@@ -290,7 +322,7 @@ metrics["reversal_direction"] = {
     "accuracy": float(accuracy_score(direction_y_test, direction_pred)),
     "per_class": {c: {k: float(v) for k, v in direction_report[c].items()} for c in ["1/2", "2/1"]}
 }
-artifact = {"version":"HTFT_HIST_GRADIENT_REVERSAL_7", "features":FEATURES,
+artifact = {"version":"HTFT_TEAM_TRANSITION_PROFILE_8", "features":FEATURES,
             "ht_classes":RESULTS, "ft_classes":RESULTS,
             "ht_model":serialize_model(ht_model), "conditional_ft_model":serialize_model(ft_model),
             "direct_9class_model":serialize_model(direct_model),
