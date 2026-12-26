@@ -256,7 +256,7 @@ def analyze_fixture(match, team_index):
         }
         match["w8"] = w8
         match["w7"] = w7
-        match["htft"] = predict_htft(home, away, match_date)
+        match["htft"] = predict_htft(home, away, match_date, w8)
         match["history_counts"] = counts
     except Exception as exc:
         match["statistics_available"] = False
