@@ -44,6 +44,8 @@ def fetch_league(item):
     try:
         data = request_json(url)
         events = data.get("events", [])
+        if not events:
+            raise urllib.error.HTTPError(url, 400, "Empty date-range response", None, None)
     except urllib.error.HTTPError:
         # Some ESPN league feeds reject date ranges; retry one date at a time.
         events = []
