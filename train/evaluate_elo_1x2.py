@@ -77,11 +77,11 @@ for day in sorted({r["match_date"] for r in rows}):
             return sum(x[idx] for x in items)/len(items) if items else 0.0
         vals=[
           avg(H[:5],1),avg(H[:5],2),avg(H[:20],1),avg(H[:20],2),
-          avg(H[:5],3),avg(H[:5],4),avg(H[:20],3),avg(H[:20],4),
-          avg(hv,1),avg(hv,2),avg(hv,3),avg(hv,4),
+          avg(H[:5],2),avg(H[:5],3),avg(H[:20],2),avg(H[:20],3),
+          avg(hv,0),avg(hv,1),avg(hv,2),avg(hv,3),
           avg(A[:5],1),avg(A[:5],2),avg(A[:20],1),avg(A[:20],2),
-          avg(A[:5],3),avg(A[:5],4),avg(A[:20],3),avg(A[:20],4),
-          avg(av,1),avg(av,2),avg(av,3),avg(av,4)]
+          avg(A[:5],2),avg(A[:5],3),avg(A[:20],2),avg(A[:20],3),
+          avg(av,0),avg(av,1),avg(av,2),avg(av,3)]
         vals += [1.0 if m["league"]==lg else 0.0 for lg in LEAGUES]
         p_w8=catboost_predict(model,vals,classes)
         by_class={c:p_w8[i] for i,c in enumerate(classes)}
