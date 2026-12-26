@@ -5,6 +5,7 @@ on:
     paths:
       - "api/htft_model.py"
       - "train/evaluate_independent_joint.py"
+      - "train/test_htft_runtime.py"
       - "htft_top5_leagues_dataset_CLEAN_5994.csv"
   workflow_dispatch:
 permissions:
@@ -21,6 +22,7 @@ jobs:
           python-version: "3.11"
       - run: pip install numpy scikit-learn
       - run: python train/evaluate_independent_joint.py
+      - run: python train/test_htft_runtime.py
       - name: Commit evaluation metrics
         run: |
           git config user.name "github-actions[bot]"
