@@ -138,8 +138,8 @@ $('predictForm').addEventListener('submit',async e=>{
  try{
   const payload={match:{
    league:$('league').value,
-   home_team:$('home').value.trim(),
-   away_team:$('away').value.trim(),
+   home_team:String($('home')?.value ?? '').trim(),
+   away_team:String($('away')?.value ?? '').trim(),
    match_date:$('matchDate').value
   }};
   const response=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
