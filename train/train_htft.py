@@ -378,6 +378,30 @@ metrics["reversal_direction"] = {
     "accuracy": float(accuracy_score(direction_y_test, direction_pred)),
     "per_class": {c: {k: float(v) for k, v in direction_report[c].items()} for c in ["1/2", "2/1"]}
 }
+# Independent half-time and full-time marginals: test whether disagreement
+# between the two outcome models can identify 2/1 and 1/2 transitions.
+ft_independent_model = RandomForestClassifier(**params)
+ft_independent_model.fit(Xtr, ftr)
+p_ft_independent = aligned_proba(ft_independent_model, Xte, RESULTS)
+joint_independent = np.zeros((len(Xte), len(CLASSES)), dtype=float)
+for hi, h in enumerate(RESULTS):
+    for fi, f in enumerate(RESULTS):
+        joint_independent[:, CLASSES.index(f"{h}/{f}")] = p_ht[:, hi] * p_ft_independent[:, fi]
+independent_pred = np.asarray(CLASSES)[np.argmax(joint_independent, axis=1)]
+independent_report = classification_report(yte, independent_pred, labels=CLASSES, output_dict=True, zero_division=0)
+independent_reversal = joint_independent[:, CLASSES.index("1/2")] + joint_independent[:, CLASSES.index("2/1")]
+metrics["independent_marginal_joint"] = {
+    "accuracy": float(accuracy_score(yte, independent_pred)),
+    "macro_f1": float(f1_score(yte, independent_pred, labels=CLASSES, average="macro", zero_division=0)),
+    "log_loss": float(log_loss(yte, joint_independent, labels=CLASSES)),
+    "predicted_distribution": {c: int(np.sum(independent_pred == c)) for c in CLASSES},
+    "per_class": {c: {k: float(v) for k, v in independent_report[c].items()} for c in CLASSES},
+    "reversal_auc": float(roc_auc_score(rev_test, independent_reversal)),
+    "reversal_average_precision": float(average_precision_score(rev_test, independent_reversal)),
+    "mean_reversal_probability": float(np.mean(independent_reversal)),
+    "mean_reversal_probability_actual": float(np.mean(independent_reversal[rev_test])),
+    "mean_reversal_probability_other": float(np.mean(independent_reversal[~rev_test]))
+}
 artifact = {"version":"HTFT_TEAM_TRANSITION_PROFILE_8", "features":FEATURES,
             "ht_classes":RESULTS, "ft_classes":RESULTS,
             "ht_model":serialize_model(ht_model), "conditional_ft_model":serialize_model(ft_model),
