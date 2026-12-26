@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Şahmar | AI HT Prediction Center</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1424;color:#edf4ff;font-family:Arial,sans-serif}
+header{padding:22px;background:#13243b;border-bottom:1px solid #29415f}
+h1{margin:0;font-size:23px}
+header p{color:#9db0c9;margin-bottom:0}
+main{max-width:1200px;margin:auto;padding:22px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+nav a{padding:11px 15px;background:#172b44;color:#fff;text-decoration:none;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#14243a;border:1px solid #2a405b;padding:18px;border-radius:12px;margin-bottom:15px}
+.number{font-size:27px;font-weight:bold;color:#43d6b0;margin:8px 0}
+small{color:#9db0c9}
+h2{font-size:18px}
+button{background:#168b75;color:white;border:0;padding:11px 16px;border-radius:7px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+input,select{padding:10px;background:#0b1729;color:white;border:1px solid #38506d;border-radius:7px;width:100%;min-width:0}
+label{display:block;color:#9db0c9;font-size:13px;margin-bottom:6px}
+.formgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin-top:15px;font-size:13px}
+td,th{padding:11px;border-bottom:1px solid #2b405b;text-align:left}
+th{color:#8fa8c7}
+.status{color:#43d6b0}
+.note{background:#352e19;padding:12px;border-radius:8px;color:#f1d99b;font-size:13px}
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.prob{background:#0c1a2d;border:1px solid #2a405b;padding:14px;border-radius:9px}
+.prob strong{display:block;font-size:24px;margin-top:6px;color:#43d6b0}
+.muted{color:#9db0c9;font-size:13px}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:450px){main{padding:12px}h1{font-size:19px}.grid{gap:8px}.card{padding:12px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>⚽ Şahmar | AI HT Prediction Center</h1>
+<p>İlk hissə futbol analizi · W8 əsas model · W7 ehtiyat model</p>
+</header>
+<main>
+<nav>
+<a href="#home">İdarə paneli</a>
+<a href="#matches">HT proqnozu</a>
+<a href="#models">W8 / W7</a>
+<a href="#archive">HT Arxivi</a>
+</nav>
+
+<section id="home">
+<h2>Ümumi vəziyyət</h2>
+<div class="grid">
+<div class="card"><small>Tarixi oyun bazası</small><div class="number" id="datasetRows">—</div><small id="datasetDate">Yoxlanılır...</small></div>
+<div class="card"><small>Əsas model</small><div class="number">W8</div><small>HT proqnozu</small></div>
+<div class="card"><small>Ehtiyat model</small><div class="number">W7</div><small>Müqayisəli analiz</small></div>
+<div class="card"><small>API vəziyyəti</small><div class="number" id="apiStatus">...</div><small id="apiInfo">Server yoxlanılır</small></div>
+</div>
+</section>
+
+<section id="matches" class="card">
+<h2>HT proqnozu — oyunu daxil et</h2>
+<p class="muted">Komandaların adlarını tarixi bazadakı yazılışla daxil et. Sistem son oyunlardan 29 göstəricini özü hesablayacaq.</p>
+<form id="predictForm">
+<div class="formgrid">
+<div><label for="league">Liqa</label><select id="league" required>
+<option value="premier">İngiltərə — Premier League</option>
+<option value="spain1">İspaniya — La Liga</option>
+<option value="italy1">İtaliya — Serie A</option>
+<option value="germany1">Almaniya — Bundesliga</option>
+<option value="france1">Fransa — Ligue 1</option>
+</select></div>
+<div><label for="home">Ev sahibi</label><input id="home" required placeholder="Məs: Arsenal"></div>
+<div><label for="away">Qonaq</label><input id="away" required placeholder="Məs: Chelsea"></div>
+<div><label for="matchDate">Oyun tarixi</label><input id="matchDate" type="date" required></div>
+</div>
+<button id="predictButton" type="submit">HT proqnozunu hesabla</button>
+</form>
+<div id="predictionResult" aria-live="polite"></div>
+<p class="note">Diqqət: tarixi dataset 29.05.2026 tarixinədəkdir. Daha yeni oyun nəticələri əlavə olunmayıbsa, son forma statistikası köhnə qala bilər. Bu nəticələr zəmanətli mərc tövsiyəsi deyil.</p>
+</section>
+
+<section id="models" class="card">
+<h2>Model göstəriciləri</h2>
+<div class="grid">
+<div><small>W8 Accuracy</small><div class="number">44.68%</div></div>
+<div><small>W8 Macro F1</small><div class="number">0.4237</div></div>
+<div><small>W7 Accuracy</small><div class="number">43.91%</div></div>
+<div><small>W7 Macro F1</small><div class="number">0.4213</div></div>
+</div>
+<p class="note">Göstəricilər 02.03.2026–29.05.2026 test dövrünün nəticələridir; gələcək oyunlara zəmanət vermir.</p>
+</section>
+
+<section id="archive" class="card">
+<h2>HT nəticə arxivi</h2>
+<p>Colab-dan yüklədiyin recent_ht_progress.csv faylını seç.</p>
+<input type="file" id="csvFile" accept=".csv">
+<button id="loadCsvButton" type="button">CSV yüklə</button>
+<p id="message" class="status"></p>
+<div style="overflow-x:auto">
+<table id="results">
+<thead><tr><th>Tarix</th><th>Ev sahibi</th><th>Qonaq</th><th>HT hesabı</th><th>Nəticə</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const today = new Date();
+$('matchDate').value = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+async function checkApi(){
+ try{
+  const r=await fetch('/api/predict');
+  const d=await r.json();
+  if(!r.ok || !d.ok) throw new Error(d.error || 'API cavab vermədi');
+  $('apiStatus').textContent='OK';
+  $('apiInfo').textContent='W8/W7 mövcuddur · '+d.feature_count+' feature';
+  $('datasetRows').textContent=Number(d.dataset_rows).toLocaleString('en-US');
+  $('datasetDate').textContent='Məlumat tarixi: '+d.dataset_as_of;
+ }catch(e){
+  $('apiStatus').textContent='OFF';
+  $('apiInfo').textContent=e.message;
+  $('datasetDate').textContent='Dataset/API hələ əlçatan deyil';
+ }
+}
+
+$('predictForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const btn=$('predictButton'), out=$('predictionResult');
+ btn.disabled=true; btn.textContent='Hesablanır...';
+ out.innerHTML='<p class="muted">Model hesablayır, bir az gözlə...</p>';
+ try{
+  const payload={match:{
+   league:$('league').value,
+   home_team:$('home').value.trim(),
+   away_team:$('away').value.trim(),
+   match_date:$('matchDate').value
+  }};
+  const response=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data=await response.json();
+  if(!response.ok || !data.ok) throw new Error(data.error || 'Proqnoz alınmadı');
+  const labels={'1':'Ev sahibi öndə','X':'Heç-heçə','2':'Qonaq öndə'};
+  const render=(name,p)=>p?'<h3>'+name+'</h3><div class="probs">'+['1','X','2'].map(k=>'<div class="prob"><span>'+labels[k]+'</span><strong>'+((p[k]*100).toFixed(1))+'%</strong></div>').join('')+'</div>':'';
+  out.innerHTML='<div class="card"><h3>'+payload.match.home_team+' — '+payload.match.away_team+'</h3><p class="status">Əsas nəticə: '+labels[data.prediction]+' · Model: '+data.model_used+'</p>'+render('W8 əsas model',data.primary)+render('W7 ehtiyat model',data.backup)+'<p class="muted">Dataset tarixi: '+data.dataset_as_of+' · 29 feature hesablandı.</p></div>';
+ }catch(err){
+  out.innerHTML='<p class="note">Xəta: '+err.message+'</p>';
+ }finally{
+  btn.disabled=false; btn.textContent='HT proqnozunu hesabla';
+ }
+});
+
+$('loadCsvButton').addEventListener('click',()=>{
+ const file=$('csvFile').files[0];
+ if(!file){alert('Əvvəlcə CSV faylını seç!');return;}
+ const reader=new FileReader();
+ reader.onload=e=>{
+  const text=e.target.result.replace(/^\uFEFF/,'');
+  const rows=parseCSV(text);
+  if(!rows.length)return;
+  const headers=rows[0], index=name=>headers.indexOf(name);
+  const tbody=document.querySelector('#results tbody');tbody.innerHTML='';
+  for(const cols of rows.slice(1)){
+   const values=[cols[index('match_date')],cols[index('home_team')],cols[index('away_team')],cols[index('ht_home')]+' - '+cols[index('ht_away')],cols[index('ht_result')]];
+   const tr=document.createElement('tr');
+   values.forEach(v=>{const td=document.createElement('td');td.textContent=v??'';tr.appendChild(td);});
+   tbody.appendChild(tr);
+  }
+  $('message').textContent='Yüklənmiş oyun sayı: '+(rows.length-1);
+ };
+ reader.readAsText(file,'UTF-8');
+});
+function parseCSV(text){
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i],n=text[i+1];
+  if(quoted){if(c==='"'&&n==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}
+  else if(c==='"')quoted=true;
+  else if(c===','){row.push(field);field='';}
+  else if(c==='\n'){row.push(field.replace(/\r$/,''));rows.push(row);row=[];field='';}
+  else field+=c;
+ }
+ if(field.length||row.length){row.push(field.replace(/\r$/,''));rows.push(row);}
+ return rows;
+}
+checkApi();
+</script>
+</body>
+</html>
