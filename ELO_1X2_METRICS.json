@@ -10,28 +10,13 @@
     "draw_probability": 0.25
   },
   "w8_baseline": {
-    "accuracy": 0.45962732919254656,
-    "log_loss": 1.0477394896747751,
-    "brier": 0.6319258248464782,
+    "accuracy": 0.4503105590062112,
+    "log_loss": 1.0483845770872962,
+    "brier": 0.6324777137717636,
     "predicted_distribution": {
-      "1": 252,
-      "X": 254,
-      "2": 138
-    },
-    "actual_distribution": {
-      "1": 287,
-      "X": 150,
-      "2": 207
-    }
-  },
-  "w8_metadata_weighted": {
-    "accuracy": 0.4860248447204969,
-    "log_loss": 1.033264969507042,
-    "brier": 0.6210332388195884,
-    "predicted_distribution": {
-      "1": 311,
-      "X": 142,
-      "2": 191
+      "1": 238,
+      "X": 266,
+      "2": 140
     },
     "actual_distribution": {
       "1": 287,
@@ -55,13 +40,13 @@
     }
   },
   "fixed_80_20_w8_elo_blend": {
-    "accuracy": 0.4984472049689441,
-    "log_loss": 1.0299405672463442,
-    "brier": 0.6189109902672139,
+    "accuracy": 0.4937888198757764,
+    "log_loss": 1.0303116653702318,
+    "brier": 0.6192539356391327,
     "predicted_distribution": {
-      "1": 335,
-      "X": 148,
-      "2": 161
+      "1": 333,
+      "X": 147,
+      "2": 164
     },
     "actual_distribution": {
       "1": 287,
@@ -71,13 +56,13 @@
   },
   "blend_weight_sweep": {
     "elo_weight_0.05": {
-      "accuracy": 0.45652173913043476,
-      "log_loss": 1.042945805856103,
-      "brier": 0.6284375817497413,
+      "accuracy": 0.4580745341614907,
+      "log_loss": 1.0435140252753772,
+      "brier": 0.6289326145162952,
       "predicted_distribution": {
-        "1": 265,
-        "X": 235,
-        "2": 144
+        "1": 258,
+        "X": 243,
+        "2": 143
       },
       "actual_distribution": {
         "1": 287,
@@ -86,13 +71,13 @@
       }
     },
     "elo_weight_0.10": {
-      "accuracy": 0.4751552795031056,
-      "log_loss": 1.0383842159060244,
-      "brier": 0.6251056949542855,
+      "accuracy": 0.4767080745341615,
+      "log_loss": 1.038881344986041,
+      "brier": 0.6255469517423669,
       "predicted_distribution": {
-        "1": 287,
-        "X": 206,
-        "2": 151
+        "1": 281,
+        "X": 210,
+        "2": 153
       },
       "actual_distribution": {
         "1": 287,
@@ -101,13 +86,13 @@
       }
     },
     "elo_weight_0.15": {
-      "accuracy": 0.4860248447204969,
-      "log_loss": 1.0340503733935305,
-      "brier": 0.6219301644601095,
+      "accuracy": 0.4829192546583851,
+      "log_loss": 1.0344818848386939,
+      "brier": 0.6223207254499793,
       "predicted_distribution": {
-        "1": 314,
-        "X": 173,
-        "2": 157
+        "1": 301,
+        "X": 184,
+        "2": 159
       },
       "actual_distribution": {
         "1": 287,
@@ -116,13 +101,13 @@
       }
     },
     "elo_weight_0.20": {
-      "accuracy": 0.4984472049689441,
-      "log_loss": 1.0299405672463442,
-      "brier": 0.6189109902672139,
+      "accuracy": 0.4937888198757764,
+      "log_loss": 1.0303116653702318,
+      "brier": 0.6192539356391327,
       "predicted_distribution": {
-        "1": 335,
-        "X": 148,
-        "2": 161
+        "1": 333,
+        "X": 147,
+        "2": 164
       },
       "actual_distribution": {
         "1": 287,
@@ -131,13 +116,13 @@
       }
     },
     "elo_weight_0.25": {
-      "accuracy": 0.5108695652173914,
-      "log_loss": 1.026051683719143,
-      "brier": 0.616048172375599,
+      "accuracy": 0.5,
+      "log_loss": 1.0263673374984468,
+      "brier": 0.616346582309826,
       "predicted_distribution": {
-        "1": 354,
-        "X": 119,
-        "2": 171
+        "1": 351,
+        "X": 120,
+        "2": 173
       },
       "actual_distribution": {
         "1": 287,
@@ -146,13 +131,13 @@
       }
     },
     "elo_weight_0.30": {
-      "accuracy": 0.5139751552795031,
-      "log_loss": 1.0223811765372353,
-      "brier": 0.613341710785265,
+      "accuracy": 0.5031055900621118,
+      "log_loss": 1.0226461497734094,
+      "brier": 0.6135986654620587,
       "predicted_distribution": {
-        "1": 378,
+        "1": 375,
         "X": 90,
-        "2": 176
+        "2": 179
       },
       "actual_distribution": {
         "1": 287,
@@ -161,13 +146,13 @@
       }
     },
     "elo_weight_0.35": {
-      "accuracy": 0.5124223602484472,
-      "log_loss": 1.0189270442253546,
-      "brier": 0.6107916054962118,
+      "accuracy": 0.5170807453416149,
+      "log_loss": 1.0191459233438227,
+      "brier": 0.6110101850958317,
       "predicted_distribution": {
-        "1": 396,
-        "X": 62,
-        "2": 186
+        "1": 393,
+        "X": 69,
+        "2": 182
       },
       "actual_distribution": {
         "1": 287,
@@ -176,12 +161,12 @@
       }
     },
     "elo_weight_0.40": {
-      "accuracy": 0.5248447204968945,
-      "log_loss": 1.0156878139005343,
-      "brier": 0.6083978565084388,
+      "accuracy": 0.5263975155279503,
+      "log_loss": 1.0158650338539357,
+      "brier": 0.6085811412111453,
       "predicted_distribution": {
-        "1": 414,
-        "X": 40,
+        "1": 411,
+        "X": 43,
         "2": 190
       },
       "actual_distribution": {
@@ -191,5 +176,11 @@
       }
     }
   },
-  "note": "Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. Elo/blend are experimental and not activated."
+  "feature_parity_checks": {
+    "feature_count": 29,
+    "metadata_matches_model_order": true,
+    "venue_window": "last 20 home/away venue matches, matching training pipeline",
+    "class_weights_applied_at_inference": false
+  },
+  "note": "Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. W8 probabilities are used directly: CatBoost class weights are already part of training and are not multiplied again at inference. Elo/blend are experimental and not activated."
 }
