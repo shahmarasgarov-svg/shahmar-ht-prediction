@@ -40,21 +40,25 @@ model.fit(X_train, y_train)
 class_index = {label: i for i, label in enumerate(model.classes_)}
 
 truth, pred_base, probs_base, pred_ft, probs_ft = [], [], [], [], []
+global_candidates = {w: [] for w in (0.10, 0.25, 0.40)}
 pred_expanded, probs_expanded, pred_expanded_ft, probs_expanded_ft = [], [], [], []
 for i, (row, x) in enumerate(zip(test, X_test), 1):
-    base = predict_htft(row['home_team'], row['away_team'], row['match_date'])
+    base = predict_htft(row['home_team'], row['away_team'], row['match_date'], global_weight=0.0)
     p = model.predict_proba(x.reshape(1, -1))[0]
     ft_probs = {label: float(p[class_index[label]]) if label in class_index else 0.0 for label in ('1','X','2')}
-    blended = predict_htft(row['home_team'], row['away_team'], row['match_date'], ft_probs)
+    blended = predict_htft(row['home_team'], row['away_team'], row['match_date'], ft_probs, global_weight=0.0)
+    for weight in global_candidates:
+        candidate = predict_htft(row['home_team'], row['away_team'], row['match_date'], ft_probs, global_weight=weight)
+        global_candidates[weight].append([candidate['probabilities'][c] for c in COMBOS])
     expanded = predict_htft(
         row['home_team'], row['away_team'], row['match_date'],
         history_limit=50, venue_limit=30, smoothing=1.2,
-        decay=24.0, all_weight=0.5
+        decay=24.0, all_weight=0.5, global_weight=0.0
     )
     expanded_ft = predict_htft(
         row['home_team'], row['away_team'], row['match_date'], ft_probs,
         history_limit=50, venue_limit=30, smoothing=1.2,
-        decay=24.0, all_weight=0.5
+        decay=24.0, all_weight=0.5, global_weight=0.0
     )
     truth.append(row['htft_actual'])
     probs_base.append([base['probabilities'][c] for c in COMBOS])
@@ -98,6 +102,13 @@ metrics = {
   'strict_walk_forward_ft_blend': score('strict_train_only_1x2_plus_team_ht_transition', pred_ft, probs_ft),
   'expanded_history': score('expanded_50_all_30_venue', pred_expanded, probs_expanded),
   'expanded_history_ft_blend': score('expanded_50_all_30_venue_plus_ft', pred_expanded_ft, probs_expanded_ft),
+  'global_prior_candidates': {
+    str(weight): score(
+      f'team_transition_plus_global_prior_{weight}',
+      [COMBOS[int(np.argmax(p))] for p in values],
+      values
+    ) for weight, values in global_candidates.items()
+  },
   'ft_model': {
     'type': 'RandomForestClassifier', 'train_rows': int(len(train)),
     'classes': list(model.classes_), 'parameters': model.get_params()
