@@ -213,9 +213,9 @@ class handler(BaseHTTPRequestHandler):
         self._send(200, {"ok": True})
 
     def do_GET(self):
-        if self.path.rstrip("/") not in ("/api/predict", ""):
-            self._send(404, {"ok": False, "error": "Not found"})
-            return
+        # Vercel may normalize the path before invoking a legacy Python handler.
+        # This file is already mounted only at /api/predict, so do not reject
+        # requests based on self.path.
         try:
             rows = load_matches()
             self._send(200, {
@@ -230,9 +230,7 @@ class handler(BaseHTTPRequestHandler):
             self._send(500, {"ok": False, "error": str(exc)})
 
     def do_POST(self):
-        if self.path.rstrip("/") != "/api/predict":
-            self._send(404, {"ok": False, "error": "Not found"})
-            return
+        # This function is mounted only at /api/predict by Vercel.
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > 100_000:
