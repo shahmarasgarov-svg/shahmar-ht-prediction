@@ -2,6 +2,8 @@ import csv, json, math
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
+import numpy as np
+from catboost import CatBoostClassifier
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "htft_top5_leagues_dataset_CLEAN_5994.csv"
@@ -65,6 +67,7 @@ history=defaultdict(list)
 ratings=defaultdict(lambda:1500.0)
 w8_y=[]; w8_p=[]; elo_y=[]; elo_p=[]; blend_p=[]
 test_dates=[]
+test_feature_rows=[]
 for day in sorted({r["match_date"] for r in rows}):
     today=[r for r in rows if r["match_date"]==day]
     pending=[]
@@ -102,6 +105,7 @@ for day in sorted({r["match_date"] for r in rows}):
             elo_y.append(actual); elo_p.append(p_elo)
             blend_p.append([0.8*p_w8[i]+0.2*p_elo[i] for i in range(3)])
             test_dates.append(day)
+            test_feature_rows.append(vals)
         pending.append((h,a,fh,fa,hh,ha))
     # Update only after every fixture on this date has received its prediction.
     for h,a,fh,fa,hh,ha in pending:
@@ -113,6 +117,20 @@ for day in sorted({r["match_date"] for r in rows}):
         ratings[a]-=change
         history[h].insert(0,(fh,fa,hh,ha,day,"H"))
         history[a].insert(0,(fa,fh,ha,hh,day,"A"))
+
+# Cross-check the hand-read JSON tree inference against CatBoost's native
+# binary model on the exact same chronological feature rows.
+native_model=CatBoostClassifier()
+native_model.load_model(str(ROOT / "W8_MAIN.cbm"))
+native_raw=native_model.predict_proba(np.asarray(test_feature_rows,dtype=float))
+native_classes=[str(c) for c in native_model.classes_]
+native_probs=[]
+for row in native_raw:
+    lookup={c:float(row[i]) for i,c in enumerate(native_classes)}
+    native_probs.append([lookup[c] for c in RESULTS])
+native_max_abs_diff=max(abs(native_probs[i][j]-w8_p[i][j])
+                        for i in range(len(w8_p)) for j in range(3))
+native_metric=metric(w8_y,native_probs)
 
 blend_sweep={}
 for weight in (0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40):
@@ -129,6 +147,8 @@ metrics={
  "fixed_80_20_w8_elo_blend":metric(w8_y,blend_p),
  "blend_weight_sweep":blend_sweep,
  "feature_parity_checks":{"feature_count":len(features),"metadata_matches_model_order":features==model_features,
+                          "json_vs_native_catboost_max_probability_difference":native_max_abs_diff,
+                          "native_catboost_metrics":native_metric,
                           "venue_window":"all prior home/away venue matches, matching api/predict.py",
                           "class_weights_applied_at_inference":False},
  "note":"Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. W8 probabilities are used directly: CatBoost class weights are already part of training and are not multiplied again at inference. Elo/blend are experimental and not activated."
