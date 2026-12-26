@@ -118,7 +118,8 @@ metrics={
                    "elo_scale":ELO_SCALE,"draw_probability":DRAW_RATE},
  "w8_baseline":metric(w8_y,w8_p),
  "elo_only":metric(elo_y,elo_p),
- "fixed_80_20_w8_elo_blend":metric(w8_y,blend_p),\n "blend_weight_sweep":blend_sweep,
+ "fixed_80_20_w8_elo_blend":metric(w8_y,blend_p),
+ "blend_weight_sweep":blend_sweep,
  "note":"Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. Elo/blend are experimental and not activated."
 }
 OUT.write_text(json.dumps(metrics,indent=2),encoding="utf-8")
