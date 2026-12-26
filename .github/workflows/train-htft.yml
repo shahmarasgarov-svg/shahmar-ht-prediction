@@ -8,6 +8,9 @@ on:
       - "train/test_htft_runtime.py"
       - "train/evaluate_runtime_htft.py"
       - "train/experiment_htft_direct_models.py"
+      - "train/evaluate_elo_1x2.py"
+      - "W8_MAIN_5994.json"
+      - "metadata_5994.json"
       - "htft_top5_leagues_dataset_CLEAN_5994.csv"
   workflow_dispatch:
 permissions:
