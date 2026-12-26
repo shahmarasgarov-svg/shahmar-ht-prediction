@@ -4,9 +4,11 @@ from datetime import date
 from pathlib import Path
 import numpy as np
 from catboost import CatBoostClassifier
-from api import predict as runtime_predict
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(ROOT))
+from api import predict as runtime_predict
 DATA = ROOT / "htft_top5_leagues_dataset_CLEAN_5994.csv"
 MODEL = ROOT / "W8_MAIN_5994.json"
 META = ROOT / "metadata_5994.json"
