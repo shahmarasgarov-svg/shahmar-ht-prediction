@@ -77,10 +77,10 @@ for day in sorted({r["match_date"] for r in rows}):
             continue
         actual=result(fh,fa)
         H=history[h]; A=history[a]
-        # Match the original W8 training pipeline exactly: most recent 20
-        # home-venue / away-venue matches, not the full venue history.
-        hv=[x for x in H if x[5]=="H"][:20]
-        av=[x for x in A if x[5]=="A"][:20]
+        # Match the currently served api/predict.py pipeline exactly:
+        # venue averages use the complete prior home/away venue history.
+        hv=[x for x in H if x[5]=="H"]
+        av=[x for x in A if x[5]=="A"]
         def avg(items, idx):
             return sum(x[idx] for x in items)/len(items) if items else 0.0
         vals=[
@@ -129,7 +129,7 @@ metrics={
  "fixed_80_20_w8_elo_blend":metric(w8_y,blend_p),
  "blend_weight_sweep":blend_sweep,
  "feature_parity_checks":{"feature_count":len(features),"metadata_matches_model_order":features==model_features,
-                          "venue_window":"last 20 home/away venue matches, matching training pipeline",
+                          "venue_window":"all prior home/away venue matches, matching api/predict.py",
                           "class_weights_applied_at_inference":False},
  "note":"Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. W8 probabilities are used directly: CatBoost class weights are already part of training and are not multiplied again at inference. Elo/blend are experimental and not activated."
 }
