@@ -130,6 +130,19 @@ def analyze_fixture(match, team_index):
             "away_team": away,
             "match_date": match["date"]
         })
+        if counts["home_all"] == 0 or counts["away_all"] == 0:
+            match["statistics_available"] = False
+            match["statistics_note"] = "Komandalardan birinin tarixi oyun məlumatı yoxdur; model proqnozu göstərilmir."
+            match["home_history"] = None
+            match["away_history"] = None
+            match["w8"] = None
+            match["w7"] = None
+            match["history_counts"] = counts
+            return match
+        match["history_warning"] = (
+            counts["home_all"] < 5 or counts["away_all"] < 5
+            or counts["home_venue"] < 1 or counts["away_venue"] < 1
+        )
         row = validate_features({"features": features})
         w8 = probabilities(load_model("W8_MAIN", W8_PATH), row)
         w7 = probabilities(load_model("W7_BACKUP", W7_PATH), row)
