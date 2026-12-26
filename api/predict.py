@@ -5,14 +5,12 @@ from datetime import date
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler
 
-import numpy as np
-from catboost import CatBoostClassifier
 
 ROOT = Path(__file__).resolve().parents[1]
 META_PATH = ROOT / "metadata.json"
 DATA_PATH = ROOT / "htft_top5_leagues_dataset.csv"
-W8_PATH = ROOT / "W8_MAIN.cbm"
-W7_PATH = ROOT / "W7_BACKUP.cbm"
+W8_PATH = ROOT / "W8_MAIN.json"
+W7_PATH = ROOT / "W7_BACKUP.json"
 
 with META_PATH.open("r", encoding="utf-8") as f:
     META = json.load(f)
@@ -43,16 +41,52 @@ def load_matches():
 
 def load_model(name, path):
     if name not in _MODELS:
-        model = CatBoostClassifier()
-        model.load_model(str(path))
-        model_features = list(model.feature_names_ or [])
-        if model_features and model_features != FEATURES:
-            raise RuntimeError(f"{name} feature order does not match metadata")
-        model_classes = [str(x) for x in model.classes_]
-        if model_classes != CLASS_ORDER:
-            raise RuntimeError(f"{name} class order does not match metadata")
+        if not path.is_file():
+            raise RuntimeError(f"{name} JSON model is missing.")
+        with path.open("r", encoding="utf-8") as f:
+            model = json.load(f)
+        trees = model.get("oblivious_trees", [])
+        if not trees:
+            raise RuntimeError(f"{name} contains no trees.")
+        float_features = model.get("features_info", {}).get("float_features", [])
+        if len(float_features) != len(FEATURES):
+            raise RuntimeError(f"{name} feature count does not match metadata.")
+        model_feature_names = [None] * len(float_features)
+        for item in float_features:
+            model_feature_names[item["feature_index"]] = item.get("feature_id")
+        if model_feature_names != FEATURES:
+            raise RuntimeError(f"{name} feature order does not match metadata.")
+        for tree in trees:
+            depth = len(tree.get("splits", []))
+            if depth == 0 or len(tree.get("leaf_values", [])) != (2 ** depth) * len(CLASS_ORDER):
+                raise RuntimeError(f"{name} has an unsupported tree layout.")
+            if any(split.get("split_type") != "FloatFeature" for split in tree["splits"]):
+                raise RuntimeError(f"{name} contains an unsupported split type.")
         _MODELS[name] = model
     return _MODELS[name]
+
+
+def predict_proba(model, row):
+    class_count = len(CLASS_ORDER)
+    raw = [0.0] * class_count
+    for tree in model["oblivious_trees"]:
+        leaf_index = 0
+        for depth, split in enumerate(tree["splits"]):
+            feature_index = split["float_feature_index"]
+            if row[feature_index] > split["border"]:
+                leaf_index |= (1 << depth)
+        offset = leaf_index * class_count
+        leaves = tree["leaf_values"]
+        for class_index in range(class_count):
+            raw[class_index] += leaves[offset + class_index]
+
+    scale, bias = model.get("scale_and_bias", [1.0, [0.0] * class_count])
+    raw = [raw[i] * scale + bias[i] for i in range(class_count)]
+    maximum = max(raw)
+    exp_values = [math.exp(value - maximum) for value in raw]
+    total = sum(exp_values)
+    return {label: round(exp_values[i] / total, 6)
+            for i, label in enumerate(CLASS_ORDER)}
 
 
 def num(row, key):
@@ -156,12 +190,11 @@ def validate_features(payload):
         if not math.isfinite(number):
             raise ValueError(f"{key} must be finite.")
         clean.append(number)
-    return np.asarray([clean], dtype=float)
+    return clean
 
 
 def probabilities(model, row):
-    values = model.predict_proba(row)[0]
-    return {label: round(float(values[i]), 6) for i, label in enumerate(CLASS_ORDER)}
+    return predict_proba(model, row)
 
 
 class handler(BaseHTTPRequestHandler):
