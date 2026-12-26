@@ -18,7 +18,8 @@ rows = sorted(load_matches(), key=lambda x: (x.get('match_date', ''), x.get('tim
 dates = sorted({r.get('match_date', '') for r in rows if r.get('match_date')})
 cut = max(1, min(len(dates)-1, int(len(dates)*0.80)))
 train_last = dates[cut-1]
-train = [r for r in rows if r.get('match_date', '') <= train_last and r.get('result') in ('1','X','2')]
+result_map = {'H': '1', 'D': 'X', 'A': '2', '1': '1', 'X': 'X', '2': '2'}
+train = [r for r in rows if r.get('match_date', '') <= train_last and r.get('result') in result_map]
 test = [r for r in rows if r.get('match_date', '') > train_last and r.get('htft_actual') in COMBOS]
 
 def feature_row(row):
@@ -29,7 +30,7 @@ def feature_row(row):
     return validate_features({'features': features})
 
 X_train = np.asarray([feature_row(r) for r in train], dtype=float)
-y_train = np.asarray([r['result'] for r in train])
+y_train = np.asarray([result_map[r['result']] for r in train])
 X_test = np.asarray([feature_row(r) for r in test], dtype=float)
 model = RandomForestClassifier(
     n_estimators=500, max_depth=10, min_samples_leaf=10,
