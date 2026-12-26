@@ -56,15 +56,15 @@ def _team_rows(team, before_date, venue, limit=20):
     return rows
 
 
-def _profile(rows):
+def _profile(rows, smoothing=1.2, decay=12.0):
     # Smooth both the HT result and FT transition conditional on HT.
-    ht_counts = {result: 1.2 for result in RESULTS}
+    ht_counts = {result: smoothing for result in RESULTS}
     transition_counts = {
-        ht: {ft: 1.2 for ft in RESULTS} for ht in RESULTS
+        ht: {ft: smoothing for ft in RESULTS} for ht in RESULTS
     }
     for index, (_, combo) in enumerate(rows):
         ht, ft = combo.split("/")
-        weight = 1.0 / (1.0 + index / 12.0)
+        weight = 1.0 / (1.0 + index / decay)
         ht_counts[ht] += weight
         transition_counts[ht][ft] += weight
     total = sum(ht_counts.values())
@@ -78,18 +78,18 @@ def _profile(rows):
     return ht_prob, conditional
 
 
-def _team_profile(team, before_date, role, venue):
-    all_rows = _team_rows(team, before_date, None, 20)
-    venue_rows = _team_rows(team, before_date, venue, 20)
-    all_ht, all_cond = _profile(all_rows)
-    venue_ht, venue_cond = _profile(venue_rows)
+def _team_profile(team, before_date, role, venue, history_limit=20, venue_limit=20, smoothing=1.2, decay=12.0, all_weight=0.4):
+    all_rows = _team_rows(team, before_date, None, history_limit)
+    venue_rows = _team_rows(team, before_date, venue, venue_limit)
+    all_ht, all_cond = _profile(all_rows, smoothing, decay)
+    venue_ht, venue_cond = _profile(venue_rows, smoothing, decay)
     ht_prob = {
-        result: 0.4 * all_ht[result] + 0.6 * venue_ht[result]
+        result: all_weight * all_ht[result] + (1.0 - all_weight) * venue_ht[result]
         for result in RESULTS
     }
     conditional = {
         ht: {
-            ft: 0.4 * all_cond[ht][ft] + 0.6 * venue_cond[ht][ft]
+            ft: all_weight * all_cond[ht][ft] + (1.0 - all_weight) * venue_cond[ht][ft]
             for ft in RESULTS
         }
         for ht in RESULTS
@@ -97,9 +97,9 @@ def _team_profile(team, before_date, role, venue):
     return ht_prob, conditional, len(all_rows), len(venue_rows)
 
 
-def predict_htft(home_team, away_team, match_date, ft_probabilities=None):
-    home = _team_profile(home_team, match_date, "home", "home")
-    away = _team_profile(away_team, match_date, "away", "away")
+def predict_htft(home_team, away_team, match_date, ft_probabilities=None, history_limit=20, venue_limit=20, smoothing=1.2, decay=12.0, all_weight=0.4):
+    home = _team_profile(home_team, match_date, "home", "home", history_limit, venue_limit, smoothing, decay, all_weight)
+    away = _team_profile(away_team, match_date, "away", "away", history_limit, venue_limit, smoothing, decay, all_weight)
     raw_ht = {
         ht: (home[0][ht] * away[0][_inverse(ht)]) ** 0.5
         for ht in RESULTS
@@ -185,5 +185,10 @@ def predict_htft(home_team, away_team, match_date, ft_probabilities=None):
         "away_sample": away[2],
         "away_venue_sample": away[3],
         "note": note,
-        "method": "team_ht_transition_plus_w8_ft" if ft_probabilities else "factorized_team_ht_transition"
+        "method": "team_ht_transition_plus_w8_ft" if ft_probabilities else "factorized_team_ht_transition",
+        "history_limit": history_limit,
+        "venue_limit": venue_limit,
+        "smoothing": smoothing,
+        "decay": decay,
+        "all_weight": all_weight
     }
