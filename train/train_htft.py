@@ -386,3 +386,5 @@ artifact = {"version":"HTFT_TEAM_TRANSITION_PROFILE_8", "features":FEATURES,
 OUT.write_text(json.dumps(artifact, separators=(",", ":")), encoding="utf-8")
 METRICS.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
 print(json.dumps(metrics, indent=2))
+
+# Trigger CI to evaluate the independent half-by-half Poisson HTFT method.
