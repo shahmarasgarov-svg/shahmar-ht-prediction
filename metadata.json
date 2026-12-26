@@ -1,0 +1,57 @@
+{
+  "class_order": [
+    "1",
+    "X",
+    "2"
+  ],
+  "feature_columns": [
+    "home_last5_gf",
+    "home_last5_ga",
+    "home_last20_gf",
+    "home_last20_ga",
+    "home_last5_ht_gf",
+    "home_last5_ht_ga",
+    "home_last20_ht_gf",
+    "home_last20_ht_ga",
+    "home_venue_gf",
+    "home_venue_ga",
+    "home_venue_ht_gf",
+    "home_venue_ht_ga",
+    "away_last5_gf",
+    "away_last5_ga",
+    "away_last20_gf",
+    "away_last20_ga",
+    "away_last5_ht_gf",
+    "away_last5_ht_ga",
+    "away_last20_ht_gf",
+    "away_last20_ht_ga",
+    "away_venue_gf",
+    "away_venue_ga",
+    "away_venue_ht_gf",
+    "away_venue_ht_ga",
+    "league_france1",
+    "league_germany1",
+    "league_italy1",
+    "league_premier",
+    "league_spain1"
+  ],
+  "train_rows": 4741,
+  "test_rows": 517,
+  "train_last_date": "2026-03-01T00:00:00.000000000",
+  "test_first_date": "2026-03-02T00:00:00.000000000",
+  "test_last_date": "2026-05-29T00:00:00.000000000",
+  "metrics": [
+    {
+      "Model": "W7",
+      "Accuracy %": 43.91,
+      "Macro F1": 0.4213,
+      "Log Loss": 1.1323
+    },
+    {
+      "Model": "W8",
+      "Accuracy %": 44.68,
+      "Macro F1": 0.4237,
+      "Log Loss": 1.1354
+    }
+  ]
+}
