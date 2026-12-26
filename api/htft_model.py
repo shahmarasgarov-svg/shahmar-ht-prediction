@@ -4,6 +4,7 @@ RESULTS = ("1", "X", "2")
 COMBOS = tuple(f"{ht}/{ft}" for ht in RESULTS for ft in RESULTS)
 # Cached historical index keeps multi-fixture analysis from rescanning the CSV.
 _HISTORY_CACHE = None
+_GLOBAL_PRIOR_CACHE = {}
 
 def _history_index():
     global _HISTORY_CACHE
@@ -39,6 +40,27 @@ def _result(a, b):
 
 def _inverse(result):
     return "2" if result == "1" else ("1" if result == "2" else "X")
+
+
+def _global_joint_prior(before_date):
+    cached = _GLOBAL_PRIOR_CACHE.get(before_date)
+    if cached is not None:
+        return cached
+    counts = {combo: 1.0 for combo in COMBOS}
+    for match in load_matches():
+        day = str(match.get("match_date", ""))
+        if not day or day >= before_date:
+            continue
+        try:
+            ht = _result(float(match["ht_home"]), float(match["ht_away"]))
+            ft = _result(float(match["ft_home"]), float(match["ft_away"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+        counts[f"{ht}/{ft}"] += 1.0
+    total = sum(counts.values())
+    prior = {combo: counts[combo] / total for combo in COMBOS}
+    _GLOBAL_PRIOR_CACHE[before_date] = prior
+    return prior
 
 
 def _team_rows(team, before_date, venue, limit=20):
@@ -97,7 +119,7 @@ def _team_profile(team, before_date, role, venue, history_limit=20, venue_limit=
     return ht_prob, conditional, len(all_rows), len(venue_rows)
 
 
-def predict_htft(home_team, away_team, match_date, ft_probabilities=None, history_limit=20, venue_limit=20, smoothing=1.2, decay=12.0, all_weight=0.4):
+def predict_htft(home_team, away_team, match_date, ft_probabilities=None, history_limit=20, venue_limit=20, smoothing=1.2, decay=12.0, all_weight=0.4, global_weight=0.25):
     home = _team_profile(home_team, match_date, "home", "home", history_limit, venue_limit, smoothing, decay, all_weight)
     away = _team_profile(away_team, match_date, "away", "away", history_limit, venue_limit, smoothing, decay, all_weight)
     raw_ht = {
@@ -124,6 +146,18 @@ def predict_htft(home_team, away_team, match_date, ft_probabilities=None, histor
 
     total = sum(probabilities.values())
     probabilities = {combo: value / total for combo, value in probabilities.items()}
+
+    # Team histories are sparse for rare transitions. Blend with the strictly
+    # pre-match league-wide HT/FT joint prior, then recalibrate the marginals.
+    global_weight = min(0.60, max(0.0, float(global_weight)))
+    if global_weight:
+        prior = _global_joint_prior(match_date)
+        probabilities = {
+            combo: (1.0 - global_weight) * probabilities[combo] + global_weight * prior[combo]
+            for combo in COMBOS
+        }
+        total = sum(probabilities.values())
+        probabilities = {combo: value / total for combo, value in probabilities.items()}
 
     # Optional W8 full-time probabilities constrain the FT marginal while
     # preserving team-specific HT-to-FT transition relationships.
@@ -190,5 +224,6 @@ def predict_htft(home_team, away_team, match_date, ft_probabilities=None, histor
         "venue_limit": venue_limit,
         "smoothing": smoothing,
         "decay": decay,
-        "all_weight": all_weight
+        "all_weight": all_weight,
+        "global_weight": global_weight
     }
