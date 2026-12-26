@@ -11,6 +11,7 @@ on:
       - "train/evaluate_elo_1x2.py"
       - "W8_MAIN_5994.json"
       - "metadata_5994.json"
+      - ".github/workflows/train-htft.yml"
       - "htft_top5_leagues_dataset_CLEAN_5994.csv"
   workflow_dispatch:
 permissions:
