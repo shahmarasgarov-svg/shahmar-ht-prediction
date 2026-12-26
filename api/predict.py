@@ -7,10 +7,10 @@ from http.server import BaseHTTPRequestHandler
 
 
 ROOT = Path(__file__).resolve().parents[1]
-META_PATH = ROOT / "metadata.json"
-DATA_PATH = ROOT / "htft_top5_leagues_dataset.csv"
-W8_PATH = ROOT / "W8_MAIN.json"
-W7_PATH = ROOT / "W7_BACKUP.json"
+META_PATH = ROOT / "metadata_5994.json"
+DATA_PATH = ROOT / "htft_top5_leagues_dataset_CLEAN_5994.csv"
+W8_PATH = ROOT / "W8_MAIN_5994.json"
+W7_PATH = ROOT / "W7_BACKUP_5994.json"
 
 with META_PATH.open("r", encoding="utf-8") as f:
     META = json.load(f)
