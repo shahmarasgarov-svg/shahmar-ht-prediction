@@ -36,11 +36,39 @@ def fetch_league(item):
         "https://site.api.espn.com/apis/site/v2/sports/soccer/"
         + slug + "/scoreboard?dates=" + start + "-" + end + "&limit=300"
     )
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=18) as response:
-        data = json.loads(response.read().decode("utf-8"))
+    def request_json(target):
+        req = urllib.request.Request(target, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=18) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    try:
+        data = request_json(url)
+        events = data.get("events", [])
+    except urllib.error.HTTPError:
+        # Some ESPN league feeds reject date ranges; retry one date at a time.
+        events = []
+        cursor = datetime.strptime(start, "%Y%m%d").date()
+        last = datetime.strptime(end, "%Y%m%d").date()
+        while cursor <= last:
+            day = cursor.strftime("%Y%m%d")
+            day_url = (
+                "https://site.api.espn.com/apis/site/v2/sports/soccer/"
+                + slug + "/scoreboard?dates=" + day + "&limit=300"
+            )
+            try:
+                events.extend(request_json(day_url).get("events", []))
+            except Exception:
+                pass
+            cursor += timedelta(days=1)
+
     output = []
-    for event in data.get("events", []):
+    seen = set()
+    for event in events:
+        event_id = str(event.get("id") or "")
+        if event_id and event_id in seen:
+            continue
+        if event_id:
+            seen.add(event_id)
         competitions = event.get("competitions") or []
         if not competitions:
             continue
