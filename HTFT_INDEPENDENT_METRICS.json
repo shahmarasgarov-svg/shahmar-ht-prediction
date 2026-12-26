@@ -4,7 +4,7 @@
   "test_rows": 1200,
   "accuracy": 0.28,
   "macro_f1": 0.14671832730016984,
-  "log_loss": 2.190746142056731,
+  "log_loss": 2.0709393679592387,
   "predicted_distribution": {
     "1/1": 396,
     "1/X": 24,
@@ -80,5 +80,63 @@
   "reversal_average_precision": 0.05890248333358472,
   "mean_reversal_probability": 0.1964274224312152,
   "mean_reversal_probability_actual": 0.19857760625324658,
-  "mean_reversal_probability_other": 0.19630227945744616
+  "mean_reversal_probability_other": 0.1963022794574462,
+  "dedicated_reversal_detector": {
+    "roc_auc": 0.5336165891721447,
+    "average_precision": 0.06755696752085814,
+    "actual_prevalence": 0.055,
+    "mean_score": 0.3237846814041814,
+    "thresholds": {
+      "0.1": {
+        "flagged": 1194,
+        "precision": 0.05527638190954774,
+        "recall": 1.0,
+        "f1": 0.10476190476190476
+      },
+      "0.15": {
+        "flagged": 1169,
+        "precision": 0.055603079555175364,
+        "recall": 0.9848484848484849,
+        "f1": 0.10526315789473684
+      },
+      "0.2": {
+        "flagged": 1075,
+        "precision": 0.05674418604651163,
+        "recall": 0.9242424242424242,
+        "f1": 0.10692375109553023
+      },
+      "0.25": {
+        "flagged": 949,
+        "precision": 0.05795574288724974,
+        "recall": 0.8333333333333334,
+        "f1": 0.10837438423645321
+      },
+      "0.3": {
+        "flagged": 731,
+        "precision": 0.0560875512995896,
+        "recall": 0.6212121212121212,
+        "f1": 0.1028858218318695
+      },
+      "0.35": {
+        "flagged": 484,
+        "precision": 0.0640495867768595,
+        "recall": 0.4696969696969697,
+        "f1": 0.11272727272727273
+      },
+      "0.4": {
+        "flagged": 260,
+        "precision": 0.06923076923076923,
+        "recall": 0.2727272727272727,
+        "f1": 0.11042944785276074
+      },
+      "0.45": {
+        "flagged": 89,
+        "precision": 0.07865168539325842,
+        "recall": 0.10606060606060606,
+        "f1": 0.09032258064516129
+      }
+    },
+    "direction_accuracy_on_actual_reversals": 0.5303030303030303,
+    "direction_support": 66
+  }
 }
