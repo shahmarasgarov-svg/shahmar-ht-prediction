@@ -13,7 +13,7 @@ METRICS = ROOT / "HTFT_METRICS.json"
 LEAGUES = ["france1", "germany1", "italy1", "premier", "spain1"]
 RESULTS = ["1", "X", "2"]
 CLASSES = [f"{h}/{f}" for h in RESULTS for f in RESULTS]
-FEATURES = [
+FEATURES = ([
 "home_last5_gf","home_last5_ga","home_last20_gf","home_last20_ga",
 "home_last5_ht_gf","home_last5_ht_ga","home_last20_ht_gf","home_last20_ht_ga",
 "home_venue_gf","home_venue_ga","home_venue_ht_gf","home_venue_ht_ga",
@@ -22,7 +22,7 @@ FEATURES = [
 "away_venue_gf","away_venue_ga","away_venue_ht_gf","away_venue_ht_ga",
 "league_france1","league_germany1","league_italy1","league_premier","league_spain1"] +
     [f"{side}_{scope}_history_{combo.replace('/', '_')}" 
-     for side in ("home", "away") for scope in ("last20", "venue20") for combo in CLASSES]
+     for side in ("home", "away") for scope in ("last20", "venue20") for combo in CLASSES])
 
 def mean(items, idx):
     return float(np.mean([x[idx] for x in items])) if items else 0.0
