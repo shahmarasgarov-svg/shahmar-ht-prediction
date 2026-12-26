@@ -54,6 +54,11 @@ meta=json.loads(META.read_text(encoding="utf-8"))
 features=meta["feature_columns"]
 classes=meta["class_order"]
 model=json.loads(MODEL.read_text(encoding="utf-8"))
+model_features=[x["feature_id"] for x in model["features_info"]["float_features"]]
+if features != model_features:
+    raise ValueError("Metadata feature order does not match CatBoost model feature order")
+if len(features) != 29:
+    raise ValueError(f"Expected 29 W8 features, got {len(features)}")
 cut=meta["test_first_date"][:10]
 
 history=defaultdict(list)
@@ -72,8 +77,10 @@ for day in sorted({r["match_date"] for r in rows}):
             continue
         actual=result(fh,fa)
         H=history[h]; A=history[a]
-        hv=[x for x in H if x[5]=="H"]
-        av=[x for x in A if x[5]=="A"]
+        # Match the original W8 training pipeline exactly: most recent 20
+        # home-venue / away-venue matches, not the full venue history.
+        hv=[x for x in H if x[5]=="H"][:20]
+        av=[x for x in A if x[5]=="A"][:20]
         def avg(items, idx):
             return sum(x[idx] for x in items)/len(items) if items else 0.0
         vals=[
@@ -113,23 +120,18 @@ for weight in (0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40):
            for base,elo in zip(w8_p,elo_p)]
     blend_sweep[f"elo_weight_{weight:.2f}"]=metric(w8_y,probs)
 
-w8_class_weights=meta.get("weights",{}).get("W8",{})
-w8_weighted_p=[]
-for p in w8_p:
-    q=[p[i]*float(w8_class_weights.get(RESULTS[i],1.0)) for i in range(3)]
-    z=sum(q)
-    w8_weighted_p.append([v/z for v in q])
-
 metrics={
  "test_first_date":cut,"test_last_date":max(test_dates),"test_rows":len(w8_y),
  "elo_parameters":{"initial_rating":1500,"k_factor":K,"home_advantage":HOME_ADV,
                    "elo_scale":ELO_SCALE,"draw_probability":DRAW_RATE},
  "w8_baseline":metric(w8_y,w8_p),
- "w8_metadata_weighted":metric(w8_y,w8_weighted_p),
  "elo_only":metric(elo_y,elo_p),
  "fixed_80_20_w8_elo_blend":metric(w8_y,blend_p),
  "blend_weight_sweep":blend_sweep,
- "note":"Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. Elo/blend are experimental and not activated."
+ "feature_parity_checks":{"feature_count":len(features),"metadata_matches_model_order":features==model_features,
+                          "venue_window":"last 20 home/away venue matches, matching training pipeline",
+                          "class_weights_applied_at_inference":False},
+ "note":"Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. W8 probabilities are used directly: CatBoost class weights are already part of training and are not multiplied again at inference. Elo/blend are experimental and not activated."
 }
 OUT.write_text(json.dumps(metrics,indent=2),encoding="utf-8")
 print(json.dumps(metrics,indent=2))
