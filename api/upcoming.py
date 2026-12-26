@@ -4,6 +4,7 @@ import urllib.error
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from http.server import BaseHTTPRequestHandler
 
 from api.predict import (
     load_matches, build_features, validate_features,
@@ -134,8 +135,22 @@ def analyze_fixture(match, team_index):
         match["w7"] = None
     return match
 
-class handler:
-    def __call__(self, request, context=None):
+class handler(BaseHTTPRequestHandler):
+    def _send(self, status, data):
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        self._send(200, {"ok": True})
+
+    def do_GET(self):
         try:
             now = datetime.now(BAKU)
             start = now.strftime("%Y%m%d")
@@ -153,22 +168,17 @@ class handler:
             team_index = get_team_index()
             analyzed = [analyze_fixture(m, team_index) for m in fixtures]
             analyzed.sort(key=lambda x: x["kickoff_baku"])
-            return {
-                "statusCode": 200,
-                "headers": {"Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*"},
-                "body": json.dumps({
-                    "ok": True,
-                    "source": "ESPN fixtures + merged Highlightly/Football Charts historical dataset",
-                    "dataset_as_of": max(m["match_date"] for m in load_matches()),
-                    "range": {"from": start, "to": end, "timezone": "Asia/Baku"},
-                    "count": len(analyzed),
-                    "matches": analyzed,
-                    "source_errors": errors
-                }, ensure_ascii=False)
-            }
+            self._send(200, {
+                "ok": True,
+                "source": "ESPN fixtures + merged Highlightly/Football Charts historical dataset",
+                "dataset_as_of": max(m["match_date"] for m in load_matches()),
+                "range": {"from": start, "to": end, "timezone": "Asia/Baku"},
+                "count": len(analyzed),
+                "matches": analyzed,
+                "source_errors": errors
+            })
         except Exception as exc:
-            return {
-                "statusCode": 500,
-                "headers": {"Content-Type": "application/json; charset=utf-8"},
-                "body": json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
-            }
+            self._send(500, {"ok": False, "error": str(exc)})
+
+    def log_message(self, format, *args):
+        return
