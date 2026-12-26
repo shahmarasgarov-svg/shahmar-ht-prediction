@@ -96,7 +96,7 @@ def _team_profile(team, before_date, role, venue):
     return ht_prob, conditional, len(all_rows), len(venue_rows)
 
 
-def predict_htft(home_team, away_team, match_date):
+def predict_htft(home_team, away_team, match_date, ft_probabilities=None):
     home = _team_profile(home_team, match_date, "home", "home")
     away = _team_profile(away_team, match_date, "away", "away")
     raw_ht = {
@@ -122,10 +122,31 @@ def predict_htft(home_team, away_team, match_date):
             )
 
     total = sum(probabilities.values())
-    probabilities = {
-        combo: round(value / total, 6)
-        for combo, value in probabilities.items()
-    }
+    probabilities = {combo: value / total for combo, value in probabilities.items()}
+
+    # Optional W8 full-time probabilities constrain the FT marginal while
+    # preserving team-specific HT-to-FT transition relationships.
+    if ft_probabilities:
+        target_ft = {
+            result: max(0.001, float(ft_probabilities.get(result, 0.0)))
+            for result in RESULTS
+        }
+        target_total = sum(target_ft.values())
+        target_ft = {result: target_ft[result] / target_total for result in RESULTS}
+        for _ in range(40):
+            for ht in RESULTS:
+                row_total = sum(probabilities[f"{ht}/{ft}"] for ft in RESULTS)
+                scale = ht_prob[ht] / max(row_total, 1e-12)
+                for ft in RESULTS:
+                    probabilities[f"{ht}/{ft}"] *= scale
+            for ft in RESULTS:
+                col_total = sum(probabilities[f"{ht}/{ft}"] for ht in RESULTS)
+                scale = target_ft[ft] / max(col_total, 1e-12)
+                for ht in RESULTS:
+                    probabilities[f"{ht}/{ft}"] *= scale
+
+    total = sum(probabilities.values())
+    probabilities = {combo: round(value / total, 6) for combo, value in probabilities.items()}
     best = max(probabilities, key=probabilities.get)
     reversal_probabilities = {
         "1/2": probabilities["1/2"],
@@ -163,5 +184,5 @@ def predict_htft(home_team, away_team, match_date):
         "away_sample": away[2],
         "away_venue_sample": away[3],
         "note": note,
-        "method": "factorized_team_ht_transition"
+        "method": "team_ht_transition_plus_w8_ft" if ft_probabilities else "factorized_team_ht_transition"
     }
