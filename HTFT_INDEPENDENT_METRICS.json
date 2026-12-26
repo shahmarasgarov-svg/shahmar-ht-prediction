@@ -1,0 +1,84 @@
+{
+  "method": "independent_ht_ft_random_forest",
+  "train_last_date": "2026-03-09",
+  "test_rows": 1200,
+  "accuracy": 0.28,
+  "macro_f1": 0.14671832730016984,
+  "log_loss": 2.190746142056731,
+  "predicted_distribution": {
+    "1/1": 396,
+    "1/X": 24,
+    "1/2": 11,
+    "X/1": 129,
+    "X/X": 105,
+    "X/2": 143,
+    "2/1": 18,
+    "2/X": 32,
+    "2/2": 342
+  },
+  "per_class": {
+    "1/1": {
+      "precision": 0.4166666666666667,
+      "recall": 0.4896142433234421,
+      "f1-score": 0.45020463847203274,
+      "support": 337.0
+    },
+    "1/X": {
+      "precision": 0.041666666666666664,
+      "recall": 0.0196078431372549,
+      "f1-score": 0.02666666666666667,
+      "support": 51.0
+    },
+    "1/2": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 34.0
+    },
+    "X/1": {
+      "precision": 0.12403100775193798,
+      "recall": 0.0975609756097561,
+      "f1-score": 0.10921501706484642,
+      "support": 164.0
+    },
+    "X/X": {
+      "precision": 0.21904761904761905,
+      "recall": 0.13529411764705881,
+      "f1-score": 0.16727272727272727,
+      "support": 170.0
+    },
+    "X/2": {
+      "precision": 0.14685314685314685,
+      "recall": 0.16030534351145037,
+      "f1-score": 0.15328467153284672,
+      "support": 131.0
+    },
+    "2/1": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 32.0
+    },
+    "2/X": {
+      "precision": 0.03125,
+      "recall": 0.014285714285714285,
+      "f1-score": 0.0196078431372549,
+      "support": 70.0
+    },
+    "2/2": {
+      "precision": 0.31871345029239767,
+      "recall": 0.5165876777251185,
+      "f1-score": 0.39421338155515373,
+      "support": 211.0
+    }
+  },
+  "reversal_support": 66,
+  "reversal_predicted": 29,
+  "reversal_precision": 0.06896551724137931,
+  "reversal_recall": 0.030303030303030304,
+  "reversal_auc": 0.536008230452675,
+  "reversal_average_precision": 0.05890248333358472,
+  "mean_reversal_probability": 0.1964274224312152,
+  "mean_reversal_probability_actual": 0.19857760625324658,
+  "mean_reversal_probability_other": 0.1963022794574462
+}
