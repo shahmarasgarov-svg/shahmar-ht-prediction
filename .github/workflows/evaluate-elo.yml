@@ -1,4 +1,4 @@
-name: Evaluate Elo 1X2 benchmark
+name: Evaluate Elo 1X2 benchmark (v2)
 on:
   push:
     branches: [backend-ht-model]
