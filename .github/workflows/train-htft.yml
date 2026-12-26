@@ -4,8 +4,7 @@ on:
     branches: [backend-ht-model]
     paths:
       - "api/htft_model.py"
-      - "train/evaluate_poisson_htft.py"
-      - "train/train_htft.py"
+      - "train/evaluate_independent_joint.py"
       - "htft_top5_leagues_dataset_CLEAN_5994.csv"
   workflow_dispatch:
 permissions:
@@ -21,13 +20,12 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install numpy scikit-learn
-      - run: python train/train_htft.py
-      - run: python train/evaluate_poisson_htft.py
+      - run: python train/evaluate_independent_joint.py
       - name: Commit evaluation metrics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add HTFT_METRICS.json HTFT_POISSON_METRICS.json HTFT_MODEL.json
+          git add HTFT_INDEPENDENT_METRICS.json
           git commit -m "Evaluate Poisson HTFT predictions" || echo "No metric changes"
           git pull --rebase origin backend-ht-model
           git push origin HEAD:backend-ht-model
