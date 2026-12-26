@@ -2,13 +2,37 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from api.predict import load_matches
+from api.predict import load_matches, team_history, num
 from api.htft_model import predict_htft
 
 rows = load_matches()
 if not rows:
     raise RuntimeError("Historical match dataset is empty.")
 sample = rows[-1]
+check_date = "2026-12-22"
+for team, venue in ((sample["home_team"], None), (sample["home_team"], "home"),
+                    (sample["away_team"], None), (sample["away_team"], "away")):
+    expected_history = []
+    for match in rows:
+        if match.get("match_date", "") >= check_date:
+            continue
+        is_home = match.get("home_team", "").strip().casefold() == team.casefold()
+        is_away = match.get("away_team", "").strip().casefold() == team.casefold()
+        if not (is_home or is_away):
+            continue
+        if venue == "home" and not is_home:
+            continue
+        if venue == "away" and not is_away:
+            continue
+        if is_home:
+            values = (num(match, "ft_home"), num(match, "ft_away"),
+                      num(match, "ht_home"), num(match, "ht_away"))
+        else:
+            values = (num(match, "ft_away"), num(match, "ft_home"),
+                      num(match, "ht_away"), num(match, "ht_home"))
+        expected_history.append((match.get("match_date", ""), *values))
+    expected_history.sort(key=lambda item: item[0], reverse=True)
+    assert team_history(team, check_date, venue) == expected_history
 result = predict_htft(
     sample["home_team"], sample["away_team"], "2026-12-22"
 )
