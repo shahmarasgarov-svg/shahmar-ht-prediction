@@ -126,7 +126,8 @@ def build_features(match):
     }
     for code in LEAGUES:
         features["league_" + code] = 1 if league == code else 0
-    return features, match_date
+    history_counts = {"home_all": len(hh), "away_all": len(ah), "home_venue": len(hv), "away_venue": len(av)}
+    return features, match_date, history_counts
 
 
 def validate_features(payload):
@@ -189,7 +190,8 @@ class handler(BaseHTTPRequestHandler):
                 "models": {"W8_MAIN": W8_PATH.is_file(), "W7_BACKUP": W7_PATH.is_file()},
                 "feature_count": len(FEATURES), "class_order": CLASS_ORDER,
                 "dataset_rows": len(rows),
-                "dataset_as_of": max(m["match_date"] for m in rows)
+                "dataset_as_of": max(m["match_date"] for m in rows),
+                "teams": sorted({m["home_team"].strip() for m in rows} | {m["away_team"].strip() for m in rows})
             })
         except Exception as exc:
             self._send(500, {"ok": False, "error": str(exc)})
@@ -206,17 +208,18 @@ class handler(BaseHTTPRequestHandler):
             if not isinstance(payload, dict):
                 raise ValueError("Body must be a JSON object.")
             if "match" in payload:
-                features, match_date = build_features(payload["match"])
+                features, match_date, history_counts = build_features(payload["match"])
                 row = validate_features({"features": features})
             else:
                 features = None
                 match_date = None
+                history_counts = None
                 row = validate_features(payload)
 
             result = {
                 "ok": True, "model_used": None, "primary": None,
                 "backup": None, "feature_count": len(FEATURES),
-                "features": features, "match_date": match_date
+                "features": features, "match_date": match_date, "history_counts": history_counts
             }
             w8_error = None
             try:
