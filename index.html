@@ -12,7 +12,7 @@ h1{margin:0;font-size:23px}
 header p{color:#9db0c9;margin-bottom:0}
 main{max-width:1200px;margin:auto;padding:22px}
 nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-nav a{padding:11px 15px;background:#172b44;color:#fff;text-decoration:none;border-radius:8px}
+nav a{padding:11px 15px;background:#172b44;color:#fff;text-decoration:none;border-radius:8px}\n.fixture{background:#0c1a2d;border:1px solid #2a405b;padding:15px;border-radius:10px;margin:12px 0}.fixture-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.fixture-title{font-size:17px;font-weight:bold;margin:9px 0}.statsgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.statbox{background:#14243a;padding:10px;border-radius:8px;font-size:13px}.modelrow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.modelbox{background:#14243a;padding:10px;border-radius:8px}.modelbox strong{color:#43d6b0}.fixture small{color:#9db0c9}.fixture-warn{color:#f1d99b;font-size:13px;margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{background:#14243a;border:1px solid #2a405b;padding:18px;border-radius:12px;margin-bottom:15px}
 .number{font-size:27px;font-weight:bold;color:#43d6b0;margin:8px 0}
@@ -46,7 +46,7 @@ th{color:#8fa8c7}
 <a href="#dashboard">İdarə paneli</a>
 <a href="#matches">HT proqnozu</a>
 <a href="#models">W8 / W7</a>
-<a href="#archive">HT Arxivi</a>
+<a href="#upcoming">Qarşıdakı oyunlar</a>\n<a href="#archive">HT Arxivi</a>
 </nav>
 
 <section id="dashboard">
@@ -91,6 +91,14 @@ th{color:#8fa8c7}
 <div><small>W7 Macro F1</small><div class="number">0.4142</div></div>
 </div>
 <p class="note">Göstəricilər 31.08.2026–21.12.2026 tarixləri arasındakı 644 oyunluq son test dəstinin nəticələridir; gələcək oyunlara zəmanət vermir.</p>
+</section>
+
+<section id="upcoming" class="card">
+<h2>Qarşıdakı oyunlar — HT statistika və W8 / W7</h2>
+<p class="muted">Növbəti 7 günün başlamamış oyunları. Saatlar Bakı vaxtı ilə göstərilir. HT göstəriciləri 5 994 oyunluq birləşdirilmiş tarixi bazadan hesablanır.</p>
+<button id="refreshUpcoming" type="button">Oyunları yenilə</button>
+<p id="upcomingStatus" class="muted">Qarşıdakı oyunlar yüklənir...</p>
+<div id="upcomingList"></div>
 </section>
 
 <section id="archive" class="card">
@@ -195,7 +203,41 @@ function parseCSV(text){
  if(field.length||row.length){row.push(field.replace(/\r$/,''));rows.push(row);}
  return rows;
 }
-checkApi();
+
+async function loadUpcoming(){
+ const btn=$('refreshUpcoming'), status=$('upcomingStatus'), list=$('upcomingList');
+ if(btn){btn.disabled=true;btn.textContent='Yüklənir...';}
+ status.textContent='Qarşıdakı oyunlar və HT statistikaları alınır...';
+ list.innerHTML='';
+ try{
+  const response=await fetch('/api/upcoming');
+  const data=await response.json();
+  if(!response.ok||!data.ok) throw new Error(data.error||'Oyun siyahısı alınmadı');
+  status.textContent='Tapılan oyun: '+data.count+' · Tarixi baza: '+data.dataset_as_of+' · Mənbə: ESPN təqvimi + Highlightly/Football Charts tarixi baza';
+  if(!data.matches.length){
+   list.innerHTML='<p class="note">Növbəti 7 gün üçün bu liqalarda başlamamış oyun tapılmadı.</p>';
+  }else{
+   list.innerHTML=data.matches.map(m=>{
+    const prob=(p)=>p?'<div class="modelbox"><strong>'+p.name+'</strong><div>1: '+(p.value['1']*100).toFixed(1)+'% · X: '+(p.value.X*100).toFixed(1)+'% · 2: '+(p.value['2']*100).toFixed(1)+'%</div></div>':'<div class="modelbox">Proqnoz yoxdur</div>';
+    const hs=m.home_history, as=m.away_history;
+    const stats=m.statistics_available?
+      '<div class="statsgrid"><div class="statbox"><b>'+esc(m.matched_home)+'</b><br>Son 5 HT: vurulan '+hs.last5_ht_scored.toFixed(2)+' · buraxılan '+hs.last5_ht_conceded.toFixed(2)+'<br>Son 20 HT: vurulan '+hs.last20_ht_scored.toFixed(2)+' · buraxılan '+hs.last20_ht_conceded.toFixed(2)+'<br>Ev HT: '+hs.home_venue_ht_scored.toFixed(2)+' / '+hs.home_venue_ht_conceded.toFixed(2)+'</div><div class="statbox"><b>'+esc(m.matched_away)+'</b><br>Son 5 HT: vurulan '+as.last5_ht_scored.toFixed(2)+' · buraxılan '+as.last5_ht_conceded.toFixed(2)+'<br>Son 20 HT: vurulan '+as.last20_ht_scored.toFixed(2)+' · buraxılan '+as.last20_ht_conceded.toFixed(2)+'<br>Səfər HT: '+as.away_venue_ht_scored.toFixed(2)+' / '+as.away_venue_ht_conceded.toFixed(2)+'</div></div><div class="modelrow">'+prob({name:'W8 əsas',value:m.w8})+prob({name:'W7 ehtiyat',value:m.w7})+'</div><p class="muted">Tarixçə: ev sahibi '+m.history_counts.home_all+' oyun ('+m.history_counts.home_venue+' ev) · qonaq '+m.history_counts.away_all+' oyun ('+m.history_counts.away_venue+' səfər)</p>':
+      '<p class="fixture-warn">'+esc(m.statistics_note||'Tarixi statistika mövcud deyil. Proqnoz hesablanmadı.')+'</p>';
+    return '<article class="fixture"><div class="fixture-head"><small>'+esc(m.league_name)+'</small><small>'+esc(m.date)+' · '+esc(m.time)+' (Bakı)</small></div><div class="fixture-title">'+esc(m.home_team)+' — '+esc(m.away_team)+'</div>'+stats+'</article>';
+   }).join('');
+  }
+  if(data.source_errors&&data.source_errors.length){
+   status.textContent+=' · Bəzi liqalardan məlumat alınmadı ('+data.source_errors.length+').';
+  }
+ }catch(err){
+  status.textContent='Xəta: '+err.message;
+  list.innerHTML='<p class="note">Qarşıdakı oyunlar yüklənmədi. Yenidən cəhd et.</p>';
+ }finally{
+  if(btn){btn.disabled=false;btn.textContent='Oyunları yenilə';}
+ }
+}
+$('refreshUpcoming').addEventListener('click',loadUpcoming);
+\ncheckApi();\nloadUpcoming();
 </script>
 </body>
 </html>
