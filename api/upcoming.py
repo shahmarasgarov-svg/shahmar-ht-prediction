@@ -46,6 +46,7 @@ def fetch_league(item):
         events = data.get("events", [])
     except urllib.error.HTTPError:
         # Some ESPN league feeds reject date ranges; retry one date at a time.
+        events = []
         days = []
         cursor = datetime.strptime(start, "%Y%m%d").date()
         last = datetime.strptime(end, "%Y%m%d").date()
