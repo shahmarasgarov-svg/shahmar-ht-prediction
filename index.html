@@ -101,7 +101,7 @@ th{color:#8fa8c7}
 <p id="message" class="status"></p>
 <div style="overflow-x:auto">
 <table id="results">
-<thead><tr><th>Tarix</th><th>Ev sahibi</th><th>Qonaq</th><th>HT hesabı</th><th>Nəticə</th></tr></thead>
+<thead><tr><th>Tarix</th><th>Saat</th><th>Liqa</th><th>Matç</th><th>HT hesabı</th><th>HT nəticəsi</th></tr></thead>
 <tbody></tbody>
 </table>
 </div>
@@ -169,7 +169,11 @@ $('loadCsvButton').addEventListener('click',()=>{
   const headers=rows[0], index=name=>headers.indexOf(name);
   const tbody=document.querySelector('#results tbody');tbody.innerHTML='';
   for(const cols of rows.slice(1)){
-   const values=[cols[index('match_date')],cols[index('home_team')],cols[index('away_team')],cols[index('ht_home')]+' - '+cols[index('ht_away')],cols[index('ht_result')]];
+   const dateIndex=index('date')>=0?index('date'):index('match_date');
+   const leagueIndex=index('league_name')>=0?index('league_name'):index('league');
+   const home=cols[index('home_team')]??'';
+   const away=cols[index('away_team')]??'';
+   const values=[cols[dateIndex]??'',cols[index('time')]??'',cols[leagueIndex]??'',home+' — '+away,(cols[index('ht_home')]??'')+' - '+(cols[index('ht_away')]??''),cols[index('ht_result')]??''];
    const tr=document.createElement('tr');
    values.forEach(v=>{const td=document.createElement('td');td.textContent=v??'';tr.appendChild(td);});
    tbody.appendChild(tr);
