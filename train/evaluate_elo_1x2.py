@@ -121,7 +121,7 @@ for day in sorted({r["match_date"] for r in rows}):
 # Cross-check the hand-read JSON tree inference against CatBoost's native
 # binary model on the exact same chronological feature rows.
 native_model=CatBoostClassifier()
-native_model.load_model(str(ROOT / "W8_MAIN.cbm"))
+native_model.load_model(str(MODEL), format="json")
 native_raw=native_model.predict_proba(np.asarray(test_feature_rows,dtype=float))
 native_classes=[str(c) for c in native_model.classes_]
 native_probs=[]
