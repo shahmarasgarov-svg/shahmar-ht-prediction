@@ -109,6 +109,7 @@ th{color:#8fa8c7}
 </main>
 <script>
 const $ = id => document.getElementById(id);
+const esc = value => String(value??'').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
 const today = new Date();
 $('matchDate').value = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 
@@ -149,7 +150,7 @@ $('predictForm').addEventListener('submit',async e=>{
   const hc=data.history_counts||{};
   const low=(hc.home_all<5||hc.away_all<5||hc.home_venue<1||hc.away_venue<1);
   const coverage='Ev sahibi: '+hc.home_all+' oyun / '+hc.home_venue+' ev oyunu · Qonaq: '+hc.away_all+' oyun / '+hc.away_venue+' səfər oyunu';
-  out.innerHTML='<div class="card"><h3>'+payload.match.home_team+' — '+payload.match.away_team+'</h3><p class="status">Əsas nəticə: '+labels[data.prediction]+' · Model: '+data.model_used+'</p>'+render('W8 əsas model',data.primary)+render('W7 ehtiyat model',data.backup)+'<p class="muted">Dataset tarixi: '+data.dataset_as_of+' · 29 feature hesablandı.</p><p class="muted">'+coverage+'</p>'+(low?'<p class="note">Diqqət: komandaların tarixçəsi azdır. Bu proqnozun etibarlılığı aşağı ola bilər.</p>':'')+'</div>';
+  out.innerHTML='<div class="card"><h3>'+esc(payload.match.home_team)+' — '+esc(payload.match.away_team)+'</h3><p class="status">Əsas nəticə: '+labels[data.prediction]+' · Model: '+esc(data.model_used)+'</p>'+render('W8 əsas model',data.primary)+render('W7 ehtiyat model',data.backup)+'<p class="muted">Dataset tarixi: '+esc(data.dataset_as_of)+' · 29 feature hesablandı.</p><p class="muted">'+esc(coverage)+'</p>'+(low?'<p class="note">Diqqət: komandaların tarixçəsi azdır. Bu proqnozun etibarlılığı aşağı ola bilər.</p>':'')+'</div>';
  }catch(err){
   out.innerHTML='<p class="note">Xəta: '+err.message+'</p>';
  }finally{
