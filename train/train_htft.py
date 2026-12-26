@@ -229,7 +229,48 @@ metrics["separate_conditional_balanced"] = {
     "predicted_distribution": {c: int(np.sum(conditional_pred == c)) for c in CLASSES},
     "per_class": {c: {k: float(v) for k, v in conditional_report[c].items()} for c in CLASSES}
 }
-artifact = {"version":"HTFT_CONDITIONAL_MODELS_5", "features":FEATURES,
+# Dedicated reversal detector: HT winner loses the full-time match.
+is_reversal = np.isin(y_all, ["1/2", "2/1"]).astype(int)
+rev_train, rev_test = is_reversal[train_mask], is_reversal[test_mask]
+reversal_model = RandomForestClassifier(
+    n_estimators=700, max_depth=9, min_samples_leaf=5,
+    max_features=0.9, class_weight="balanced_subsample",
+    random_state=91, n_jobs=-1
+)
+reversal_model.fit(Xtr, rev_train)
+rev_prob_raw = reversal_model.predict_proba(Xte)
+rev_prob = rev_prob_raw[:, list(reversal_model.classes_).index(1)]
+from sklearn.metrics import roc_auc_score, average_precision_score, precision_recall_fscore_support
+rev_pred = (rev_prob >= 0.35).astype(int)
+rev_precision, rev_recall, rev_f1, _ = precision_recall_fscore_support(
+    rev_test, rev_pred, average="binary", zero_division=0
+)
+metrics["reversal_detector"] = {
+    "positive_support": int(rev_test.sum()),
+    "predicted_positive": int(rev_pred.sum()),
+    "roc_auc": float(roc_auc_score(rev_test, rev_prob)),
+    "average_precision": float(average_precision_score(rev_test, rev_prob)),
+    "threshold_0_35": {
+        "precision": float(rev_precision), "recall": float(rev_recall), "f1": float(rev_f1)
+    }
+}
+direction_mask_train = np.isin(ytr9, ["1/2", "2/1"])
+direction_mask_test = np.isin(yte9, ["1/2", "2/1"])
+direction_y_train = ytr9[direction_mask_train]
+direction_y_test = yte9[direction_mask_test]
+direction_model = RandomForestClassifier(
+    n_estimators=500, max_depth=8, min_samples_leaf=3,
+    class_weight="balanced", random_state=92, n_jobs=-1
+)
+direction_model.fit(Xtr[direction_mask_train], direction_y_train)
+direction_pred = direction_model.predict(Xte[direction_mask_test])
+direction_report = classification_report(direction_y_test, direction_pred,
+    labels=["1/2", "2/1"], output_dict=True, zero_division=0)
+metrics["reversal_direction"] = {
+    "accuracy": float(accuracy_score(direction_y_test, direction_pred)),
+    "per_class": {c: {k: float(v) for k, v in direction_report[c].items()} for c in ["1/2", "2/1"]}
+}
+artifact = {"version":"HTFT_REVERSAL_DETECTOR_6", "features":FEATURES,
             "ht_classes":RESULTS, "ft_classes":RESULTS,
             "ht_model":serialize_model(ht_model), "conditional_ft_model":serialize_model(ft_model),
             "direct_9class_model":serialize_model(direct_model),
