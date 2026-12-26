@@ -2,6 +2,7 @@ from api.predict import load_matches
 
 RESULTS = ("1", "X", "2")
 COMBOS = tuple(f"{ht}/{ft}" for ht in RESULTS for ft in RESULTS)
+# Cached historical index keeps multi-fixture analysis from rescanning the CSV.
 _HISTORY_CACHE = None
 
 def _history_index():
