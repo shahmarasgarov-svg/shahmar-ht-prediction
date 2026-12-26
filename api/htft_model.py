@@ -143,3 +143,5 @@ def predict_htft(home_team, away_team, match_date):
         "note": note,
         "method": "poisson_half_by_half_score_simulation"
     }
+
+# Chronological Poisson evaluation is maintained in train/evaluate_poisson_htft.py.
