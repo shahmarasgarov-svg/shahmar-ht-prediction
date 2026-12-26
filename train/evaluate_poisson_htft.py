@@ -23,21 +23,21 @@ def global_priors(hist):
  base=(sum(ht_f)/max(1,len(ht_f)),sum(ht_a)/max(1,len(ht_a)))
  sp={s:(sum(v[0])/max(1,len(v[0])),sum(v[1])/max(1,len(v[1]))) for s,v in states.items()}
  return base,sp
-def team_profile(rows,base,sp):
- overall=rows[-20:]; venue=[r for r in rows if r[5] in ("H","A")][-20:]
+def team_profile(rows,base,sp,role):
+ overall=rows[-20:]; venue=[r for r in rows if r[5]==role][-20:]
  ht=(.4*mean_rate(overall,0,base[0])+.6*mean_rate(venue,0,base[0]),
      .4*mean_rate(overall,1,base[1])+.6*mean_rate(venue,1,base[1]))
  cond={}
  for state in R:
   allstate=[r for r in rows[-50:] if r[4]==state]
-  vstate=[r for r in rows if r[5] in ("H","A") and r[4]==state][-30:]
+  vstate=[r for r in rows if r[5]==role and r[4]==state][-30:]
   # For each state, team second-half goals for and against are separately shrunk.
   f=.4*mean_rate(allstate,2,sp[state][0],10)+.6*mean_rate(vstate,2,sp[state][0],10)
   a=.4*mean_rate(allstate,3,sp[state][1],10)+.6*mean_rate(vstate,3,sp[state][1],10)
   cond[state]=(f,a)
  return ht,cond
 def predict(home,away,hist,base,sp):
- h=team_profile(hist[home],base,sp); a=team_profile(hist[away],base,sp)
+ h=team_profile(hist[home],base,sp,"H"); a=team_profile(hist[away],base,sp,"A")
  lht=max(.05,(h[0][0]+a[0][1])/2); lat=max(.05,(a[0][0]+h[0][1])/2)
  dh,da=pois(lht),pois(lat); p={c:0. for c in C}
  for hh,ph in enumerate(dh):
