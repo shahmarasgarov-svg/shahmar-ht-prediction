@@ -23,12 +23,41 @@ LEAGUE_MAP = {
 def norm(value):
     return "".join(ch for ch in str(value).casefold() if ch.isalnum())
 
+TEAM_ALIASES = {
+    "leeds united": "Leeds",
+    "nottingham forest": "Nottingham",
+    "manchester united": "Manchester Utd",
+    "newcastle united": "Newcastle",
+    "tottenham hotspur": "Tottenham",
+    "west ham united": "West Ham",
+    "wolverhampton wanderers": "Wolves",
+    "brighton and hove albion": "Brighton",
+    "sheffield united": "Sheffield Utd",
+    "sheffield wednesday": "Sheffield Wed",
+    "luton town": "Luton",
+    "ipswich town": "Ipswich",
+    "leicester city": "Leicester",
+    "norwich city": "Norwich",
+    "coventry city": "Coventry",
+    "queens park rangers": "QPR",
+    "stoke city": "Stoke",
+    "swansea city": "Swansea",
+    "cardiff city": "Cardiff",
+    "west bromwich albion": "West Brom",
+    "manchester city": "Manchester City",
+    "aston villa": "Aston Villa"
+}
+
 def get_team_index():
     teams = set()
     for row in load_matches():
         teams.add(row.get("home_team", "").strip())
         teams.add(row.get("away_team", "").strip())
-    return {norm(name): name for name in teams if name}
+    index = {norm(name): name for name in teams if name}
+    for source_name, dataset_name in TEAM_ALIASES.items():
+        if dataset_name in teams:
+            index[norm(source_name)] = dataset_name
+    return index
 
 def fetch_league(item):
     slug, (league_code, league_name), start, end = item
