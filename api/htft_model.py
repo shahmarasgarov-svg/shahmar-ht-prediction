@@ -129,6 +129,8 @@ def predict_htft(home_team, away_team, match_date):
         note = "Tarixçə məhduddur; HT/FT ehtimalı aşağı etibarlılıqla qiymətləndirilməlidir."
     return {
         "probabilities": probabilities,
+        "reversal_probabilities": {"1/2": probabilities["1/2"], "2/1": probabilities["2/1"]},
+        "reversal_best": max(("1/2", "2/1"), key=lambda key: probabilities[key]),
         "best": best,
         "home_sample": home_n,
         "home_venue_sample": home_vn,
