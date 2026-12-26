@@ -275,7 +275,7 @@
   "class_weight_exponent_0.9": {
     "accuracy": 0.26666666666666666,
     "macro_f1": 0.15726753220168113,
-    "log_loss": 2.1617672074425394,
+    "log_loss": 2.161767207442539,
     "predicted_distribution": {
       "1/1": 393,
       "1/X": 24,
@@ -641,6 +641,15 @@
       "precision": 0.06687898089171974,
       "recall": 0.3181818181818182,
       "f1": 0.11052631578947368
+    }
+  },
+  "hist_gradient_reversal": {
+    "roc_auc": 0.525012025012025,
+    "average_precision": 0.06467256057885755,
+    "threshold_0_35": {
+      "precision": 0.07234042553191489,
+      "recall": 0.25757575757575757,
+      "f1": 0.11295681063122924
     }
   },
   "reversal_direction": {
