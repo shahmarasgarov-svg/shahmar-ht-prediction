@@ -3,34 +3,54 @@ from pathlib import Path
 from collections import Counter
 import json
 import numpy as np
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, f1_score, log_loss, roc_auc_score, average_precision_score
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from api.predict import load_matches, build_features, validate_features, load_model, probabilities, W8_PATH
+from api.predict import load_matches, build_features, validate_features, LEAGUES
 from api.htft_model import predict_htft, COMBOS
 
+# Strict chronological holdout: never use the pre-trained W8 model here,
+# because metadata_5994 shows it was trained through 2026-08-30, inside this
+# holdout. Train a fresh 1X2 model only on rows dated <= train_last.
 rows = sorted(load_matches(), key=lambda x: (x.get('match_date', ''), x.get('time', '')))
 dates = sorted({r.get('match_date', '') for r in rows if r.get('match_date')})
 cut = max(1, min(len(dates)-1, int(len(dates)*0.80)))
 train_last = dates[cut-1]
+train = [r for r in rows if r.get('match_date', '') <= train_last and r.get('result') in ('1','X','2')]
 test = [r for r in rows if r.get('match_date', '') > train_last and r.get('htft_actual') in COMBOS]
-truth, pred_base, probs_base, pred_w8, probs_w8 = [], [], [], [], []
-w8_model = load_model('W8_MAIN', W8_PATH)
-for i, row in enumerate(test, 1):
-    base = predict_htft(row['home_team'], row['away_team'], row['match_date'])
-    features, match_date, counts = build_features({
+
+def feature_row(row):
+    features, _, _ = build_features({
         'league': row['league'], 'home_team': row['home_team'],
         'away_team': row['away_team'], 'match_date': row['match_date']
     })
-    w8 = probabilities(w8_model, validate_features({'features': features}))
-    blended = predict_htft(row['home_team'], row['away_team'], row['match_date'], w8)
+    return validate_features({'features': features})
+
+X_train = np.asarray([feature_row(r) for r in train], dtype=float)
+y_train = np.asarray([r['result'] for r in train])
+X_test = np.asarray([feature_row(r) for r in test], dtype=float)
+model = RandomForestClassifier(
+    n_estimators=500, max_depth=10, min_samples_leaf=10,
+    max_features=0.8, class_weight=None, random_state=42, n_jobs=-1
+)
+model.fit(X_train, y_train)
+class_index = {label: i for i, label in enumerate(model.classes_)}
+
+truth, pred_base, probs_base, pred_ft, probs_ft = [], [], [], [], []
+for i, (row, x) in enumerate(zip(test, X_test), 1):
+    base = predict_htft(row['home_team'], row['away_team'], row['match_date'])
+    p = model.predict_proba(x.reshape(1, -1))[0]
+    ft_probs = {label: float(p[class_index[label]]) if label in class_index else 0.0 for label in ('1','X','2')}
+    blended = predict_htft(row['home_team'], row['away_team'], row['match_date'], ft_probs)
     truth.append(row['htft_actual'])
     probs_base.append([base['probabilities'][c] for c in COMBOS])
     pred_base.append(max(base['probabilities'], key=base['probabilities'].get))
-    probs_w8.append([blended['probabilities'][c] for c in COMBOS])
-    pred_w8.append(max(blended['probabilities'], key=blended['probabilities'].get))
-    if i % 200 == 0: print(f'evaluated {i}/{len(test)}')
+    probs_ft.append([blended['probabilities'][c] for c in COMBOS])
+    pred_ft.append(max(blended['probabilities'], key=blended['probabilities'].get))
+    if i % 200 == 0:
+        print(f'evaluated {i}/{len(test)}')
 
 truth = np.asarray(truth)
 rev_true = np.isin(truth, ['1/2', '2/1'])
@@ -55,11 +75,15 @@ def score(name, pred, probs):
       '2/1_auc': float(roc_auc_score(truth == '2/1', probs[:, COMBOS.index('2/1')]))
     }
 metrics = {
-  'train_last_date': train_last, 'test_rows': int(len(test)),
-  'reversal_support': int(rev_true.sum()),
+  'train_last_date': train_last, 'train_rows': int(len(train)),
+  'test_rows': int(len(test)), 'reversal_support': int(rev_true.sum()),
   'actual_distribution': dict(Counter(truth)),
   'baseline': score('factorized_team_ht_transition', pred_base, probs_base),
-  'w8_blended': score('team_ht_transition_plus_w8_ft', pred_w8, probs_w8)
+  'strict_walk_forward_ft_blend': score('strict_train_only_1x2_plus_team_ht_transition', pred_ft, probs_ft),
+  'ft_model': {
+    'type': 'RandomForestClassifier', 'train_rows': int(len(train)),
+    'classes': list(model.classes_), 'parameters': model.get_params()
+  }
 }
 (ROOT/'HTFT_RUNTIME_METRICS.json').write_text(json.dumps(metrics, indent=2))
 print(json.dumps(metrics, indent=2))
