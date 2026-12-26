@@ -87,12 +87,12 @@ th{color:#8fa8c7}
 <section id="models" class="card">
 <h2>Model göstəriciləri</h2>
 <div class="grid">
-<div><small>W8 Accuracy</small><div class="number">43.01%</div></div>
-<div><small>W8 Macro F1</small><div class="number">0.4228</div></div>
+<div><small>W8 Accuracy</small><div class="number">45.96%</div></div>
+<div><small>W8 Macro F1</small><div class="number">0.4493</div></div>
 <div><small>W7 Accuracy</small><div class="number">42.08%</div></div>
 <div><small>W7 Macro F1</small><div class="number">0.4142</div></div>
 </div>
-<p class="note">Göstəricilər 31.08.2026–21.12.2026 tarixləri arasındakı 644 oyunluq son test dəstinin nəticələridir; gələcək oyunlara zəmanət vermir.</p>
+<p class="note">Göstəricilər 31.08.2026–21.12.2026 tarixləri arasındakı 644 oyunluq xronoloji testin yenidən hesablanmış nəticələridir; gələcək oyunlara zəmanət vermir.</p>
 </section>
 
 <section id="upcoming" class="card">
@@ -161,7 +161,10 @@ $('predictForm').addEventListener('submit',async e=>{
 
   const render=(name,p)=>p?'<h3>'+name+'</h3><p class="muted">'+favoriteStatus(p)+'</p><div class="probs">'+['1','X','2'].map(k=>'<div class="prob"><span>'+labels[k]+'</span><strong>'+((p[k]*100).toFixed(1))+'%</strong></div>').join('')+'</div>':'';
   const htf=data.htft;
-  const htftHtml=htf?'<div class="modelbox" style="margin-top:10px"><strong>HT/FT — taym / matç</strong><div class="muted">Taym: 1 '+(htf.ht_marginal['1']*100).toFixed(1)+'% · X '+(htf.ht_marginal.X*100).toFixed(1)+'% · 2 '+(htf.ht_marginal['2']*100).toFixed(1)+'%</div><div class="muted">Matç: 1 '+(htf.ft_marginal['1']*100).toFixed(1)+'% · X '+(htf.ft_marginal.X*100).toFixed(1)+'% · 2 '+(htf.ft_marginal['2']*100).toFixed(1)+'%</div><div class="probs">'+['1/1','1/X','1/2','X/1','X/X','X/2','2/1','2/X','2/2'].map(k=>'<div class="prob" style="'+(k===htf.best?'border-color:#43d6b0':(k===htf.reversal_best?'border-color:#f0b44c':''))+'"><span>'+k+'</span><strong>'+(htf.probabilities[k]*100).toFixed(1)+'%</strong></div>').join('')+'</div><p class="muted">Geri dönüş: '+(htf.reversal_total*100).toFixed(1)+'% · 2/1: '+(htf.reversal_probabilities['2/1']*100).toFixed(1)+'% · 1/2: '+(htf.reversal_probabilities['1/2']*100).toFixed(1)+'%</p></div>':'';
+  const rankedHtft=htf?Object.entries(htf.probabilities).sort((a,b)=>b[1]-a[1]).slice(0,3):[];
+  const rankedHtftHtml=rankedHtft.length?'<p class="status">Ən yüksək 3 HT/FT ssenarisi: '+rankedHtft.map(([k,v])=>k+' '+(v*100).toFixed(1)+'%').join(' · ')+'</p>':'';
+  const reversalScenario=htf?'<p class="status">Geri dönüş ssenarisi: '+htf.reversal_best+' — '+(htf.reversal_probabilities[htf.reversal_best]*100).toFixed(1)+'% (1/2 və 2/1 birlikdə '+(htf.reversal_total*100).toFixed(1)+'%)</p>':'';
+  const htftHtml=htf?'<div class="modelbox" style="margin-top:10px"><strong>HT/FT — taym / matç</strong>'+rankedHtftHtml+reversalScenario<div class="muted">Taym: 1 '+(htf.ht_marginal['1']*100).toFixed(1)+'% · X '+(htf.ht_marginal.X*100).toFixed(1)+'% · 2 '+(htf.ht_marginal['2']*100).toFixed(1)+'%</div><div class="muted">Matç: 1 '+(htf.ft_marginal['1']*100).toFixed(1)+'% · X '+(htf.ft_marginal.X*100).toFixed(1)+'% · 2 '+(htf.ft_marginal['2']*100).toFixed(1)+'%</div><div class="probs">'+['1/1','1/X','1/2','X/1','X/X','X/2','2/1','2/X','2/2'].map(k=>'<div class="prob" style="'+(k===htf.best?'border-color:#43d6b0':(k===htf.reversal_best?'border-color:#f0b44c':''))+'"><span>'+k+'</span><strong>'+(htf.probabilities[k]*100).toFixed(1)+'%</strong></div>').join('')+'</div><p class="muted">Geri dönüş: '+(htf.reversal_total*100).toFixed(1)+'% · 2/1: '+(htf.reversal_probabilities['2/1']*100).toFixed(1)+'% · 1/2: '+(htf.reversal_probabilities['1/2']*100).toFixed(1)+'%</p></div>':'';
   const hc=data.history_counts||{};
   const low=(hc.home_all<5||hc.away_all<5||hc.home_venue<1||hc.away_venue<1);
   const coverage='Ev sahibi: '+hc.home_all+' oyun / '+hc.home_venue+' ev oyunu · Qonaq: '+hc.away_all+' oyun / '+hc.away_venue+' səfər oyunu';
