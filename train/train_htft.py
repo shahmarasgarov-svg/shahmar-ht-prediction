@@ -28,31 +28,36 @@ with DATA.open(encoding="utf-8-sig", newline="") as f:
 matches.sort(key=lambda x: (x["match_date"], x.get("time","")))
 hist = defaultdict(list)
 X, y, dates = [], [], []
-for m in matches:
-    d, h, a = m["match_date"], m["home_team"].strip(), m["away_team"].strip()
-    try:
-        hh, ha = float(m["ht_home"]), float(m["ht_away"])
-        fh, fa = float(m["ft_home"]), float(m["ft_away"])
-        label = m.get("htft_actual") or ""
-    except (ValueError, TypeError, KeyError):
-        continue
-    if label not in CLASSES:
-        continue
-    H, A = hist[h], hist[a]
-    h5, h20, hv = H[-5:], H[-20:], [z for z in H if z[5] == "H"][-20:]
-    a5, a20, av = A[-5:], A[-20:], [z for z in A if z[5] == "A"][-20:]
-    row = [
-      mean(h5,0),mean(h5,1),mean(h20,0),mean(h20,1),
-      mean(h5,2),mean(h5,3),mean(h20,2),mean(h20,3),
-      mean(hv,0),mean(hv,1),mean(hv,2),mean(hv,3),
-      mean(a5,0),mean(a5,1),mean(a20,0),mean(a20,1),
-      mean(a5,2),mean(a5,3),mean(a20,2),mean(a20,3),
-      mean(av,0),mean(av,1),mean(av,2),mean(av,3)]
-    row += [1.0 if m["league"] == lg else 0.0 for lg in LEAGUES]
-    X.append(row); y.append(label); dates.append(d)
-    # Store each team's own perspective: GF, GA, HT GF, HT GA, date, venue.
-    hist[h].append((fh,fa,hh,ha,d,"H"))
-    hist[a].append((fa,fh,ha,hh,d,"A"))
+from itertools import groupby
+# Features for every fixture on a date use only matches from earlier dates.
+for day, day_iter in groupby(matches, key=lambda x: x["match_date"]):
+    pending = []
+    for m in list(day_iter):
+        d, h, a = m["match_date"], m["home_team"].strip(), m["away_team"].strip()
+        try:
+            hh, ha = float(m["ht_home"]), float(m["ht_away"])
+            fh, fa = float(m["ft_home"]), float(m["ft_away"])
+            label = m.get("htft_actual") or ""
+        except (ValueError, TypeError, KeyError):
+            continue
+        if label not in CLASSES:
+            continue
+        H, A = hist[h], hist[a]
+        h5, h20, hv = H[-5:], H[-20:], [z for z in H if z[5] == "H"][-20:]
+        a5, a20, av = A[-5:], A[-20:], [z for z in A if z[5] == "A"][-20:]
+        row = [
+          mean(h5,0),mean(h5,1),mean(h20,0),mean(h20,1),
+          mean(h5,2),mean(h5,3),mean(h20,2),mean(h20,3),
+          mean(hv,0),mean(hv,1),mean(hv,2),mean(hv,3),
+          mean(a5,0),mean(a5,1),mean(a20,0),mean(a20,1),
+          mean(a5,2),mean(a5,3),mean(a20,2),mean(a20,3),
+          mean(av,0),mean(av,1),mean(av,2),mean(av,3)]
+        row += [1.0 if m["league"] == lg else 0.0 for lg in LEAGUES]
+        X.append(row); y.append(label); dates.append(d)
+        pending.append((h,a,fh,fa,hh,ha,d))
+    for h,a,fh,fa,hh,ha,d in pending:
+        hist[h].append((fh,fa,hh,ha,d,"H"))
+        hist[a].append((fa,fh,ha,hh,d,"A"))
 
 X = np.asarray(X, dtype=float)
 y = np.asarray(y)
