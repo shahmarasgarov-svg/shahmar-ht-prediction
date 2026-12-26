@@ -60,6 +60,51 @@
     "1/2_auc": 0.48307436182019975,
     "2/1_auc": 0.5553296232876712
   },
+  "expanded_history": {
+    "method": "expanded_50_all_30_venue",
+    "accuracy": 0.2991666666666667,
+    "macro_f1": 0.13188562684470168,
+    "log_loss": 1.962750104135442,
+    "predicted_distribution": {
+      "1/1": 614,
+      "X/X": 113,
+      "X/2": 53,
+      "X/1": 82,
+      "2/2": 337,
+      "1/X": 1
+    },
+    "reversal_predicted": 0,
+    "reversal_precision": 0.0,
+    "reversal_recall": 0.0,
+    "reversal_auc": 0.5046029073806851,
+    "reversal_average_precision": 0.053971194850920196,
+    "mean_reversal_probability": 0.11002320000000002,
+    "1/2_auc": 0.5024467763091515,
+    "2/1_auc": 0.39902611301369867
+  },
+  "expanded_history_ft_blend": {
+    "method": "expanded_50_all_30_venue_plus_ft",
+    "accuracy": 0.30333333333333334,
+    "macro_f1": 0.13357965370554142,
+    "log_loss": 1.9446619426228084,
+    "predicted_distribution": {
+      "1/1": 620,
+      "X/2": 61,
+      "X/1": 128,
+      "2/2": 336,
+      "X/X": 53,
+      "2/X": 1,
+      "1/2": 1
+    },
+    "reversal_predicted": 1,
+    "reversal_precision": 0.0,
+    "reversal_recall": 0.0,
+    "reversal_auc": 0.4737921543477099,
+    "reversal_average_precision": 0.050248777513597825,
+    "mean_reversal_probability": 0.1165518825,
+    "1/2_auc": 0.4653793764504086,
+    "2/1_auc": 0.5694563356164384
+  },
   "ft_model": {
     "type": "RandomForestClassifier",
     "train_rows": 4794,
