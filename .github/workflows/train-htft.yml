@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install numpy scikit-learn
+      - run: pip install numpy scikit-learn catboost
       - run: python train/test_htft_runtime.py
       - run: python train/evaluate_runtime_htft.py
       - run: python train/evaluate_independent_joint.py
