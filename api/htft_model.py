@@ -68,9 +68,11 @@ def predict_htft(home_team, away_team, match_date):
     away_p, away_n, away_venue_n = _distribution(
         away_team, match_date, "away", "away"
     )
-    # Geometric blend emphasizes combinations supported by both teams' histories.
+    # Arithmetic pooling preserves comeback patterns that appear in either
+    # team's history. A geometric intersection suppresses 2/1 and 1/2 when
+    # only one side has enough examples of those transitions.
     combined = {
-        key: math.sqrt(home_p[key] * away_p[key]) for key in COMBOS
+        key: 0.5 * home_p[key] + 0.5 * away_p[key] for key in COMBOS
     }
     total = sum(combined.values())
     combined = {key: round(value / total, 6) for key, value in combined.items()}
