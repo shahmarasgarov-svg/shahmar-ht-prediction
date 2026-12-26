@@ -254,6 +254,26 @@ metrics["reversal_detector"] = {
         "precision": float(rev_precision), "recall": float(rev_recall), "f1": float(rev_f1)
     }
 }
+# Gradient-boosted binary reversal detector for comparison.
+from sklearn.ensemble import HistGradientBoostingClassifier
+positive_weight = float((len(rev_train) - rev_train.sum()) / max(1, rev_train.sum()))
+sample_weights = np.where(rev_train == 1, positive_weight, 1.0)
+hgb_reversal = HistGradientBoostingClassifier(
+    learning_rate=0.05, max_iter=250, max_leaf_nodes=15,
+    min_samples_leaf=25, l2_regularization=5.0, random_state=93
+)
+hgb_reversal.fit(Xtr, rev_train, sample_weight=sample_weights)
+hgb_prob = hgb_reversal.predict_proba(Xte)[:, list(hgb_reversal.classes_).index(1)]
+hgb_precision, hgb_recall, hgb_f1, _ = precision_recall_fscore_support(
+    rev_test, (hgb_prob >= 0.35).astype(int), average="binary", zero_division=0
+)
+metrics["hist_gradient_reversal"] = {
+    "roc_auc": float(roc_auc_score(rev_test, hgb_prob)),
+    "average_precision": float(average_precision_score(rev_test, hgb_prob)),
+    "threshold_0_35": {
+        "precision": float(hgb_precision), "recall": float(hgb_recall), "f1": float(hgb_f1)
+    }
+}
 direction_mask_train = np.isin(ytr9, ["1/2", "2/1"])
 direction_mask_test = np.isin(yte9, ["1/2", "2/1"])
 direction_y_train = ytr9[direction_mask_train]
@@ -270,7 +290,7 @@ metrics["reversal_direction"] = {
     "accuracy": float(accuracy_score(direction_y_test, direction_pred)),
     "per_class": {c: {k: float(v) for k, v in direction_report[c].items()} for c in ["1/2", "2/1"]}
 }
-artifact = {"version":"HTFT_REVERSAL_DETECTOR_6", "features":FEATURES,
+artifact = {"version":"HTFT_HIST_GRADIENT_REVERSAL_7", "features":FEATURES,
             "ht_classes":RESULTS, "ft_classes":RESULTS,
             "ht_model":serialize_model(ht_model), "conditional_ft_model":serialize_model(ft_model),
             "direct_9class_model":serialize_model(direct_model),
