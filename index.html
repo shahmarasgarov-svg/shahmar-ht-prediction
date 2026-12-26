@@ -140,6 +140,8 @@ async function checkApi(){
  }
 }
 
+function favoriteStatus(p){const ranked=['1','X','2'].map(k=>({k,v:Number(p?.[k]||0)})).sort((a,b)=>b.v-a.v);if(!ranked.length||ranked[0].v<0.40||ranked[0].v-ranked[1].v<0.07)return 'Aydın favorit yoxdur';return ranked[0].k==='1'?'Ev sahibi favorit':ranked[0].k==='2'?'Qonaq favorit':'Heç-heçə ehtimalı öndə'};
+
 $('predictForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const btn=$('predictButton'), out=$('predictionResult');
@@ -156,7 +158,7 @@ $('predictForm').addEventListener('submit',async e=>{
   const data=await response.json();
   if(!response.ok || !data.ok) throw new Error(data.error || 'Proqnoz alınmadı');
   const labels={'1':'Ev sahibi öndə','X':'Heç-heçə','2':'Qonaq öndə'};
-   const favoriteStatus=p=>{const ranked=['1','X','2'].map(k=>({k,v:Number(p?.[k]||0)})).sort((a,b)=>b.v-a.v);if(!ranked.length||ranked[0].v<0.40||ranked[0].v-ranked[1].v<0.07)return 'Aydın favorit yoxdur';return ranked[0].k==='1'?'Ev sahibi favorit':ranked[0].k==='2'?'Qonaq favorit':'Heç-heçə ehtimalı öndə'};
+
   const render=(name,p)=>p?'<h3>'+name+'</h3><p class="muted">'+favoriteStatus(p)+'</p><div class="probs">'+['1','X','2'].map(k=>'<div class="prob"><span>'+labels[k]+'</span><strong>'+((p[k]*100).toFixed(1))+'%</strong></div>').join('')+'</div>':'';
   const htf=data.htft;
   const htftHtml=htf?'<div class="modelbox" style="margin-top:10px"><strong>HT/FT — taym / matç</strong><div class="muted">Taym: 1 '+(htf.ht_marginal['1']*100).toFixed(1)+'% · X '+(htf.ht_marginal.X*100).toFixed(1)+'% · 2 '+(htf.ht_marginal['2']*100).toFixed(1)+'%</div><div class="muted">Matç: 1 '+(htf.ft_marginal['1']*100).toFixed(1)+'% · X '+(htf.ft_marginal.X*100).toFixed(1)+'% · 2 '+(htf.ft_marginal['2']*100).toFixed(1)+'%</div><div class="probs">'+['1/1','1/X','1/2','X/1','X/X','X/2','2/1','2/X','2/2'].map(k=>'<div class="prob" style="'+(k===htf.best?'border-color:#43d6b0':(k===htf.reversal_best?'border-color:#f0b44c':''))+'"><span>'+k+'</span><strong>'+(htf.probabilities[k]*100).toFixed(1)+'%</strong></div>').join('')+'</div><p class="muted">Geri dönüş: '+(htf.reversal_total*100).toFixed(1)+'% · 2/1: '+(htf.reversal_probabilities['2/1']*100).toFixed(1)+'% · 1/2: '+(htf.reversal_probabilities['1/2']*100).toFixed(1)+'%</p></div>':'';
