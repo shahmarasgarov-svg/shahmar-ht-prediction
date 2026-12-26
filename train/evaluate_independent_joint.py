@@ -175,3 +175,5 @@ metrics={"method":"independent_ht_ft_random_forest","train_last_date":str(train_
  "mean_reversal_probability_actual":float(rev_prob[rev_test].mean()),
  "mean_reversal_probability_other":float(rev_prob[~rev_test].mean())}
 OUT=ROOT/"HTFT_INDEPENDENT_METRICS.json"; OUT.write_text(json.dumps(metrics,indent=2)); print(json.dumps(metrics,indent=2))
+
+# Run this lightweight chronological HT/FT evaluation in CI.
