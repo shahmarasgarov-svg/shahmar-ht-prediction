@@ -44,7 +44,7 @@ def metric(y, probs):
     ll=-sum(math.log(max(eps,p[RESULTS.index(a)])) for a,p in zip(y,probs))/len(y)
     brier=sum(sum((p[j]-(1.0 if RESULTS[j]==a else 0.0))**2 for j in range(3)) for a,p in zip(y,probs))/len(y)
     return {"accuracy":acc,"log_loss":ll,"brier":brier,
-            "predicted_distribution":{c:pred.count(c) for c in RESULTS}}
+            "predicted_distribution":{c:pred.count(c) for c in RESULTS},\n            "actual_distribution":{c:y.count(c) for c in RESULTS}}
 
 with DATA.open(encoding="utf-8-sig", newline="") as f:
     rows=list(csv.DictReader(f))
@@ -112,11 +112,18 @@ for weight in (0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40):
            for base,elo in zip(w8_p,elo_p)]
     blend_sweep[f"elo_weight_{weight:.2f}"]=metric(w8_y,probs)
 
+w8_class_weights=meta.get("weights",{}).get("W8",{})
+w8_weighted_p=[]
+for p in w8_p:
+    q=[p[i]*float(w8_class_weights.get(RESULTS[i],1.0)) for i in range(3)]
+    z=sum(q)
+    w8_weighted_p.append([v/z for v in q])
+
 metrics={
  "test_first_date":cut,"test_last_date":max(test_dates),"test_rows":len(w8_y),
  "elo_parameters":{"initial_rating":1500,"k_factor":K,"home_advantage":HOME_ADV,
                    "elo_scale":ELO_SCALE,"draw_probability":DRAW_RATE},
- "w8_baseline":metric(w8_y,w8_p),
+ "w8_baseline":metric(w8_y,w8_p),\n "w8_metadata_weighted":metric(w8_y,w8_weighted_p),
  "elo_only":metric(elo_y,elo_p),
  "fixed_80_20_w8_elo_blend":metric(w8_y,blend_p),
  "blend_weight_sweep":blend_sweep,
