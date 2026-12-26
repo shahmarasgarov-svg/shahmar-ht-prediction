@@ -1,34 +1,25 @@
-import math
-from functools import lru_cache
-
 from api.predict import load_matches
 
-LABELS = ("1", "X", "2")
-COMBOS = tuple(f"{ht}/{ft}" for ht in LABELS for ft in LABELS)
+RESULTS = ("1", "X", "2")
+COMBOS = tuple(f"{ht}/{ft}" for ht in RESULTS for ft in RESULTS)
 
 
-def _result(home_goals, away_goals):
-    if home_goals > away_goals:
+def _result(a, b):
+    if a > b:
         return "1"
-    if home_goals < away_goals:
+    if a < b:
         return "2"
     return "X"
 
 
-def _poisson_probs(rate, maximum=7):
-    rate = max(0.05, min(float(rate), 4.0))
-    values = [math.exp(-rate)]
-    for goals in range(1, maximum + 1):
-        values.append(values[-1] * rate / goals)
-    tail = max(0.0, 1.0 - sum(values))
-    values[-1] += tail
-    return values
+def _inverse(result):
+    return "2" if result == "1" else ("1" if result == "2" else "X")
 
 
-def _team_profile(team, before_date, venue, matches):
+def _team_rows(team, before_date, venue, limit=20):
     target = team.strip().casefold()
     rows = []
-    for match in matches:
+    for match in load_matches():
         if match.get("match_date", "") >= before_date:
             continue
         home = match.get("home_team", "").strip().casefold()
@@ -41,109 +32,110 @@ def _team_profile(team, before_date, venue, matches):
         if venue == "away" and not is_away:
             continue
         try:
-            ht_h, ht_a = float(match["ht_home"]), float(match["ht_away"])
-            ft_h, ft_a = float(match["ft_home"]), float(match["ft_away"])
-        except (KeyError, TypeError, ValueError):
-            continue
-        if is_home:
-            rows.append((ht_h, ht_a, max(0.0, ft_h-ht_h), max(0.0, ft_a-ht_a)))
-        else:
-            rows.append((ht_a, ht_h, max(0.0, ft_a-ht_a), max(0.0, ft_h-ht_h)))
-    return rows[-20:]
-
-
-def _rates(rows, league_prior):
-    if not rows:
-        return league_prior, 0
-    # Empirical Bayes shrinkage avoids extreme rates for teams with little history.
-    n = len(rows)
-    prior_n = 6.0
-    cols = list(zip(*rows))
-    rates = []
-    for idx, prior in enumerate(league_prior):
-        observed = sum(cols[idx]) / n
-        rates.append((observed*n + prior*prior_n) / (n+prior_n))
-    return tuple(rates), n
-
-
-def _league_priors(matches, before_date):
-    total_ht = 0.0
-    total_second = 0.0
-    count = 0
-    for match in matches:
-        if match.get("match_date", "") >= before_date:
-            continue
-        try:
             hh, ha = float(match["ht_home"]), float(match["ht_away"])
             fh, fa = float(match["ft_home"]), float(match["ft_away"])
         except (KeyError, TypeError, ValueError):
             continue
-        total_ht += hh + ha
-        total_second += max(0.0, fh-hh) + max(0.0, fa-ha)
-        count += 1
-    if not count:
-        return (0.60, 0.60, 0.70, 0.70)
-    # Team-centric prior: each match contributes two team observations.
-    ht_rate = max(0.05, total_ht / (2.0*count))
-    second_rate = max(0.05, total_second / (2.0*count))
-    return (ht_rate, ht_rate, second_rate, second_rate)
+        if is_home:
+            rows.append((match.get("match_date", ""), _result(hh, ha) + "/" + _result(fh, fa)))
+        else:
+            rows.append((match.get("match_date", ""), _result(ha, hh) + "/" + _result(fa, fh)))
+    rows.sort(key=lambda row: row[0], reverse=True)
+    return rows[:limit]
+
+
+def _profile(rows):
+    # Smooth both the HT result and FT transition conditional on HT.
+    ht_counts = {result: 1.2 for result in RESULTS}
+    transition_counts = {
+        ht: {ft: 1.2 for ft in RESULTS} for ht in RESULTS
+    }
+    for index, (_, combo) in enumerate(rows):
+        ht, ft = combo.split("/")
+        weight = 1.0 / (1.0 + index / 12.0)
+        ht_counts[ht] += weight
+        transition_counts[ht][ft] += weight
+    total = sum(ht_counts.values())
+    ht_prob = {result: ht_counts[result] / total for result in RESULTS}
+    conditional = {}
+    for ht in RESULTS:
+        subtotal = sum(transition_counts[ht].values())
+        conditional[ht] = {
+            ft: transition_counts[ht][ft] / subtotal for ft in RESULTS
+        }
+    return ht_prob, conditional
+
+
+def _team_profile(team, before_date, role, venue):
+    all_rows = _team_rows(team, before_date, None, 20)
+    venue_rows = _team_rows(team, before_date, venue, 20)
+    all_ht, all_cond = _profile(all_rows)
+    venue_ht, venue_cond = _profile(venue_rows)
+    ht_prob = {
+        result: 0.4 * all_ht[result] + 0.6 * venue_ht[result]
+        for result in RESULTS
+    }
+    conditional = {
+        ht: {
+            ft: 0.4 * all_cond[ht][ft] + 0.6 * venue_cond[ht][ft]
+            for ft in RESULTS
+        }
+        for ht in RESULTS
+    }
+    return ht_prob, conditional, len(all_rows), len(venue_rows)
 
 
 def predict_htft(home_team, away_team, match_date):
-    matches = load_matches()
-    prior = _league_priors(matches, match_date)
-    home_all, home_n = _rates(_team_profile(home_team, match_date, None, matches), prior)
-    away_all, away_n = _rates(_team_profile(away_team, match_date, None, matches), prior)
-    home_venue, home_vn = _rates(_team_profile(home_team, match_date, "home", matches), prior)
-    away_venue, away_vn = _rates(_team_profile(away_team, match_date, "away", matches), prior)
+    home = _team_profile(home_team, match_date, "home", "home")
+    away = _team_profile(away_team, match_date, "away", "away")
+    raw_ht = {
+        ht: (home[0][ht] * away[0][_inverse(ht)]) ** 0.5
+        for ht in RESULTS
+    }
+    ht_total = sum(raw_ht.values())
+    ht_prob = {ht: raw_ht[ht] / ht_total for ht in RESULTS}
 
-    # Blend overall and venue-specific attack/defence rates.
-    def blend(all_rate, venue_rate):
-        return tuple(0.4*a + 0.6*v for a, v in zip(all_rate, venue_rate))
-
-    hr = blend(home_all, home_venue)
-    ar = blend(away_all, away_venue)
-    # Independent scoring intensities for each half; attack meets opponent defence.
-    lambdas = (
-        max(0.05, (hr[0] + ar[1]) / 2.0),
-        max(0.05, (ar[0] + hr[1]) / 2.0),
-        max(0.05, (hr[2] + ar[3]) / 2.0),
-        max(0.05, (ar[2] + hr[3]) / 2.0),
-    )
-    distributions = [_poisson_probs(x) for x in lambdas]
     probabilities = {combo: 0.0 for combo in COMBOS}
-    # Enumerate first-half and second-half scorelines, then aggregate into HT/FT.
-    for hh, ph in enumerate(distributions[0]):
-        for ha, pa in enumerate(distributions[1]):
-            ht = _result(hh, ha)
-            for sh, psh in enumerate(distributions[2]):
-                for sa, psa in enumerate(distributions[3]):
-                    ft = _result(hh+sh, ha+sa)
-                    probabilities[f"{ht}/{ft}"] += ph*pa*psh*psa
+    for ht in RESULTS:
+        raw_ft = {
+            ft: (
+                home[1][ht][ft]
+                * away[1][_inverse(ht)][_inverse(ft)]
+            ) ** 0.5
+            for ft in RESULTS
+        }
+        ft_total = sum(raw_ft.values())
+        for ft in RESULTS:
+            probabilities[f"{ht}/{ft}"] = (
+                ht_prob[ht] * raw_ft[ft] / ft_total
+            )
 
     total = sum(probabilities.values())
-    probabilities = {key: round(value/total, 6) for key, value in probabilities.items()}
+    probabilities = {
+        combo: round(value / total, 6)
+        for combo, value in probabilities.items()
+    }
     best = max(probabilities, key=probabilities.get)
+    reversal_probabilities = {
+        "1/2": probabilities["1/2"],
+        "2/1": probabilities["2/1"]
+    }
+    reversal_best = max(
+        ("1/2", "2/1"),
+        key=lambda combo: reversal_probabilities[combo]
+    )
     note = None
-    if min(home_n, away_n) < 5 or min(home_vn, away_vn) < 2:
+    if min(home[2], away[2]) < 10 or min(home[3], away[3]) < 5:
         note = "Tarixçə məhduddur; HT/FT ehtimalı aşağı etibarlılıqla qiymətləndirilməlidir."
     return {
         "probabilities": probabilities,
-        "reversal_probabilities": {"1/2": probabilities["1/2"], "2/1": probabilities["2/1"]},
-        "reversal_best": max(("1/2", "2/1"), key=lambda key: probabilities[key]),
+        "reversal_probabilities": reversal_probabilities,
+        "reversal_best": reversal_best,
         "best": best,
-        "home_sample": home_n,
-        "home_venue_sample": home_vn,
-        "away_sample": away_n,
-        "away_venue_sample": away_vn,
-        "goal_rates": {
-            "home_ht": round(lambdas[0], 3), "away_ht": round(lambdas[1], 3),
-            "home_second_half": round(lambdas[2], 3), "away_second_half": round(lambdas[3], 3)
-        },
+        "home_sample": home[2],
+        "home_venue_sample": home[3],
+        "away_sample": away[2],
+        "away_venue_sample": away[3],
         "note": note,
-        "method": "poisson_half_by_half_score_simulation"
+        "method": "factorized_team_ht_transition"
     }
-
-# Chronological Poisson evaluation is maintained in train/evaluate_poisson_htft.py.
-
-# Factorized team-transition evaluation added for the reversal outcome audit.
