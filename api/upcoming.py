@@ -1,0 +1,174 @@
+import json
+import urllib.request
+import urllib.error
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from api.predict import (
+    load_matches, build_features, validate_features,
+    load_model, probabilities, W8_PATH, W7_PATH
+)
+
+BAKU = ZoneInfo("Asia/Baku")
+LEAGUE_MAP = {
+    "eng.1": ("premier", "İngiltərə — Premier League"),
+    "esp.1": ("spain1", "İspaniya — La Liga"),
+    "ita.1": ("italy1", "İtaliya — Serie A"),
+    "ger.1": ("germany1", "Almaniya — Bundesliga"),
+    "fra.1": ("france1", "Fransa — Ligue 1"),
+}
+
+def norm(value):
+    return "".join(ch for ch in str(value).casefold() if ch.isalnum())
+
+def get_team_index():
+    teams = set()
+    for row in load_matches():
+        teams.add(row.get("home_team", "").strip())
+        teams.add(row.get("away_team", "").strip())
+    return {norm(name): name for name in teams if name}
+
+def fetch_league(item):
+    slug, (league_code, league_name), start, end = item
+    url = (
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/"
+        + slug + "/scoreboard?dates=" + start + "-" + end + "&limit=300"
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=18) as response:
+        data = json.loads(response.read().decode("utf-8"))
+    output = []
+    for event in data.get("events", []):
+        competitions = event.get("competitions") or []
+        if not competitions:
+            continue
+        comp = competitions[0]
+        status = (comp.get("status") or event.get("status") or {}).get("type", {})
+        if status.get("state") != "pre":
+            continue
+        competitors = comp.get("competitors") or []
+        home = next((x for x in competitors if x.get("homeAway") == "home"), None)
+        away = next((x for x in competitors if x.get("homeAway") == "away"), None)
+        if not home or not away:
+            continue
+        home_name = (home.get("team") or {}).get("displayName") or (home.get("team") or {}).get("name")
+        away_name = (away.get("team") or {}).get("displayName") or (away.get("team") or {}).get("name")
+        if not home_name or not away_name:
+            continue
+        kickoff = event.get("date") or comp.get("date")
+        if not kickoff:
+            continue
+        try:
+            utc_dt = datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
+            local_dt = utc_dt.astimezone(BAKU)
+        except Exception:
+            continue
+        if local_dt <= datetime.now(BAKU):
+            continue
+        output.append({
+            "id": str(event.get("id") or ""),
+            "league": league_code,
+            "league_name": league_name,
+            "date": local_dt.strftime("%Y-%m-%d"),
+            "time": local_dt.strftime("%H:%M"),
+            "kickoff_baku": local_dt.isoformat(),
+            "home_team": home_name,
+            "away_team": away_name,
+            "status": "not_started"
+        })
+    return output
+
+def analyze_fixture(match, team_index):
+    home_key, away_key = norm(match["home_team"]), norm(match["away_team"])
+    home = team_index.get(home_key)
+    away = team_index.get(away_key)
+    if not home or not away:
+        match["statistics_available"] = False
+        match["statistics_note"] = "Komanda adı tarixi bazada dəqiq uyğun gəlmədi."
+        match["home_history"] = None
+        match["away_history"] = None
+        match["w8"] = None
+        match["w7"] = None
+        return match
+    try:
+        features, match_date, counts = build_features({
+            "league": match["league"],
+            "home_team": home,
+            "away_team": away,
+            "match_date": match["date"]
+        })
+        row = validate_features({"features": features})
+        w8 = probabilities(load_model("W8_MAIN", W8_PATH), row)
+        w7 = probabilities(load_model("W7_BACKUP", W7_PATH), row)
+        match["statistics_available"] = True
+        match["statistics_note"] = None
+        match["matched_home"] = home
+        match["matched_away"] = away
+        match["history_counts"] = counts
+        match["home_history"] = {
+            "last5_ht_scored": features["home_last5_ht_gf"],
+            "last5_ht_conceded": features["home_last5_ht_ga"],
+            "last20_ht_scored": features["home_last20_ht_gf"],
+            "last20_ht_conceded": features["home_last20_ht_ga"],
+            "home_venue_ht_scored": features["home_venue_ht_gf"],
+            "home_venue_ht_conceded": features["home_venue_ht_ga"]
+        }
+        match["away_history"] = {
+            "last5_ht_scored": features["away_last5_ht_gf"],
+            "last5_ht_conceded": features["away_last5_ht_ga"],
+            "last20_ht_scored": features["away_last20_ht_gf"],
+            "last20_ht_conceded": features["away_last20_ht_ga"],
+            "away_venue_ht_scored": features["away_venue_ht_gf"],
+            "away_venue_ht_conceded": features["away_venue_ht_ga"]
+        }
+        match["w8"] = w8
+        match["w7"] = w7
+        match["history_counts"] = counts
+    except Exception as exc:
+        match["statistics_available"] = False
+        match["statistics_note"] = "Statistika hesablanmadı: " + str(exc)
+        match["home_history"] = None
+        match["away_history"] = None
+        match["w8"] = None
+        match["w7"] = None
+    return match
+
+class handler:
+    def __call__(self, request, context=None):
+        try:
+            now = datetime.now(BAKU)
+            start = now.strftime("%Y%m%d")
+            end = (now + timedelta(days=7)).strftime("%Y%m%d")
+            jobs = [(slug, info, start, end) for slug, info in LEAGUE_MAP.items()]
+            fixtures = []
+            errors = []
+            with ThreadPoolExecutor(max_workers=5) as pool:
+                futures = [pool.submit(fetch_league, job) for job in jobs]
+                for future in as_completed(futures):
+                    try:
+                        fixtures.extend(future.result())
+                    except Exception as exc:
+                        errors.append(str(exc))
+            team_index = get_team_index()
+            analyzed = [analyze_fixture(m, team_index) for m in fixtures]
+            analyzed.sort(key=lambda x: x["kickoff_baku"])
+            return {
+                "statusCode": 200,
+                "headers": {"Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*"},
+                "body": json.dumps({
+                    "ok": True,
+                    "source": "ESPN fixtures + merged Highlightly/Football Charts historical dataset",
+                    "dataset_as_of": max(m["match_date"] for m in load_matches()),
+                    "range": {"from": start, "to": end, "timezone": "Asia/Baku"},
+                    "count": len(analyzed),
+                    "matches": analyzed,
+                    "source_errors": errors
+                }, ensure_ascii=False)
+            }
+        except Exception as exc:
+            return {
+                "statusCode": 500,
+                "headers": {"Content-Type": "application/json; charset=utf-8"},
+                "body": json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
+            }
