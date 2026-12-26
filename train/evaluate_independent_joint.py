@@ -163,7 +163,7 @@ rev_pred=np.isin(pred,["1/2","2/1"])
 rep=classification_report(yte,pred,labels=CLASSES,output_dict=True,zero_division=0)
 metrics={"method":"independent_ht_ft_random_forest","train_last_date":str(train_end_date),"test_rows":int(len(yte)),
  "accuracy":float(accuracy_score(yte,pred)),"macro_f1":float(f1_score(yte,pred,labels=CLASSES,average="macro",zero_division=0)),
- "log_loss":float(log_loss(yte,joint,labels=CLASSES)),
+ "log_loss":float(log_loss(yte,joint[:,[CLASSES.index(c) for c in sorted(CLASSES)]],labels=sorted(CLASSES)),
  "predicted_distribution":{c:int(np.sum(pred==c)) for c in CLASSES},
  "per_class":{c:{k:float(v) for k,v in rep[c].items()} for c in CLASSES},
  "reversal_support":int(rev_test.sum()),"reversal_predicted":int(rev_pred.sum()),
@@ -174,6 +174,54 @@ metrics={"method":"independent_ht_ft_random_forest","train_last_date":str(train_
  "mean_reversal_probability":float(rev_prob.mean()),
  "mean_reversal_probability_actual":float(rev_prob[rev_test].mean()),
  "mean_reversal_probability_other":float(rev_prob[~rev_test].mean())}
+
+# Dedicated reversal detector: the target is rare, so evaluate ranking and
+# threshold trade-offs separately from the 9-class argmax.
+yrev_train = np.isin(
+    np.asarray([f"{h}/{f}" for h, f in zip(htr, ftr)]), ["1/2", "2/1"]
+)
+detector = RandomForestClassifier(
+    n_estimators=600, max_depth=7, min_samples_leaf=8,
+    max_features=0.8, class_weight="balanced_subsample",
+    random_state=73, n_jobs=-1
+).fit(Xtr, yrev_train)
+rev_score = detector.predict_proba(Xte)[:, list(detector.classes_).index(True)]
+thresholds = {}
+for threshold in (0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45):
+    flagged = rev_score >= threshold
+    tp = int(np.sum(flagged & rev_test))
+    thresholds[str(threshold)] = {
+        "flagged": int(flagged.sum()),
+        "precision": float(tp / max(1, flagged.sum())),
+        "recall": float(tp / max(1, rev_test.sum())),
+        "f1": float(2 * tp / max(1, flagged.sum() + rev_test.sum()))
+    }
+direction_train_mask = yrev_train
+direction_train = np.asarray([
+    "1/2" if h == "1" else "2/1"
+    for h, f in zip(htr[direction_train_mask], ftr[direction_train_mask])
+])
+direction_test_mask = rev_test
+direction_test = np.asarray([
+    "1/2" if h == "1" else "2/1"
+    for h, f in zip(hte[direction_test_mask], fte[direction_test_mask])
+])
+direction_model = RandomForestClassifier(
+    n_estimators=400, max_depth=5, min_samples_leaf=5,
+    max_features=0.8, class_weight="balanced",
+    random_state=91, n_jobs=-1
+).fit(Xtr[direction_train_mask], direction_train)
+direction_pred = direction_model.predict(Xte[direction_test_mask])
+metrics["dedicated_reversal_detector"] = {
+    "roc_auc": float(roc_auc_score(rev_test, rev_score)),
+    "average_precision": float(average_precision_score(rev_test, rev_score)),
+    "actual_prevalence": float(rev_test.mean()),
+    "mean_score": float(rev_score.mean()),
+    "thresholds": thresholds,
+    "direction_accuracy_on_actual_reversals": float(accuracy_score(direction_test, direction_pred)),
+    "direction_support": int(len(direction_test))
+}
+
 OUT=ROOT/"HTFT_INDEPENDENT_METRICS.json"; OUT.write_text(json.dumps(metrics,indent=2)); print(json.dumps(metrics,indent=2))
 
 # Run this lightweight chronological HT/FT evaluation in CI.
