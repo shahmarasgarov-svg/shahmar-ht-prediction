@@ -40,16 +40,31 @@ model.fit(X_train, y_train)
 class_index = {label: i for i, label in enumerate(model.classes_)}
 
 truth, pred_base, probs_base, pred_ft, probs_ft = [], [], [], [], []
+pred_expanded, probs_expanded, pred_expanded_ft, probs_expanded_ft = [], [], [], []
 for i, (row, x) in enumerate(zip(test, X_test), 1):
     base = predict_htft(row['home_team'], row['away_team'], row['match_date'])
     p = model.predict_proba(x.reshape(1, -1))[0]
     ft_probs = {label: float(p[class_index[label]]) if label in class_index else 0.0 for label in ('1','X','2')}
     blended = predict_htft(row['home_team'], row['away_team'], row['match_date'], ft_probs)
+    expanded = predict_htft(
+        row['home_team'], row['away_team'], row['match_date'],
+        history_limit=50, venue_limit=30, smoothing=1.2,
+        decay=24.0, all_weight=0.5
+    )
+    expanded_ft = predict_htft(
+        row['home_team'], row['away_team'], row['match_date'], ft_probs,
+        history_limit=50, venue_limit=30, smoothing=1.2,
+        decay=24.0, all_weight=0.5
+    )
     truth.append(row['htft_actual'])
     probs_base.append([base['probabilities'][c] for c in COMBOS])
     pred_base.append(max(base['probabilities'], key=base['probabilities'].get))
     probs_ft.append([blended['probabilities'][c] for c in COMBOS])
     pred_ft.append(max(blended['probabilities'], key=blended['probabilities'].get))
+    probs_expanded.append([expanded['probabilities'][c] for c in COMBOS])
+    pred_expanded.append(max(expanded['probabilities'], key=expanded['probabilities'].get))
+    probs_expanded_ft.append([expanded_ft['probabilities'][c] for c in COMBOS])
+    pred_expanded_ft.append(max(expanded_ft['probabilities'], key=expanded_ft['probabilities'].get))
     if i % 200 == 0:
         print(f'evaluated {i}/{len(test)}')
 
@@ -81,6 +96,8 @@ metrics = {
   'actual_distribution': dict(Counter(truth)),
   'baseline': score('factorized_team_ht_transition', pred_base, probs_base),
   'strict_walk_forward_ft_blend': score('strict_train_only_1x2_plus_team_ht_transition', pred_ft, probs_ft),
+  'expanded_history': score('expanded_50_all_30_venue', pred_expanded, probs_expanded),
+  'expanded_history_ft_blend': score('expanded_50_all_30_venue_plus_ft', pred_expanded_ft, probs_expanded_ft),
   'ft_model': {
     'type': 'RandomForestClassifier', 'train_rows': int(len(train)),
     'classes': list(model.classes_), 'parameters': model.get_params()
