@@ -1,26 +1,26 @@
 {
-  "method": "state_conditioned_second_half_poisson",
+  "method": "factorized_team_ht_transition",
   "train_last_date": "2026-03-09",
   "test_rows": 1200,
-  "accuracy": 0.32166666666666666,
-  "macro_f1": 0.0955566610829522,
-  "log_loss": 2.2126801207907647,
+  "accuracy": 0.29,
+  "macro_f1": 0.13761974536206498,
+  "log_loss": 2.1399346284944993,
   "predicted_distribution": {
-    "1/1": 798,
-    "1/X": 0,
-    "1/2": 0,
-    "X/1": 0,
-    "X/X": 2,
-    "X/2": 0,
+    "1/1": 569,
+    "1/X": 1,
+    "1/2": 1,
+    "X/1": 117,
+    "X/X": 156,
+    "X/2": 80,
     "2/1": 0,
     "2/X": 0,
-    "2/2": 400
+    "2/2": 276
   },
   "per_class": {
     "1/1": {
-      "precision": 0.33458646616541354,
-      "recall": 0.7922848664688428,
-      "f1-score": 0.47048458149779737,
+      "precision": 0.34797891036906853,
+      "recall": 0.5875370919881305,
+      "f1-score": 0.4370860927152318,
       "support": 337.0
     },
     "1/X": {
@@ -36,21 +36,21 @@
       "support": 34.0
     },
     "X/1": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
+      "precision": 0.15384615384615385,
+      "recall": 0.10975609756097561,
+      "f1-score": 0.12811387900355872,
       "support": 164.0
     },
     "X/X": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
+      "precision": 0.16025641025641027,
+      "recall": 0.14705882352941177,
+      "f1-score": 0.15337423312883436,
       "support": 170.0
     },
     "X/2": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
+      "precision": 0.1875,
+      "recall": 0.11450381679389313,
+      "f1-score": 0.14218009478672985,
       "support": 131.0
     },
     "2/1": {
@@ -66,14 +66,19 @@
       "support": 70.0
     },
     "2/2": {
-      "precision": 0.2975,
-      "recall": 0.5639810426540285,
-      "f1-score": 0.3895253682487725,
+      "precision": 0.3333333333333333,
+      "recall": 0.43601895734597157,
+      "f1-score": 0.37782340862423,
       "support": 211.0
     }
   },
   "reversal_support": 66,
-  "reversal_predicted": 0,
+  "reversal_predicted": 1,
   "reversal_precision": 0.0,
-  "reversal_recall": 0.0
+  "reversal_recall": 0.0,
+  "reversal_auc": 0.5007215007215008,
+  "reversal_average_precision": 0.05497845244476972,
+  "mean_reversal_probability": 0.1325770337675188,
+  "mean_reversal_probability_actual": 0.1312143136986338,
+  "mean_reversal_probability_other": 0.13265634551755978
 }
