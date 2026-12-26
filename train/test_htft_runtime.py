@@ -53,6 +53,13 @@ assert abs(blended["ft_marginal"]["1"] - 0.50) < 0.001
 assert abs(blended["ft_marginal"]["X"] - 0.30) < 0.001
 assert abs(blended["ft_marginal"]["2"] - 0.20) < 0.001
 assert blended["method"] == "team_ht_transition_plus_w8_ft"
+expanded = predict_htft(
+    sample["home_team"], sample["away_team"], "2026-12-22",
+    history_limit=50, venue_limit=30, smoothing=1.2,
+    decay=24.0, all_weight=0.5
+)
+assert abs(sum(expanded["probabilities"].values()) - 1.0) < 0.001
+assert expanded["history_limit"] == 50 and expanded["venue_limit"] == 30
 print({
     "best": result["best"],
     "reversal_best": result["reversal_best"],
