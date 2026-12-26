@@ -71,10 +71,11 @@ th{color:#8fa8c7}
 <option value="germany1">Almaniya — Bundesliga</option>
 <option value="france1">Fransa — Ligue 1</option>
 </select></div>
-<div><label for="home">Ev sahibi</label><input id="home" required placeholder="Məs: Arsenal"></div>
-<div><label for="away">Qonaq</label><input id="away" required placeholder="Məs: Chelsea"></div>
+<div><label for="home">Ev sahibi</label><input id="home" list="teamNames" required placeholder="Məs: Arsenal"></div>
+<div><label for="away">Qonaq</label><input id="away" list="teamNames" required placeholder="Məs: Chelsea"></div>
 <div><label for="matchDate">Oyun tarixi</label><input id="matchDate" type="date" required></div>
 </div>
+<datalist id="teamNames"></datalist>
 <button id="predictButton" type="submit">HT proqnozunu hesabla</button>
 </form>
 <div id="predictionResult" aria-live="polite"></div>
@@ -120,6 +121,7 @@ async function checkApi(){
   $('apiInfo').textContent='W8/W7 mövcuddur · '+d.feature_count+' feature';
   $('datasetRows').textContent=Number(d.dataset_rows).toLocaleString('en-US');
   $('datasetDate').textContent='Məlumat tarixi: '+d.dataset_as_of;
+  $('teamNames').innerHTML=(d.teams||[]).map(t=>'<option value="'+String(t).replace(/&/g,'&amp;').replace(/\"/g,'&quot;')+'">').join('');
  }catch(e){
   $('apiStatus').textContent='OFF';
   $('apiInfo').textContent=e.message;
@@ -144,7 +146,10 @@ $('predictForm').addEventListener('submit',async e=>{
   if(!response.ok || !data.ok) throw new Error(data.error || 'Proqnoz alınmadı');
   const labels={'1':'Ev sahibi öndə','X':'Heç-heçə','2':'Qonaq öndə'};
   const render=(name,p)=>p?'<h3>'+name+'</h3><div class="probs">'+['1','X','2'].map(k=>'<div class="prob"><span>'+labels[k]+'</span><strong>'+((p[k]*100).toFixed(1))+'%</strong></div>').join('')+'</div>':'';
-  out.innerHTML='<div class="card"><h3>'+payload.match.home_team+' — '+payload.match.away_team+'</h3><p class="status">Əsas nəticə: '+labels[data.prediction]+' · Model: '+data.model_used+'</p>'+render('W8 əsas model',data.primary)+render('W7 ehtiyat model',data.backup)+'<p class="muted">Dataset tarixi: '+data.dataset_as_of+' · 29 feature hesablandı.</p></div>';
+  const hc=data.history_counts||{};
+  const low=(hc.home_all<5||hc.away_all<5||hc.home_venue<1||hc.away_venue<1);
+  const coverage='Ev sahibi: '+hc.home_all+' oyun / '+hc.home_venue+' ev oyunu · Qonaq: '+hc.away_all+' oyun / '+hc.away_venue+' səfər oyunu';
+  out.innerHTML='<div class="card"><h3>'+payload.match.home_team+' — '+payload.match.away_team+'</h3><p class="status">Əsas nəticə: '+labels[data.prediction]+' · Model: '+data.model_used+'</p>'+render('W8 əsas model',data.primary)+render('W7 ehtiyat model',data.backup)+'<p class="muted">Dataset tarixi: '+data.dataset_as_of+' · 29 feature hesablandı.</p><p class="muted">'+coverage+'</p>'+(low?'<p class="note">Diqqət: komandaların tarixçəsi azdır. Bu proqnozun etibarlılığı aşağı ola bilər.</p>':'')+'</div>';
  }catch(err){
   out.innerHTML='<p class="note">Xəta: '+err.message+'</p>';
  }finally{
