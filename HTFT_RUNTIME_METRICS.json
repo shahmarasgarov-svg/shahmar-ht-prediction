@@ -1,5 +1,6 @@
 {
   "train_last_date": "2026-03-09",
+  "train_rows": 4794,
   "test_rows": 1200,
   "reversal_support": 66,
   "actual_distribution": {
@@ -36,27 +37,57 @@
     "1/2_auc": 0.49405963071334874,
     "2/1_auc": 0.3316834332191781
   },
-  "w8_blended": {
-    "method": "team_ht_transition_plus_w8_ft",
-    "accuracy": 0.29,
-    "macro_f1": 0.13767553179030298,
-    "log_loss": 2.0082100379635053,
+  "strict_walk_forward_ft_blend": {
+    "method": "strict_train_only_1x2_plus_team_ht_transition",
+    "accuracy": 0.3,
+    "macro_f1": 0.13898046080092769,
+    "log_loss": 1.9688094449914122,
     "predicted_distribution": {
-      "X/X": 415,
-      "1/1": 474,
-      "X/1": 48,
-      "2/2": 220,
-      "1/X": 8,
-      "X/2": 26,
-      "2/X": 9
+      "X/1": 160,
+      "1/1": 600,
+      "X/2": 85,
+      "2/2": 303,
+      "X/X": 50,
+      "2/X": 1,
+      "1/2": 1
     },
-    "reversal_predicted": 0,
+    "reversal_predicted": 1,
     "reversal_precision": 0.0,
     "reversal_recall": 0.0,
-    "reversal_auc": 0.5108759553203998,
-    "reversal_average_precision": 0.057654114841280385,
-    "mean_reversal_probability": 0.11802113749999998,
-    "1/2_auc": 0.5049440016143678,
-    "2/1_auc": 0.48492348030821913
+    "reversal_auc": 0.4710464432686655,
+    "reversal_average_precision": 0.05124092912844344,
+    "mean_reversal_probability": 0.13872489000000002,
+    "1/2_auc": 0.48307436182019975,
+    "2/1_auc": 0.5553296232876712
+  },
+  "ft_model": {
+    "type": "RandomForestClassifier",
+    "train_rows": 4794,
+    "classes": [
+      "1",
+      "2",
+      "X"
+    ],
+    "parameters": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 10,
+      "max_features": 0.8,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 10,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 500,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    }
   }
 }
