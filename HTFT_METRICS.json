@@ -5,6 +5,78 @@
   "train_last_date": "2026-03-09",
   "test_first_date": "2026-03-13",
   "test_last_date": "2026-12-21",
+  "weighted_historical_baseline": {
+    "accuracy": 0.22666666666666666,
+    "macro_f1": 0.09509798830296672,
+    "log_loss": 2.196449621420704,
+    "predicted_distribution": {
+      "1/1": 523,
+      "1/X": 1,
+      "1/2": 0,
+      "X/1": 49,
+      "X/X": 105,
+      "X/2": 57,
+      "2/1": 1,
+      "2/X": 0,
+      "2/2": 464
+    },
+    "per_class": {
+      "1/1": {
+        "precision": 0.3173996175908222,
+        "recall": 0.49258160237388726,
+        "f1-score": 0.386046511627907,
+        "support": 337.0
+      },
+      "1/X": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 51.0
+      },
+      "1/2": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 34.0
+      },
+      "X/1": {
+        "precision": 0.10204081632653061,
+        "recall": 0.03048780487804878,
+        "f1-score": 0.046948356807511735,
+        "support": 164.0
+      },
+      "X/X": {
+        "precision": 0.17142857142857143,
+        "recall": 0.10588235294117647,
+        "f1-score": 0.13090909090909092,
+        "support": 170.0
+      },
+      "X/2": {
+        "precision": 0.10526315789473684,
+        "recall": 0.04580152671755725,
+        "f1-score": 0.06382978723404255,
+        "support": 131.0
+      },
+      "2/1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 32.0
+      },
+      "2/X": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 70.0
+      },
+      "2/2": {
+        "precision": 0.16594827586206898,
+        "recall": 0.36492890995260663,
+        "f1-score": 0.22814814814814816,
+        "support": 211.0
+      }
+    }
+  },
   "ht_accuracy": 0.43583333333333335,
   "ft_accuracy": 0.63,
   "joint_accuracy": 0.32083333333333336,
@@ -668,5 +740,82 @@
         "support": 32.0
       }
     }
+  },
+  "independent_marginal_joint": {
+    "accuracy": 0.28,
+    "macro_f1": 0.14697138568124096,
+    "log_loss": 2.1903243331275393,
+    "predicted_distribution": {
+      "1/1": 402,
+      "1/X": 23,
+      "1/2": 9,
+      "X/1": 126,
+      "X/X": 109,
+      "X/2": 152,
+      "2/1": 11,
+      "2/X": 34,
+      "2/2": 334
+    },
+    "per_class": {
+      "1/1": {
+        "precision": 0.4129353233830846,
+        "recall": 0.49258160237388726,
+        "f1-score": 0.44925575101488496,
+        "support": 337.0
+      },
+      "1/X": {
+        "precision": 0.043478260869565216,
+        "recall": 0.0196078431372549,
+        "f1-score": 0.02702702702702703,
+        "support": 51.0
+      },
+      "1/2": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 34.0
+      },
+      "X/1": {
+        "precision": 0.11904761904761904,
+        "recall": 0.09146341463414634,
+        "f1-score": 0.10344827586206896,
+        "support": 164.0
+      },
+      "X/X": {
+        "precision": 0.23853211009174313,
+        "recall": 0.15294117647058825,
+        "f1-score": 0.1863799283154122,
+        "support": 170.0
+      },
+      "X/2": {
+        "precision": 0.13815789473684212,
+        "recall": 0.16030534351145037,
+        "f1-score": 0.14840989399293286,
+        "support": 131.0
+      },
+      "2/1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 32.0
+      },
+      "2/X": {
+        "precision": 0.029411764705882353,
+        "recall": 0.014285714285714285,
+        "f1-score": 0.019230769230769232,
+        "support": 70.0
+      },
+      "2/2": {
+        "precision": 0.31736526946107785,
+        "recall": 0.5023696682464455,
+        "f1-score": 0.3889908256880734,
+        "support": 211.0
+      }
+    },
+    "reversal_auc": 0.5390946502057613,
+    "reversal_average_precision": 0.0602240450372936,
+    "mean_reversal_probability": 0.196388123008594,
+    "mean_reversal_probability_actual": 0.20942842773353562,
+    "mean_reversal_probability_other": 0.2023075111988493
   }
 }
