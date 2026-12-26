@@ -195,8 +195,29 @@
         "2": 207
       }
     },
+    "metadata_class_weights": {
+      "1": 1.03,
+      "X": 0.92,
+      "2": 1.08
+    },
+    "metadata_weighted_metrics": {
+      "accuracy": 0.484472049689441,
+      "log_loss": 1.033234546253077,
+      "brier": 0.621020493817442,
+      "predicted_distribution": {
+        "1": 310,
+        "X": 142,
+        "2": 192
+      },
+      "actual_distribution": {
+        "1": 287,
+        "X": 150,
+        "2": 207
+      }
+    },
     "venue_window": "all prior home/away venue matches, matching api/predict.py",
-    "class_weights_applied_at_inference": false
+    "class_weights_applied_at_inference": false,
+    "metadata_weighted_variant_is_audit_only": true
   },
   "note": "Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. W8 probabilities are used directly: CatBoost class weights are already part of training and are not multiplied again at inference. Elo/blend are experimental and not activated."
 }
