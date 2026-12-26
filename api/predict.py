@@ -20,6 +20,7 @@ CLASS_ORDER = [str(x) for x in META["class_order"]]
 LEAGUES = ["france1", "germany1", "italy1", "premier", "spain1"]
 _MODELS = {}
 _MATCHES = None
+_TEAM_HISTORY_INDEX = None
 
 
 def load_matches():
@@ -97,27 +98,40 @@ def num(row, key):
         return 0.0
 
 
+def _team_history_index():
+    global _TEAM_HISTORY_INDEX
+    if _TEAM_HISTORY_INDEX is not None:
+        return _TEAM_HISTORY_INDEX
+    index = {}
+    for match in load_matches():
+        match_date = match.get("match_date", "")
+        home = match.get("home_team", "").strip().casefold()
+        away = match.get("away_team", "").strip().casefold()
+        if home:
+            index.setdefault(home, []).append((
+                match_date, num(match, "ft_home"), num(match, "ft_away"),
+                num(match, "ht_home"), num(match, "ht_away"), "home"
+            ))
+        if away:
+            index.setdefault(away, []).append((
+                match_date, num(match, "ft_away"), num(match, "ft_home"),
+                num(match, "ht_away"), num(match, "ht_home"), "away"
+            ))
+    for history in index.values():
+        history.sort(key=lambda item: item[0], reverse=True)
+    _TEAM_HISTORY_INDEX = index
+    return index
+
+
 def team_history(team, before_date, venue=None):
     history = []
-    for m in load_matches():
-        if m.get("match_date", "") >= before_date:
+    target = team.strip().casefold()
+    for item in _team_history_index().get(target, ()):
+        if item[0] >= before_date:
             continue
-        is_home = m.get("home_team", "").strip().casefold() == team.casefold()
-        is_away = m.get("away_team", "").strip().casefold() == team.casefold()
-        if not (is_home or is_away):
+        if venue is not None and item[5] != venue:
             continue
-        if venue == "home" and not is_home:
-            continue
-        if venue == "away" and not is_away:
-            continue
-        if is_home:
-            gf, ga = num(m, "ft_home"), num(m, "ft_away")
-            hgf, hga = num(m, "ht_home"), num(m, "ht_away")
-        else:
-            gf, ga = num(m, "ft_away"), num(m, "ft_home")
-            hgf, hga = num(m, "ht_away"), num(m, "ht_home")
-        history.append((m.get("match_date", ""), gf, ga, hgf, hga))
-    history.sort(key=lambda x: x[0], reverse=True)
+        history.append(item[:5])
     return history
 
 
