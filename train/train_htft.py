@@ -20,10 +20,22 @@ FEATURES = [
 "away_last5_gf","away_last5_ga","away_last20_gf","away_last20_ga",
 "away_last5_ht_gf","away_last5_ht_ga","away_last20_ht_gf","away_last20_ht_ga",
 "away_venue_gf","away_venue_ga","away_venue_ht_gf","away_venue_ht_ga",
-"league_france1","league_germany1","league_italy1","league_premier","league_spain1"]
+"league_france1","league_germany1","league_italy1","league_premier","league_spain1"] +
+    [f"{side}_{scope}_history_{combo.replace('/', '_')}" 
+     for side in ("home", "away") for scope in ("last20", "venue20") for combo in CLASSES]
 
 def mean(items, idx):
     return float(np.mean([x[idx] for x in items])) if items else 0.0
+
+def result_for(a, b):
+    return "1" if a > b else ("2" if a < b else "X")
+
+def combo_rates(items):
+    counts = {c: 1.0 for c in CLASSES}
+    for gf, ga, hgf, hga, *_ in items:
+        counts[result_for(hgf, hga) + "/" + result_for(gf, ga)] += 1.0
+    total = sum(counts.values())
+    return [counts[c] / total for c in CLASSES]
 
 def serialize_model(model):
     trees = []
@@ -68,6 +80,7 @@ for day, day_iter in groupby(matches, key=lambda x: x["match_date"]):
           mean(a5,2),mean(a5,3),mean(a20,2),mean(a20,3),
           mean(av,0),mean(av,1),mean(av,2),mean(av,3)]
         row += [1.0 if m["league"] == lg else 0.0 for lg in LEAGUES]
+        row += combo_rates(h20) + combo_rates(hv) + combo_rates(a20) + combo_rates(av)
         X.append(row)
         y_ht.append(label.split("/")[0])
         y_ft.append(label.split("/")[1])
