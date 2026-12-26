@@ -224,4 +224,4 @@ metrics["dedicated_reversal_detector"] = {
 
 OUT=ROOT/"HTFT_INDEPENDENT_METRICS.json"; OUT.write_text(json.dumps(metrics,indent=2)); print(json.dumps(metrics,indent=2))
 
-# Run this lightweight chronological HT/FT evaluation in CI.
+# Run this chronological HT/FT and reversal-focused evaluation in CI.
