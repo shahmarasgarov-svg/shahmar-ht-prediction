@@ -98,7 +98,7 @@ th{color:#8fa8c7}
 <section id="upcoming" class="card">
 <h2>Qarşıdakı oyunlar — HT/FT proqnozu, HT statistika və W8 / W7</h2>
 <p class="muted">Növbəti 7 günün başlamamış oyunları. Saatlar Bakı vaxtı ilə göstərilir. HT göstəriciləri 5 994 oyunluq birləşdirilmiş tarixi bazadan hesablanır.</p>
-<button id="refreshUpcoming" type="button">Oyunları yenilə</button>
+<label for="countryFilter">Ölkə / turnir seç</label><select id="countryFilter" style="max-width:360px;margin:8px 0 14px"><option value="all">Bütün ölkələr və turnirlər</option></select><button id="refreshUpcoming" type="button">Oyunları yenilə</button>
 <p id="upcomingStatus" class="muted">Qarşıdakı oyunlar yüklənir...</p>
 <div id="upcomingList"></div>
 </section>
@@ -206,6 +206,22 @@ function parseCSV(text){
  return rows;
 }
 
+function filterUpcomingCountry(){
+ const selected=$('countryFilter').value;
+ const cards=[...document.querySelectorAll('#upcomingList .fixture')];
+ let visible=0;
+ cards.forEach(card=>{
+  const show=selected==='all'||card.dataset.country===selected;
+  card.style.display=show?'':'none';
+  if(show) visible++;
+ });
+ const dataCount=cards.length;
+ $('upcomingStatus').textContent='Göstərilən oyun: '+visible+' / '+dataCount+' · '+(selected==='all'?'Bütün ölkələr':selected);
+ if(selected!=='all'&&visible===0){
+  $('upcomingList').innerHTML='<p class="note">Seçilmiş ölkə / turnir üzrə növbəti 7 gündə başlamamış oyun tapılmadı.</p>';
+ }
+}
+$('countryFilter').addEventListener('change',filterUpcomingCountry);
 async function loadUpcoming(){
  const btn=$('refreshUpcoming'), status=$('upcomingStatus'), list=$('upcomingList');
  if(btn){btn.disabled=true;btn.textContent='Yüklənir...';}
@@ -227,9 +243,14 @@ async function loadUpcoming(){
     const stats=m.statistics_available?
       '<div class="statsgrid"><div class="statbox"><b>'+esc(m.matched_home)+'</b><br>Son 5 HT: vurulan '+hs.last5_ht_scored.toFixed(2)+' · buraxılan '+hs.last5_ht_conceded.toFixed(2)+'<br>Son 20 HT: vurulan '+hs.last20_ht_scored.toFixed(2)+' · buraxılan '+hs.last20_ht_conceded.toFixed(2)+'<br>Ev HT: '+hs.home_venue_ht_scored.toFixed(2)+' / '+hs.home_venue_ht_conceded.toFixed(2)+'</div><div class="statbox"><b>'+esc(m.matched_away)+'</b><br>Son 5 HT: vurulan '+as.last5_ht_scored.toFixed(2)+' · buraxılan '+as.last5_ht_conceded.toFixed(2)+'<br>Son 20 HT: vurulan '+as.last20_ht_scored.toFixed(2)+' · buraxılan '+as.last20_ht_conceded.toFixed(2)+'<br>Səfər HT: '+as.away_venue_ht_scored.toFixed(2)+' / '+as.away_venue_ht_conceded.toFixed(2)+'</div></div><div class="modelrow">'+prob({name:'W8 əsas',value:m.w8})+prob({name:'W7 ehtiyat',value:m.w7})+'</div>'+htft+'<p class="muted">Tarixçə: ev sahibi '+m.history_counts.home_all+' oyun ('+m.history_counts.home_venue+' ev) · qonaq '+m.history_counts.away_all+' oyun ('+m.history_counts.away_venue+' səfər)</p>'+(m.history_warning?'<p class="fixture-warn">Tarixçə azdır; bu proqnozun etibarlılığı aşağı ola bilər.</p>':''):
       '<p class="fixture-warn">'+esc(m.statistics_note||'Tarixi statistika mövcud deyil. Proqnoz hesablanmadı.')+'</p>';
-    return '<article class="fixture"><div class="fixture-head"><small>'+esc(m.league_name)+'</small><small>'+esc(m.date)+' · '+esc(m.time)+' (Bakı)</small></div><div class="fixture-title">'+esc(m.home_team)+' — '+esc(m.away_team)+'</div>'+stats+'</article>';
+    return '<article class="fixture" data-country="'+esc(m.country||'')+'"><div class="fixture-head"><small>'+esc(m.league_name)+'</small><small>'+esc(m.date)+' · '+esc(m.time)+' (Bakı)</small></div><div class="fixture-title">'+esc(m.home_team)+' — '+esc(m.away_team)+'</div>'+stats+'</article>';
    }).join('');
   }
+  const countrySelect=$('countryFilter');
+  const selectedCountry=countrySelect.value||'all';
+  countrySelect.innerHTML='<option value="all">Bütün ölkələr və turnirlər</option>'+(data.countries||[]).map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+  countrySelect.value=[...countrySelect.options].some(o=>o.value===selectedCountry)?selectedCountry:'all';
+  filterUpcomingCountry();
   if(data.source_errors&&data.source_errors.length){
    status.textContent+=' · Bəzi liqalardan məlumat alınmadı ('+data.source_errors.length+').';
   }
