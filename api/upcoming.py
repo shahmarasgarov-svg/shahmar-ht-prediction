@@ -1,6 +1,7 @@
 import json
 import urllib.request
 import urllib.error
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -21,7 +22,9 @@ LEAGUE_MAP = {
 }
 
 def norm(value):
-    return "".join(ch for ch in str(value).casefold() if ch.isalnum())
+    value = unicodedata.normalize("NFKD", str(value).casefold().replace("&", " and "))
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    return "".join(ch for ch in value if ch.isalnum())
 
 TEAM_ALIASES = {
     "leeds united": "Leeds",
@@ -45,7 +48,45 @@ TEAM_ALIASES = {
     "cardiff city": "Cardiff",
     "west bromwich albion": "West Brom",
     "manchester city": "Manchester City",
-    "aston villa": "Aston Villa"
+    "aston villa": "Aston Villa",
+    "afc bournemouth": "Bournemouth",
+    "hull city": "Hull",
+    "brighton & hove albion": "Brighton",
+    "athletic bilbao": "Ath Bilbao",
+    "athletic club": "Ath Bilbao",
+    "atletico madrid": "Atl. Madrid",
+    "real betis": "Betis",
+    "borussia dortmund": "Dortmund",
+    "borussia monchengladbach": "B. Monchengladbach",
+    "paris saint germain": "PSG",
+    "paris saint-germain": "PSG",
+    "olympique marseille": "Marseille",
+    "olympique lyonnais": "Lyon",
+    "stade rennais": "Rennes",
+    "internazionale": "Inter",
+    "como 1907": "Como",
+    "ac monza": "Monza",
+    "hellas verona": "Verona",
+    "deportivo alaves": "Alaves",
+    "rc celta": "Celta Vigo",
+    "real valladolid": "Valladolid",
+    "angers sco": "Angers",
+    "aj auxerre": "Auxerre",
+    "as monaco": "Monaco",
+    "toulouse fc": "Toulouse",
+    "stade brestois 29": "Brest",
+    "ogc nice": "Nice",
+    "le havre ac": "Le Havre",
+    "fc koln": "FC Koln",
+    "1 fc koln": "FC Koln",
+    "west bromwich": "West Brom",
+    "wolverhampton": "Wolves",
+    "man utd": "Manchester Utd",
+    "spurs": "Tottenham",
+    "newcastle utd": "Newcastle",
+    "leicester": "Leicester",
+    "ipswich": "Ipswich",
+    "coventry": "Coventry"
 }
 
 def get_team_index():
