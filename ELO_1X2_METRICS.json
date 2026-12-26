@@ -11,8 +11,8 @@
   },
   "w8_baseline": {
     "accuracy": 0.45962732919254656,
-    "log_loss": 1.0477394896747751,
-    "brier": 0.6319258248464782,
+    "log_loss": 1.0477348993607976,
+    "brier": 0.6319217100649924,
     "predicted_distribution": {
       "1": 252,
       "X": 254,
@@ -41,8 +41,8 @@
   },
   "fixed_80_20_w8_elo_blend": {
     "accuracy": 0.4984472049689441,
-    "log_loss": 1.0299405672463442,
-    "brier": 0.6189109902672139,
+    "log_loss": 1.0299377495318083,
+    "brier": 0.6189077272649476,
     "predicted_distribution": {
       "1": 335,
       "X": 148,
@@ -57,8 +57,8 @@
   "blend_weight_sweep": {
     "elo_weight_0.05": {
       "accuracy": 0.45652173913043476,
-      "log_loss": 1.042945805856103,
-      "brier": 0.6284375817497413,
+      "log_loss": 1.042941728164115,
+      "brier": 0.6284336812641351,
       "predicted_distribution": {
         "1": 265,
         "X": 235,
@@ -71,12 +71,12 @@
       }
     },
     "elo_weight_0.10": {
-      "accuracy": 0.4751552795031056,
-      "log_loss": 1.0383842159060244,
-      "brier": 0.6251056949542855,
+      "accuracy": 0.4767080745341615,
+      "log_loss": 1.038380602376588,
+      "brier": 0.6251020078638421,
       "predicted_distribution": {
-        "1": 287,
-        "X": 206,
+        "1": 288,
+        "X": 205,
         "2": 151
       },
       "actual_distribution": {
@@ -87,8 +87,8 @@
     },
     "elo_weight_0.15": {
       "accuracy": 0.4860248447204969,
-      "log_loss": 1.0340503733935305,
-      "brier": 0.6219301644601095,
+      "log_loss": 1.03404717880748,
+      "brier": 0.6219266898641127,
       "predicted_distribution": {
         "1": 314,
         "X": 173,
@@ -102,8 +102,8 @@
     },
     "elo_weight_0.20": {
       "accuracy": 0.4984472049689441,
-      "log_loss": 1.0299405672463442,
-      "brier": 0.6189109902672139,
+      "log_loss": 1.0299377495318083,
+      "brier": 0.6189077272649476,
       "predicted_distribution": {
         "1": 335,
         "X": 148,
@@ -117,8 +117,8 @@
     },
     "elo_weight_0.25": {
       "accuracy": 0.5108695652173914,
-      "log_loss": 1.026051683719143,
-      "brier": 0.616048172375599,
+      "log_loss": 1.0260492038766071,
+      "brier": 0.6160451200663467,
       "predicted_distribution": {
         "1": 354,
         "X": 119,
@@ -132,8 +132,8 @@
     },
     "elo_weight_0.30": {
       "accuracy": 0.5139751552795031,
-      "log_loss": 1.0223811765372353,
-      "brier": 0.613341710785265,
+      "log_loss": 1.0223789985827165,
+      "brier": 0.6133388682683106,
       "predicted_distribution": {
         "1": 378,
         "X": 90,
@@ -147,8 +147,8 @@
     },
     "elo_weight_0.35": {
       "accuracy": 0.5124223602484472,
-      "log_loss": 1.0189270442253546,
-      "brier": 0.6107916054962118,
+      "log_loss": 1.018925135151947,
+      "brier": 0.6107889718708386,
       "predicted_distribution": {
         "1": 396,
         "X": 62,
@@ -162,8 +162,8 @@
     },
     "elo_weight_0.40": {
       "accuracy": 0.5248447204968945,
-      "log_loss": 1.0156878139005343,
-      "brier": 0.6083978565084388,
+      "log_loss": 1.0156861436588212,
+      "brier": 0.6083954308739307,
       "predicted_distribution": {
         "1": 414,
         "X": 40,
@@ -179,11 +179,12 @@
   "feature_parity_checks": {
     "feature_count": 29,
     "metadata_matches_model_order": true,
+    "runtime_api_feature_builder_max_abs_difference": 4.920634921745659e-07,
     "json_vs_native_catboost_max_probability_difference": 0.011221573440898025,
     "native_catboost_metrics": {
       "accuracy": 0.45962732919254656,
-      "log_loss": 1.0477150209247594,
-      "brier": 0.6319182789926145,
+      "log_loss": 1.0477247873283493,
+      "brier": 0.6319188119228996,
       "predicted_distribution": {
         "1": 252,
         "X": 254,
@@ -202,8 +203,8 @@
     },
     "metadata_weighted_metrics": {
       "accuracy": 0.484472049689441,
-      "log_loss": 1.033234546253077,
-      "brier": 0.621020493817442,
+      "log_loss": 1.0332448137988217,
+      "brier": 0.6210224590422092,
       "predicted_distribution": {
         "1": 310,
         "X": 142,
