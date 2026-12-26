@@ -106,13 +106,19 @@ for day in sorted({r["match_date"] for r in rows}):
         history[h].insert(0,(fh,fa,hh,ha,day,"H"))
         history[a].insert(0,(fa,fh,ha,hh,day,"A"))
 
+blend_sweep={}
+for weight in (0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40):
+    probs=[[ (1-weight)*base[i]+weight*elo[i] for i in range(3)]
+           for base,elo in zip(w8_p,elo_p)]
+    blend_sweep[f"elo_weight_{weight:.2f}"]=metric(w8_y,probs)
+
 metrics={
  "test_first_date":cut,"test_last_date":max(test_dates),"test_rows":len(w8_y),
  "elo_parameters":{"initial_rating":1500,"k_factor":K,"home_advantage":HOME_ADV,
                    "elo_scale":ELO_SCALE,"draw_probability":DRAW_RATE},
  "w8_baseline":metric(w8_y,w8_p),
  "elo_only":metric(elo_y,elo_p),
- "fixed_80_20_w8_elo_blend":metric(w8_y,blend_p),
+ "fixed_80_20_w8_elo_blend":metric(w8_y,blend_p),\n "blend_weight_sweep":blend_sweep,
  "note":"Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. Elo/blend are experimental and not activated."
 }
 OUT.write_text(json.dumps(metrics,indent=2),encoding="utf-8")
