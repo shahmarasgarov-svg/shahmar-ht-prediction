@@ -163,7 +163,7 @@ rev_pred=np.isin(pred,["1/2","2/1"])
 rep=classification_report(yte,pred,labels=CLASSES,output_dict=True,zero_division=0)
 metrics={"method":"independent_ht_ft_random_forest","train_last_date":str(train_end_date),"test_rows":int(len(yte)),
  "accuracy":float(accuracy_score(yte,pred)),"macro_f1":float(f1_score(yte,pred,labels=CLASSES,average="macro",zero_division=0)),
- "log_loss":float(log_loss(yte,joint[:,[CLASSES.index(c) for c in sorted(CLASSES)]],labels=sorted(CLASSES)),
+ "log_loss":float(log_loss(yte,joint[:,[CLASSES.index(c) for c in sorted(CLASSES)]],labels=sorted(CLASSES))),
  "predicted_distribution":{c:int(np.sum(pred==c)) for c in CLASSES},
  "per_class":{c:{k:float(v) for k,v in rep[c].items()} for c in CLASSES},
  "reversal_support":int(rev_test.sum()),"reversal_predicted":int(rev_pred.sum()),
