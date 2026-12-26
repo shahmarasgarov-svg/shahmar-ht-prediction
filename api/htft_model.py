@@ -145,3 +145,5 @@ def predict_htft(home_team, away_team, match_date):
     }
 
 # Chronological Poisson evaluation is maintained in train/evaluate_poisson_htft.py.
+
+# Factorized team-transition evaluation added for the reversal outcome audit.
