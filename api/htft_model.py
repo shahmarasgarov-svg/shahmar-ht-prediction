@@ -67,7 +67,8 @@ def _rates(rows, league_prior):
 
 
 def _league_priors(matches, before_date):
-    totals = [0.0, 0.0, 0.0, 0.0]
+    total_ht = 0.0
+    total_second = 0.0
     count = 0
     for match in matches:
         if match.get("match_date", "") >= before_date:
@@ -77,14 +78,15 @@ def _league_priors(matches, before_date):
             fh, fa = float(match["ft_home"]), float(match["ft_away"])
         except (KeyError, TypeError, ValueError):
             continue
-        totals[0] += hh
-        totals[1] += ha
-        totals[2] += max(0.0, fh-hh)
-        totals[3] += max(0.0, fa-ha)
+        total_ht += hh + ha
+        total_second += max(0.0, fh-hh) + max(0.0, fa-ha)
         count += 1
     if not count:
-        return (0.65, 0.55, 0.75, 0.65)
-    return tuple(max(0.05, x/count) for x in totals)
+        return (0.60, 0.60, 0.70, 0.70)
+    # Team-centric prior: each match contributes two team observations.
+    ht_rate = max(0.05, total_ht / (2.0*count))
+    second_rate = max(0.05, total_second / (2.0*count))
+    return (ht_rate, ht_rate, second_rate, second_rate)
 
 
 def predict_htft(home_team, away_team, match_date):
