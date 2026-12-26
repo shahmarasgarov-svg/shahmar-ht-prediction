@@ -182,7 +182,8 @@ metrics["direct_9class"] = {
 }
 artifact = {"version":"HTFT_TWO_STAGE_AND_DIRECT_RF_2", "features":FEATURES,
             "ht_classes":RESULTS, "ft_classes":RESULTS,
-            "ht_model":serialize_model(ht_model), "conditional_ft_model":serialize_model(ft_model),\n            "direct_9class_model":serialize_model(direct_model),
+            "ht_model":serialize_model(ht_model), "conditional_ft_model":serialize_model(ft_model),
+            "direct_9class_model":serialize_model(direct_model),
             "metrics":metrics}
 OUT.write_text(json.dumps(artifact, separators=(",", ":")), encoding="utf-8")
 METRICS.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
