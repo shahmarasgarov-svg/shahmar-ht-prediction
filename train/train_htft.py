@@ -1,16 +1,18 @@
 import csv, json
 from collections import defaultdict
 from pathlib import Path
+from itertools import groupby
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, f1_score, log_loss, confusion_matrix
+from sklearn.metrics import accuracy_score, f1_score, log_loss, confusion_matrix, classification_report
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "htft_top5_leagues_dataset_CLEAN_5994.csv"
 OUT = ROOT / "HTFT_MODEL.json"
 METRICS = ROOT / "HTFT_METRICS.json"
 LEAGUES = ["france1", "germany1", "italy1", "premier", "spain1"]
-CLASSES = ["1/1","1/X","1/2","X/1","X/X","X/2","2/1","2/X","2/2"]
+RESULTS = ["1", "X", "2"]
+CLASSES = [f"{h}/{f}" for h in RESULTS for f in RESULTS]
 FEATURES = [
 "home_last5_gf","home_last5_ga","home_last20_gf","home_last20_ga",
 "home_last5_ht_gf","home_last5_ht_ga","home_last20_ht_gf","home_last20_ht_ga",
@@ -23,17 +25,30 @@ FEATURES = [
 def mean(items, idx):
     return float(np.mean([x[idx] for x in items])) if items else 0.0
 
+def serialize_model(model):
+    trees = []
+    for est in model.estimators_:
+        t = est.tree_
+        values = []
+        for v in t.value[:, 0, :]:
+            total = float(np.sum(v))
+            values.append([float(q / total) if total else 0.0 for q in v])
+        trees.append({"feature": t.feature.tolist(), "threshold": t.threshold.tolist(),
+                      "left": t.children_left.tolist(), "right": t.children_right.tolist(),
+                      "values": values})
+    return {"classes": list(model.classes_), "trees": trees}
+
 with DATA.open(encoding="utf-8-sig", newline="") as f:
     matches = list(csv.DictReader(f))
-matches.sort(key=lambda x: (x["match_date"], x.get("time","")))
+matches.sort(key=lambda x: (x["match_date"], x.get("time", "")))
+
 hist = defaultdict(list)
-X, y, dates = [], [], []
-from itertools import groupby
-# Features for every fixture on a date use only matches from earlier dates.
+X, y_ht, y_ft, dates = [], [], [], []
+# Every fixture on a date sees only results from strictly earlier dates.
 for day, day_iter in groupby(matches, key=lambda x: x["match_date"]):
     pending = []
     for m in list(day_iter):
-        d, h, a = m["match_date"], m["home_team"].strip(), m["away_team"].strip()
+        h, a = m["home_team"].strip(), m["away_team"].strip()
         try:
             hh, ha = float(m["ht_home"]), float(m["ht_away"])
             fh, fa = float(m["ft_home"]), float(m["ft_away"])
@@ -53,49 +68,79 @@ for day, day_iter in groupby(matches, key=lambda x: x["match_date"]):
           mean(a5,2),mean(a5,3),mean(a20,2),mean(a20,3),
           mean(av,0),mean(av,1),mean(av,2),mean(av,3)]
         row += [1.0 if m["league"] == lg else 0.0 for lg in LEAGUES]
-        X.append(row); y.append(label); dates.append(d)
-        pending.append((h,a,fh,fa,hh,ha,d))
-    for h,a,fh,fa,hh,ha,d in pending:
-        hist[h].append((fh,fa,hh,ha,d,"H"))
-        hist[a].append((fa,fh,ha,hh,d,"A"))
+        X.append(row)
+        y_ht.append(label.split("/")[0])
+        y_ft.append(label.split("/")[1])
+        dates.append(day)
+        pending.append((h, a, fh, fa, hh, ha, day))
+    for h, a, fh, fa, hh, ha, day in pending:
+        hist[h].append((fh, fa, hh, ha, day, "H"))
+        hist[a].append((fa, fh, ha, hh, day, "A"))
 
 X = np.asarray(X, dtype=float)
-y = np.asarray(y)
-cut = int(len(y) * 0.80)
-Xtr, Xte, ytr, yte = X[:cut], X[cut:], y[:cut], y[cut:]
-model = RandomForestClassifier(
-    n_estimators=350, max_depth=8, min_samples_leaf=12,
-    max_features=0.85, class_weight="balanced_subsample",
-    random_state=42, n_jobs=-1
-)
-model.fit(Xtr, ytr)
-proba = model.predict_proba(Xte)
-pred = model.classes_[np.argmax(proba, axis=1)]
+y_ht, y_ft = np.asarray(y_ht), np.asarray(y_ft)
+dates = np.asarray(dates)
+
+# Split on a date boundary, never between fixtures played on the same date.
+unique_dates = np.asarray(sorted(set(dates)))
+date_cut = max(1, min(len(unique_dates)-1, int(len(unique_dates) * 0.80)))
+train_end_date = unique_dates[date_cut - 1]
+train_mask = dates <= train_end_date
+test_mask = dates > train_end_date
+Xtr, Xte = X[train_mask], X[test_mask]
+htr, hte = y_ht[train_mask], y_ht[test_mask]
+ftr, fte = y_ft[train_mask], y_ft[test_mask]
+yte = np.asarray([f"{h}/{f}" for h, f in zip(hte, fte)])
+
+params = dict(n_estimators=450, max_depth=9, min_samples_leaf=10,
+              max_features=0.9, class_weight="balanced_subsample",
+              random_state=42, n_jobs=-1)
+ht_model = RandomForestClassifier(**params)
+ht_model.fit(Xtr, htr)
+
+# Conditional second stage: estimate FT result given each possible HT outcome.
+def add_ht_onehot(features, ht_values):
+    onehot = np.column_stack([(ht_values == r).astype(float) for r in RESULTS])
+    return np.column_stack([features, onehot])
+
+ft_model = RandomForestClassifier(**params)
+ft_model.fit(add_ht_onehot(Xtr, htr), ftr)
+
+def aligned_proba(model, features, classes):
+    raw = model.predict_proba(features)
+    out = np.zeros((len(features), len(classes)), dtype=float)
+    for j, c in enumerate(model.classes_):
+        out[:, classes.index(c)] = raw[:, j]
+    return out
+
+p_ht = aligned_proba(ht_model, Xte, RESULTS)
+joint = np.zeros((len(Xte), len(CLASSES)), dtype=float)
+for hi, h in enumerate(RESULTS):
+    conditional = aligned_proba(ft_model, add_ht_onehot(Xte, np.full(len(Xte), h)), RESULTS)
+    for fi, f in enumerate(RESULTS):
+        joint[:, CLASSES.index(f"{h}/{f}")] = p_ht[:, hi] * conditional[:, fi]
+
+pred = np.asarray(CLASSES)[np.argmax(joint, axis=1)]
+cm = confusion_matrix(yte, pred, labels=CLASSES)
+report = classification_report(yte, pred, labels=CLASSES, output_dict=True, zero_division=0)
 metrics = {
- "rows": int(len(y)), "train_rows": int(len(ytr)), "test_rows": int(len(yte)),
- "train_last_date": dates[cut-1], "test_first_date": dates[cut],
- "test_last_date": dates[-1], "accuracy": float(accuracy_score(yte,pred)),
- "macro_f1": float(f1_score(yte,pred,labels=CLASSES,average="macro",zero_division=0)),
- "log_loss": float(log_loss(yte,proba,labels=list(model.classes_))),
- "class_distribution": {c:int(np.sum(y==c)) for c in CLASSES},
+ "rows": int(len(y_ht)), "train_rows": int(train_mask.sum()), "test_rows": int(test_mask.sum()),
+ "train_last_date": str(train_end_date), "test_first_date": str(unique_dates[date_cut]),
+ "test_last_date": str(unique_dates[-1]),
+ "ht_accuracy": float(accuracy_score(hte, np.asarray(RESULTS)[np.argmax(p_ht, axis=1)])),
+ "ft_accuracy": float(accuracy_score(fte, np.asarray(RESULTS)[np.argmax(aligned_proba(ft_model, add_ht_onehot(Xte, hte), RESULTS), axis=1)])),
+ "joint_accuracy": float(accuracy_score(yte, pred)),
+ "joint_macro_f1": float(f1_score(yte, pred, labels=CLASSES, average="macro", zero_division=0)),
+ "joint_log_loss": float(log_loss(yte, joint, labels=CLASSES)),
+ "class_distribution": {c:int(np.sum(np.asarray([f"{h}/{f}" for h,f in zip(y_ht,y_ft)])==c)) for c in CLASSES},
  "test_class_distribution": {c:int(np.sum(yte==c)) for c in CLASSES},
- "confusion_matrix_labels": list(model.classes_),
- "confusion_matrix": confusion_matrix(yte,pred,labels=list(model.classes_)).tolist()
+ "per_class": {c: {k: float(v) for k,v in report[c].items()} for c in CLASSES},
+ "confusion_matrix_labels": CLASSES, "confusion_matrix": cm.tolist()
 }
-trees = []
-for est in model.estimators_:
-    t = est.tree_
-    values = []
-    for v in t.value[:,0,:]:
-        total = float(np.sum(v))
-        values.append([float(q/total) if total else 0.0 for q in v])
-    trees.append({
-      "feature": t.feature.tolist(), "threshold": t.threshold.tolist(),
-      "left": t.children_left.tolist(), "right": t.children_right.tolist(),
-      "values": values
-    })
-artifact = {"version":"HTFT_RF_1","features":FEATURES,"classes":list(model.classes_),
-            "trees":trees,"metrics":metrics}
-OUT.write_text(json.dumps(artifact,separators=(",",":")),encoding="utf-8")
-METRICS.write_text(json.dumps(metrics,indent=2),encoding="utf-8")
-print(json.dumps(metrics,indent=2))
+artifact = {"version":"HTFT_TWO_STAGE_RF_1", "features":FEATURES,
+            "ht_classes":RESULTS, "ft_classes":RESULTS,
+            "ht_model":serialize_model(ht_model), "conditional_ft_model":serialize_model(ft_model),
+            "metrics":metrics}
+OUT.write_text(json.dumps(artifact, separators=(",", ":")), encoding="utf-8")
+METRICS.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+print(json.dumps(metrics, indent=2))
