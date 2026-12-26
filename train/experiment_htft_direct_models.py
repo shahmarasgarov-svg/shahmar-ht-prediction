@@ -134,3 +134,5 @@ output = {
 }
 (ROOT/"HTFT_DIRECT_MODELS_METRICS.json").write_text(json.dumps(output, indent=2))
 print(json.dumps(output, indent=2))
+
+# Evaluated on a chronological holdout only; this experiment does not alter runtime predictions.
