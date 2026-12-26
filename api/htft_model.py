@@ -124,6 +124,18 @@ def predict_htft(home_team, away_team, match_date):
         ("1/2", "2/1"),
         key=lambda combo: reversal_probabilities[combo]
     )
+    # Marginal probabilities make the two stages independently readable.
+    ht_marginal = {
+        ht: round(sum(probabilities[f"{ht}/{ft}"] for ft in RESULTS), 6)
+        for ht in RESULTS
+    }
+    ft_marginal = {
+        ft: round(sum(probabilities[f"{ht}/{ft}"] for ht in RESULTS), 6)
+        for ft in RESULTS
+    }
+    reversal_total = round(
+        probabilities["1/2"] + probabilities["2/1"], 6
+    )
     note = None
     if min(home[2], away[2]) < 10 or min(home[3], away[3]) < 5:
         note = "Tarixçə məhduddur; HT/FT ehtimalı aşağı etibarlılıqla qiymətləndirilməlidir."
@@ -131,6 +143,9 @@ def predict_htft(home_team, away_team, match_date):
         "probabilities": probabilities,
         "reversal_probabilities": reversal_probabilities,
         "reversal_best": reversal_best,
+        "reversal_total": reversal_total,
+        "ht_marginal": ht_marginal,
+        "ft_marginal": ft_marginal,
         "best": best,
         "home_sample": home[2],
         "home_venue_sample": home[3],
