@@ -210,8 +210,8 @@
     },
     "metadata_class_weights": {
       "1": 1.03,
-      "X": 0.92,
-      "2": 1.08
+      "2": 1.08,
+      "X": 0.92
     },
     "metadata_weighted_metrics": {
       "accuracy": 0.484472049689441,
