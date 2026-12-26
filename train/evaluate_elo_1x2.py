@@ -1,0 +1,119 @@
+import csv, json, math
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "htft_top5_leagues_dataset_CLEAN_5994.csv"
+MODEL = ROOT / "W8_MAIN_5994.json"
+META = ROOT / "metadata_5994.json"
+OUT = ROOT / "ELO_1X2_METRICS.json"
+LEAGUES = ["france1", "germany1", "italy1", "premier", "spain1"]
+RESULTS = ["1", "X", "2"]
+K = 20.0
+HOME_ADV = 60.0
+ELO_SCALE = 400.0
+DRAW_RATE = 0.25
+
+def softmax(xs):
+    m = max(xs)
+    ex = [math.exp(x-m) for x in xs]
+    z = sum(ex)
+    return [x/z for x in ex]
+
+def catboost_predict(model, row, classes):
+    raw = [0.0] * len(classes)
+    for tree in model["oblivious_trees"]:
+        leaf = 0
+        for depth, split in enumerate(tree["splits"]):
+            if row[split["float_feature_index"]] > split["border"]:
+                leaf |= 1 << depth
+        offset = leaf * len(classes)
+        for j in range(len(classes)):
+            raw[j] += tree["leaf_values"][offset+j]
+    scale, bias = model.get("scale_and_bias", [1.0, [0.0]*len(classes)])
+    return softmax([raw[i]*scale+bias[i] for i in range(len(classes))])
+
+def result(a,b):
+    return "1" if a>b else ("2" if a<b else "X")
+
+def metric(y, probs):
+    eps=1e-15
+    pred=[RESULTS[max(range(3), key=lambda j:p[j])] for p in probs]
+    acc=sum(a==b for a,b in zip(y,pred))/len(y)
+    ll=-sum(math.log(max(eps,p[RESULTS.index(a)])) for a,p in zip(y,probs))/len(y)
+    brier=sum(sum((p[j]-(1.0 if RESULTS[j]==a else 0.0))**2 for j in range(3)) for a,p in zip(y,probs))/len(y)
+    return {"accuracy":acc,"log_loss":ll,"brier":brier,
+            "predicted_distribution":{c:pred.count(c) for c in RESULTS}}
+
+with DATA.open(encoding="utf-8-sig", newline="") as f:
+    rows=list(csv.DictReader(f))
+rows.sort(key=lambda r:(r["match_date"],r.get("time","")))
+meta=json.loads(META.read_text(encoding="utf-8"))
+features=meta["feature_columns"]
+classes=meta["class_order"]
+model=json.loads(MODEL.read_text(encoding="utf-8"))
+cut=meta["test_first_date"][:10]
+
+history=defaultdict(list)
+ratings=defaultdict(lambda:1500.0)
+w8_y=[]; w8_p=[]; elo_y=[]; elo_p=[]; blend_p=[]
+test_dates=[]
+for day in sorted({r["match_date"] for r in rows}):
+    today=[r for r in rows if r["match_date"]==day]
+    pending=[]
+    for m in today:
+        h=m["home_team"].strip(); a=m["away_team"].strip()
+        try:
+            fh=float(m["ft_home"]); fa=float(m["ft_away"])
+            hh=float(m["ht_home"]); ha=float(m["ht_away"])
+        except (ValueError,TypeError,KeyError):
+            continue
+        actual=result(fh,fa)
+        H=history[h]; A=history[a]
+        hv=[x for x in H if x[5]=="H"]
+        av=[x for x in A if x[5]=="A"]
+        def avg(items, idx):
+            return sum(x[idx] for x in items)/len(items) if items else 0.0
+        vals=[
+          avg(H[:5],1),avg(H[:5],2),avg(H[:20],1),avg(H[:20],2),
+          avg(H[:5],3),avg(H[:5],4),avg(H[:20],3),avg(H[:20],4),
+          avg(hv,1),avg(hv,2),avg(hv,3),avg(hv,4),
+          avg(A[:5],1),avg(A[:5],2),avg(A[:20],1),avg(A[:20],2),
+          avg(A[:5],3),avg(A[:5],4),avg(A[:20],3),avg(A[:20],4),
+          avg(av,1),avg(av,2),avg(av,3),avg(av,4)]
+        vals += [1.0 if m["league"]==lg else 0.0 for lg in LEAGUES]
+        p_w8=catboost_predict(model,vals,classes)
+        by_class={c:p_w8[i] for i,c in enumerate(classes)}
+        p_w8=[by_class[c] for c in RESULTS]
+        delta=ratings[h]-ratings[a]+HOME_ADV
+        expected=1.0/(1.0+10.0**(-delta/ELO_SCALE))
+        p_elo=[(1-DRAW_RATE)*expected,DRAW_RATE,(1-DRAW_RATE)*(1-expected)]
+        if day>=cut:
+            w8_y.append(actual); w8_p.append(p_w8)
+            elo_y.append(actual); elo_p.append(p_elo)
+            blend_p.append([0.8*p_w8[i]+0.2*p_elo[i] for i in range(3)])
+            test_dates.append(day)
+        pending.append((h,a,fh,fa,hh,ha))
+    # Update only after every fixture on this date has received its prediction.
+    for h,a,fh,fa,hh,ha in pending:
+        delta=ratings[h]-ratings[a]+HOME_ADV
+        exp=1.0/(1.0+10.0**(-delta/ELO_SCALE))
+        score=1.0 if fh>fa else (0.5 if fh==fa else 0.0)
+        change=K*(score-exp)
+        ratings[h]+=change
+        ratings[a]-=change
+        history[h].insert(0,(fh,fa,hh,ha,day,"H"))
+        history[a].insert(0,(fa,fh,ha,hh,day,"A"))
+
+metrics={
+ "test_first_date":cut,"test_last_date":max(test_dates),"test_rows":len(w8_y),
+ "elo_parameters":{"initial_rating":1500,"k_factor":K,"home_advantage":HOME_ADV,
+                   "elo_scale":ELO_SCALE,"draw_probability":DRAW_RATE},
+ "w8_baseline":metric(w8_y,w8_p),
+ "elo_only":metric(elo_y,elo_p),
+ "fixed_80_20_w8_elo_blend":metric(w8_y,blend_p),
+ "note":"Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. Elo/blend are experimental and not activated."
+}
+OUT.write_text(json.dumps(metrics,indent=2),encoding="utf-8")
+print(json.dumps(metrics,indent=2))
