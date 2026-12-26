@@ -202,7 +202,34 @@ for exponent in (0.9, 1.0, 1.1, 1.2):
         "predicted_distribution": {c: int(np.sum(labels == c)) for c in CLASSES},
         "per_class": {c: {k: float(v) for k, v in rep[c].items()} for c in CLASSES}
     }
-artifact = {"version":"HTFT_WEIGHT_SWEEP_4", "features":FEATURES,
+# Conditional FT models trained separately for each observed HT result.
+conditional_models = {}
+conditional_probs = np.zeros((len(Xte), len(CLASSES)), dtype=float)
+for hi, ht_result in enumerate(RESULTS):
+    mask_ht = htr == ht_result
+    model_ft = RandomForestClassifier(
+        n_estimators=550, max_depth=12, min_samples_leaf=4,
+        max_features=0.9, class_weight="balanced_subsample",
+        random_state=70 + hi, n_jobs=-1
+    )
+    model_ft.fit(Xtr[mask_ht], ftr[mask_ht])
+    conditional_models[ht_result] = model_ft
+    raw = model_ft.predict_proba(Xte)
+    aligned = np.zeros((len(Xte), len(RESULTS)), dtype=float)
+    for j, cls in enumerate(model_ft.classes_):
+        aligned[:, RESULTS.index(cls)] = raw[:, j]
+    for fi, ft_result in enumerate(RESULTS):
+        conditional_probs[:, CLASSES.index(f"{ht_result}/{ft_result}")] = p_ht[:, hi] * aligned[:, fi]
+conditional_pred = np.asarray(CLASSES)[np.argmax(conditional_probs, axis=1)]
+conditional_report = classification_report(yte, conditional_pred, labels=CLASSES, output_dict=True, zero_division=0)
+metrics["separate_conditional_balanced"] = {
+    "accuracy": float(accuracy_score(yte, conditional_pred)),
+    "macro_f1": float(f1_score(yte, conditional_pred, labels=CLASSES, average="macro", zero_division=0)),
+    "log_loss": float(log_loss(yte, conditional_probs, labels=CLASSES)),
+    "predicted_distribution": {c: int(np.sum(conditional_pred == c)) for c in CLASSES},
+    "per_class": {c: {k: float(v) for k, v in conditional_report[c].items()} for c in CLASSES}
+}
+artifact = {"version":"HTFT_CONDITIONAL_MODELS_5", "features":FEATURES,
             "ht_classes":RESULTS, "ft_classes":RESULTS,
             "ht_model":serialize_model(ht_model), "conditional_ft_model":serialize_model(ft_model),
             "direct_9class_model":serialize_model(direct_model),
