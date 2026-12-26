@@ -1,0 +1,35 @@
+{
+  "method": "runtime_factorized_team_ht_transition",
+  "train_last_date": "2026-03-09",
+  "test_rows": 1200,
+  "accuracy": 0.29,
+  "macro_f1": 0.13761974536206498,
+  "log_loss": 2.1399346369114105,
+  "actual_distribution": {
+    "1/1": 337,
+    "X/1": 164,
+    "1/X": 51,
+    "X/X": 170,
+    "X/2": 131,
+    "2/1": 32,
+    "2/2": 211,
+    "2/X": 70,
+    "1/2": 34
+  },
+  "predicted_distribution": {
+    "X/X": 156,
+    "1/1": 569,
+    "X/2": 80,
+    "X/1": 117,
+    "2/2": 276,
+    "1/2": 1,
+    "1/X": 1
+  },
+  "reversal_support": 66,
+  "reversal_predicted": 1,
+  "reversal_precision": 0.0,
+  "reversal_recall": 0.0,
+  "reversal_auc": 0.5007215007215007,
+  "reversal_average_precision": 0.05497679454347202,
+  "mean_reversal_probability": 0.13257703333333334
+}
