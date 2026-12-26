@@ -160,8 +160,8 @@ for day, day_iter in groupby(matches, key=lambda x: x["match_date"]):
                 return "1" if x > y else ("2" if x < y else "X")
             def make_rows(items):
                 return [(z[4], outcome(z[2], z[3]) + "/" + outcome(z[0], z[1])) for z in items]
-            all_rows = make_rows(history[-20:])
-            venue_rows = make_rows([z for z in history if z[5] == venue_role][-20:])
+            all_rows = list(reversed(make_rows(history[-20:])))
+            venue_rows = list(reversed(make_rows([z for z in history if z[5] == venue_role][-20:])))
             weights = {c: 0.7 for c in CLASSES}
             for rows, factor in ((all_rows, 0.65), (venue_rows, 1.35)):
                 for idx, (_, combo) in enumerate(rows):
