@@ -412,3 +412,5 @@ METRICS.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
 print(json.dumps(metrics, indent=2))
 
 # Trigger CI to evaluate the independent half-by-half Poisson HTFT method.
+
+# Run the independent HT/FT marginal probability validation.
