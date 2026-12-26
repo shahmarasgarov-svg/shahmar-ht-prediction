@@ -76,10 +76,10 @@ for day in sorted({r["match_date"] for r in rows}):
         def avg(items, idx):
             return sum(x[idx] for x in items)/len(items) if items else 0.0
         vals=[
-          avg(H[:5],1),avg(H[:5],2),avg(H[:20],1),avg(H[:20],2),
+          avg(H[:5],0),avg(H[:5],1),avg(H[:20],0),avg(H[:20],1),
           avg(H[:5],2),avg(H[:5],3),avg(H[:20],2),avg(H[:20],3),
           avg(hv,0),avg(hv,1),avg(hv,2),avg(hv,3),
-          avg(A[:5],1),avg(A[:5],2),avg(A[:20],1),avg(A[:20],2),
+          avg(A[:5],0),avg(A[:5],1),avg(A[:20],0),avg(A[:20],1),
           avg(A[:5],2),avg(A[:5],3),avg(A[:20],2),avg(A[:20],3),
           avg(av,0),avg(av,1),avg(av,2),avg(av,3)]
         vals += [1.0 if m["league"]==lg else 0.0 for lg in LEAGUES]
