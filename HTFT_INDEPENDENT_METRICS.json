@@ -79,7 +79,7 @@
   "reversal_auc": 0.536008230452675,
   "reversal_average_precision": 0.05890248333358472,
   "mean_reversal_probability": 0.1964274224312152,
-  "mean_reversal_probability_actual": 0.19857760625324655,
+  "mean_reversal_probability_actual": 0.19857760625324658,
   "mean_reversal_probability_other": 0.1963022794574462,
   "dedicated_reversal_detector": {
     "roc_auc": 0.5336165891721447,
