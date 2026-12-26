@@ -38,7 +38,7 @@ def fetch_league(item):
     )
     def request_json(target):
         req = urllib.request.Request(target, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=18) as response:
+        with urllib.request.urlopen(req, timeout=7) as response:
             return json.loads(response.read().decode("utf-8"))
 
     try:
@@ -46,20 +46,23 @@ def fetch_league(item):
         events = data.get("events", [])
     except urllib.error.HTTPError:
         # Some ESPN league feeds reject date ranges; retry one date at a time.
-        events = []
+        days = []
         cursor = datetime.strptime(start, "%Y%m%d").date()
         last = datetime.strptime(end, "%Y%m%d").date()
         while cursor <= last:
             day = cursor.strftime("%Y%m%d")
-            day_url = (
+            days.append(
                 "https://site.api.espn.com/apis/site/v2/sports/soccer/"
                 + slug + "/scoreboard?dates=" + day + "&limit=300"
             )
-            try:
-                events.extend(request_json(day_url).get("events", []))
-            except Exception:
-                pass
             cursor += timedelta(days=1)
+        with ThreadPoolExecutor(max_workers=8) as daily_pool:
+            daily_jobs = [daily_pool.submit(request_json, target) for target in days]
+            for daily_job in as_completed(daily_jobs):
+                try:
+                    events.extend(daily_job.result().get("events", []))
+                except Exception:
+                    pass
 
     output = []
     seen = set()
