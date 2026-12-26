@@ -179,15 +179,15 @@
   "feature_parity_checks": {
     "feature_count": 29,
     "metadata_matches_model_order": true,
-    "json_vs_native_catboost_max_probability_difference": 0.09084545608499056,
+    "json_vs_native_catboost_max_probability_difference": 0.011221573440898025,
     "native_catboost_metrics": {
-      "accuracy": 0.47360248447204967,
-      "log_loss": 1.0432470272542984,
-      "brier": 0.6292851783475695,
+      "accuracy": 0.45962732919254656,
+      "log_loss": 1.0477150209247594,
+      "brier": 0.6319182789926145,
       "predicted_distribution": {
-        "1": 249,
-        "X": 270,
-        "2": 125
+        "1": 252,
+        "X": 254,
+        "2": 138
       },
       "actual_distribution": {
         "1": 287,
