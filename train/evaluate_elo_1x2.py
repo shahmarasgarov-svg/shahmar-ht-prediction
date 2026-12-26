@@ -132,6 +132,17 @@ native_max_abs_diff=max(abs(native_probs[i][j]-w8_p[i][j])
                         for i in range(len(w8_p)) for j in range(3))
 native_metric=metric(w8_y,native_probs)
 
+# The uploaded metadata also records post-hoc class weights. Audit this
+# historical evaluation convention separately; do not apply it to runtime.
+class_weights=meta.get("weights",{}).get("W8",{})
+weighted_probs=[]
+for row in native_probs:
+    adjusted=[row[i]*float(class_weights.get(label,1.0))
+              for i,label in enumerate(RESULTS)]
+    total=sum(adjusted)
+    weighted_probs.append([v/total for v in adjusted] if total else row)
+metadata_weighted_metric=metric(w8_y,weighted_probs)
+
 blend_sweep={}
 for weight in (0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40):
     probs=[[ (1-weight)*base[i]+weight*elo[i] for i in range(3)]
@@ -149,8 +160,11 @@ metrics={
  "feature_parity_checks":{"feature_count":len(features),"metadata_matches_model_order":features==model_features,
                           "json_vs_native_catboost_max_probability_difference":native_max_abs_diff,
                           "native_catboost_metrics":native_metric,
+                          "metadata_class_weights":class_weights,
+                          "metadata_weighted_metrics":metadata_weighted_metric,
                           "venue_window":"all prior home/away venue matches, matching api/predict.py",
-                          "class_weights_applied_at_inference":False},
+                          "class_weights_applied_at_inference":False,
+                          "metadata_weighted_variant_is_audit_only":True},
  "note":"Strict chronological ratings; all fixtures on a date are predicted before any same-day result updates. W8 probabilities are used directly: CatBoost class weights are already part of training and are not multiplied again at inference. Elo/blend are experimental and not activated."
 }
 OUT.write_text(json.dumps(metrics,indent=2),encoding="utf-8")
