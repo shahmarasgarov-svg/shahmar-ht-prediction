@@ -13,6 +13,7 @@ on:
       - "train/experiment_htft_elo_form.py"
       - "train/experiment_htft_strength_form.py"
       - "train/tune_htft_transition.py"
+      - "train/experiment_htft_two_stage.py"
       - "W8_MAIN_5994.json"
       - "metadata_5994.json"
       - ".github/workflows/train-htft.yml"
@@ -39,6 +40,7 @@ jobs:
       - run: python train/experiment_htft_elo_form.py
       - run: python train/experiment_htft_strength_form.py
       - run: python train/tune_htft_transition.py
+      - run: python train/experiment_htft_two_stage.py
       - name: Save evaluation metrics
         uses: actions/upload-artifact@v4
         with:
@@ -53,3 +55,4 @@ jobs:
             HTFT_ELO_FORM_METRICS.json
             HTFT_STRENGTH_FORM_METRICS.json
             HTFT_TRANSITION_TUNING_METRICS.json
+            HTFT_TWO_STAGE_METRICS.json
