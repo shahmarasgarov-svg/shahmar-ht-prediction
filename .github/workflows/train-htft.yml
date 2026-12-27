@@ -10,6 +10,7 @@ on:
       - "train/experiment_htft_direct_models.py"
       - "train/evaluate_elo_1x2.py"
       - "train/experiment_htft_elo_form.py"
+      - "train/experiment_htft_strength_form.py"
       - "W8_MAIN_5994.json"
       - "metadata_5994.json"
       - ".github/workflows/train-htft.yml"
@@ -34,11 +35,12 @@ jobs:
       - run: python train/experiment_htft_direct_models.py
       - run: python train/evaluate_elo_1x2.py
       - run: python train/experiment_htft_elo_form.py
+      - run: python train/experiment_htft_strength_form.py
       - name: Commit evaluation metrics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add HTFT_RUNTIME_METRICS.json HTFT_INDEPENDENT_METRICS.json HTFT_DIRECT_MODELS_METRICS.json ELO_1X2_METRICS.json HTFT_ELO_FORM_METRICS.json
+          git add HTFT_RUNTIME_METRICS.json HTFT_INDEPENDENT_METRICS.json HTFT_DIRECT_MODELS_METRICS.json ELO_1X2_METRICS.json HTFT_ELO_FORM_METRICS.json HTFT_STRENGTH_FORM_METRICS.json
           git commit -m "Evaluate runtime HTFT predictions" || echo "No metric changes"
           git pull --rebase origin backend-ht-model
           git push origin HEAD:backend-ht-model
