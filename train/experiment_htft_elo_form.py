@@ -1,6 +1,7 @@
 import sys,json,math
 from pathlib import Path
 from collections import Counter,defaultdict,deque
+from itertools import groupby
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier,HistGradientBoostingClassifier
 from sklearn.metrics import accuracy_score,f1_score,log_loss,roc_auc_score,average_precision_score
@@ -14,22 +15,29 @@ def avg(seq,i,n=None):
  s=list(seq);s=s[-n:] if n else s
  return float(np.mean([x[i] for x in s])) if s else 0.
 X=[];y=[];ds=[]
-for r in rows:
- h,a,L=r["home_team"].strip(),r["away_team"].strip(),r.get("league","");he,ae=elo[h],elo[a]
- eh=1/(1+10**(-((he+60-ae)/400)))
- hf,af=list(form[h]),list(form[a]);hv,av=list(venue[(h,"home")]),list(venue[(a,"away")])
- x=[he,ae,he-ae,eh,avg(hf,0,5),avg(hf,1,5),avg(hf,0),avg(hf,1),avg(af,0,5),avg(af,1,5),avg(af,0),avg(af,1),
- avg(hf,0,5)-avg(af,0,5),avg(hf,1,5)-avg(af,1,5),avg(hf,2,5),avg(hf,3,5),avg(af,2,5),avg(af,3,5),
- avg(hf,2,5)-avg(af,2,5),avg(hf,3,5)-avg(af,3,5),avg(hv,0),avg(hv,1),avg(av,0),avg(av,1),
- avg(hf,4,5),avg(af,4,5),avg(hf,4,5)-avg(af,4,5),avg(league_hist[L],0)]
- x += [float(L==z) for z in ("france1","germany1","italy1","premier","spain1")]
- X.append(x);y.append(r["htft_actual"]);ds.append(r["match_date"])
- fh,fa,hh,ha=map(float,(r["ft_home"],r["ft_away"],r["ht_home"],r["ht_away"]))
- outcome=1 if fh>fa else (.5 if fh==fa else 0);k=20*(1+min(abs(fh-fa),3)*.15)
- elo[h]=he+k*(outcome-eh);elo[a]=ae-k*(outcome-eh)
- ph=3 if fh>fa else (1 if fh==fa else 0);pa=3 if fa>fh else (1 if fa==fh else 0)
- form[h].append((fh,fa,hh,ha,ph));form[a].append((fa,fh,ha,hh,pa))
- venue[(h,"home")].append((fh,fa,hh,ha,ph));venue[(a,"away")].append((fa,fh,ha,hh,pa));league_hist[L].append((fh+fa,))
+# Strict same-day isolation: build every fixture's features before applying
+# any result from that calendar date to Elo or rolling form.
+for day, grouped in groupby(rows, key=lambda r: r.get("match_date", "")):
+ pending=[]
+ for r in list(grouped):
+  h,a,L=r["home_team"].strip(),r["away_team"].strip(),r.get("league","");he,ae=elo[h],elo[a]
+  eh=1/(1+10**(-((he+60-ae)/400)))
+  hf,af=list(form[h]),list(form[a]);hv,av=list(venue[(h,"home")]),list(venue[(a,"away")])
+  x=[he,ae,he-ae,eh,avg(hf,0,5),avg(hf,1,5),avg(hf,0),avg(hf,1),avg(af,0,5),avg(af,1,5),avg(af,0),avg(af,1),
+  avg(hf,0,5)-avg(af,0,5),avg(hf,1,5)-avg(af,1,5),avg(hf,2,5),avg(hf,3,5),avg(af,2,5),avg(af,3,5),
+  avg(hf,2,5)-avg(af,2,5),avg(hf,3,5)-avg(af,3,5),avg(hv,0),avg(hv,1),avg(av,0),avg(av,1),
+  avg(hf,4,5),avg(af,4,5),avg(hf,4,5)-avg(af,4,5),avg(league_hist[L],0)]
+  x += [float(L==z) for z in ("france1","germany1","italy1","premier","spain1")]
+  X.append(x);y.append(r["htft_actual"]);ds.append(r["match_date"])
+  fh,fa,hh,ha=map(float,(r["ft_home"],r["ft_away"],r["ht_home"],r["ht_away"]))
+  outcome=1 if fh>fa else (.5 if fh==fa else 0);k=20*(1+min(abs(fh-fa),3)*.15)
+  ph=3 if fh>fa else (1 if fh==fa else 0);pa=3 if fa>fh else (1 if fa==fh else 0)
+  pending.append((h,a,fh,fa,hh,ha,he,ae,eh,outcome,k,ph,pa))
+ for h,a,fh,fa,hh,ha,he,ae,eh,outcome,k,ph,pa in pending:
+  elo[h]=he+k*(outcome-eh);elo[a]=ae-k*(outcome-eh)
+  form[h].append((fh,fa,hh,ha,ph));form[a].append((fa,fh,ha,hh,pa))
+  venue[(h,"home")].append((fh,fa,hh,ha,ph));venue[(a,"away")].append((fa,fh,ha,hh,pa))
+  league_hist[L].append((fh+fa,))
 X=np.asarray(X);y=np.asarray(y);ds=np.asarray(ds);tr=ds<=train_last;te=~tr;xt,xv,yt,yv=X[tr],X[te],y[tr],y[te]
 cnt=Counter(yt);cw={c:math.sqrt(len(yt)/(len(COMBOS)*cnt[c])) for c in cnt};sw=np.asarray([cw[c] for c in yt])
 models={"rf_elo_form":RandomForestClassifier(n_estimators=500,max_depth=14,min_samples_leaf=8,max_features=.85,class_weight="balanced_subsample",random_state=61,n_jobs=-1),
