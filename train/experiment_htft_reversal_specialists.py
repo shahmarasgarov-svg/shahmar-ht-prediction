@@ -90,8 +90,8 @@ def metrics(y, p):
         "average_precision": float(average_precision_score(y, p)),
         "brier": float(brier_score_loss(y, p)),
         "mean_probability": float(p.mean()),
-        "precision_top_5pct": float(y[order[:max(1, int(n*.05)]].mean()),
-        "precision_top_10pct": float(y[order[:max(1, int(n*.10)]].mean()),
+        "precision_top_5pct": float(y[order[:max(1, int(n*.05))]].mean()),
+        "precision_top_10pct": float(y[order[:max(1, int(n*.10))]].mean()),
         "precision_at_actual_count": float(y[order[:max(1, int(y.sum()))]].mean()) if y.sum() else 0.0
     }
     return result
