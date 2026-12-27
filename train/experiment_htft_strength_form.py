@@ -155,7 +155,8 @@ for r, _ in test_rows:
     joint = predict_htft(r["home_team"], r["away_team"], r["match_date"], ft)
     base_probs.append([joint["probabilities"][c] for c in COMBOS])
 base_probs = np.asarray(base_probs)
-results = {"production_baseline": score("production_baseline", yte, base_probs), "experiments": {}}
+results = {"production_baseline": score("production_baseline", yte, base_probs), "experiments": {}, "rf_blends": {}}
+experiment_probs = {}
 
 for name, model in models.items():
     if name.startswith("hist"):
@@ -169,7 +170,18 @@ for name, model in models.items():
     probs = np.clip(probs, 1e-8, None)
     probs /= probs.sum(axis=1, keepdims=True)
     results["experiments"][name] = score(name, yte, probs)
+    experiment_probs[name] = probs
     print(name, json.dumps(results["experiments"][name]))
+
+# Diagnostic blends: retain the production model as the anchor and measure
+# whether a small strength/form signal improves the joint distribution.
+rf_probs = experiment_probs["rf_strength_form"]
+for weight in (0.05, 0.10, 0.15, 0.20, 0.30):
+    blended = (1.0 - weight) * base_probs + weight * rf_probs
+    blended /= blended.sum(axis=1, keepdims=True)
+    key = f"production_plus_rf_{weight:.2f}"
+    results["rf_blends"][key] = score(key, yte, blended)
+    print(key, json.dumps(results["rf_blends"][key]))
 
 out = {
     "method": "chronological_opponent_strength_adjusted_form",
