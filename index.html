@@ -231,13 +231,17 @@ function filterUpcomingCountry(){
  const cards=[...document.querySelectorAll('#upcomingList .fixture')];
  let visible=0;
  cards.forEach(card=>{
-  const show=selectedIndexes.has(Number(card.dataset.matchIndex))&&(selected==='all'||card.dataset.country===selected);
+  // Ölkə/turnir seçiləndə həmin turnirin bütün oyunlarını aç; "Bütün" rejimində isə yalnız əl ilə seçilənləri göstər.
+  const show=selected==='all'
+    ? selectedIndexes.has(Number(card.dataset.matchIndex))
+    : card.dataset.country===selected;
   card.style.display=show?'':'none';
   if(show) visible++;
  });
- const dataCount=cards.length;
- $('upcomingStatus').textContent='Seçilmiş və göstərilən oyun: '+visible+' / '+selectedIndexes.size+' · '+(selected==='all'?'Bütün ölkələr':selected);
- $('selectionStatus').textContent=selectedIndexes.size?'Seçilmiş oyun sayı: '+selectedIndexes.size:'Hələ oyun seçilməyib. Oyunları siyahıdan seç.';
+ $('upcomingStatus').textContent=selected==='all'
+  ? 'Əl ilə seçilmiş oyun: '+visible+' / '+selectedIndexes.size+' · Bütün ölkələr'
+  : 'Seçilmiş ölkə / turnir: '+selected+' · Göstərilən oyun: '+visible;
+ $('selectionStatus').textContent=selectedIndexes.size?'Əl ilə seçilmiş oyun sayı: '+selectedIndexes.size:'Ölkə / turnir seçəndə həmin turnirin oyunları avtomatik açılır.';
 
  if(selected!=='all'&&visible===0){
   $('upcomingStatus').textContent='Seçilmiş ölkə / turnir üzrə növbəti 7 gündə başlamamış oyun tapılmadı.';
