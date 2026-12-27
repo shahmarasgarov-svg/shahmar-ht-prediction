@@ -7,7 +7,7 @@ from sklearn.metrics import accuracy_score, f1_score, log_loss, roc_auc_score, a
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from api.predict import load_matches, build_features, validate_features, load_model, probabilities, W8_PATH
+from api.predict import load_matches, build_features, validate_features
 from api.htft_model import predict_htft, COMBOS
 
 LEAGUES = ("france1", "germany1", "italy1", "premier", "spain1")
@@ -142,16 +142,31 @@ def score(name, truth, probs):
         "2_1_auc": float(roc_auc_score(truth == "2/1", probs[:, COMBOS.index("2/1")]))
     }
 
-# Current production HT/FT method, using the deployed W8 1X2 model as FT marginal.
-w8 = load_model("W8_MAIN", W8_PATH)
-base_probs = []
-for r, _ in test_rows:
+# Strict walk-forward 1X2 marginal: train only on results dated <= train_last.
+result_map = {"H": "1", "D": "X", "A": "2", "1": "1", "X": "X", "2": "2"}
+ft_train = [
+    r for r in load_matches()
+    if r.get("match_date", "") <= train_last and r.get("result") in result_map
+]
+def base_feature_row(r):
     feats, _, _ = build_features({
         "league": r["league"], "home_team": r["home_team"],
         "away_team": r["away_team"], "match_date": r["match_date"]
     })
-    row = validate_features({"features": feats})
-    ft = probabilities(w8, row)
+    return validate_features({"features": feats})
+X_ft = np.asarray([base_feature_row(r) for r in ft_train], dtype=float)
+y_ft = np.asarray([result_map[r["result"]] for r in ft_train])
+ft_model = RandomForestClassifier(
+    n_estimators=500, max_depth=10, min_samples_leaf=10,
+    max_features=0.8, class_weight=None, random_state=42, n_jobs=-1
+).fit(X_ft, y_ft)
+ft_class_index = {label: index for index, label in enumerate(ft_model.classes_)}
+base_probs = []
+for r, _ in test_rows:
+    x = np.asarray(base_feature_row(r), dtype=float).reshape(1, -1)
+    raw = ft_model.predict_proba(x)[0]
+    ft = {label: float(raw[ft_class_index[label]]) if label in ft_class_index else 0.0
+          for label in RESULTS}
     joint = predict_htft(r["home_team"], r["away_team"], r["match_date"], ft)
     base_probs.append([joint["probabilities"][c] for c in COMBOS])
 base_probs = np.asarray(base_probs)
