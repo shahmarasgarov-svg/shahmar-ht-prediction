@@ -14,9 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from api.predict import (
-    build_features, load_matches, load_model, probabilities, validate_features, W8_PATH,
-)
+from api.predict import build_features, load_matches, validate_features
+from sklearn.ensemble import RandomForestClassifier
 from api.htft_model import COMBOS, predict_htft
 
 RESULTS = ("1", "X", "2")
@@ -46,17 +45,37 @@ def score(truth, matrix):
     }
 
 
-def get_ft_probabilities(rows):
-    model = load_model("W8_MAIN", W8_PATH)
-    output = []
-    for row in rows:
+def get_ft_probabilities(rows, cutoff, all_matches):
+    # Strict walk-forward: fit the 1X2 model only on results available by cutoff.
+    result_map = {"H": "1", "D": "X", "A": "2", "1": "1", "X": "X", "2": "2"}
+    training = [
+        item for item in all_matches
+        if item.get("match_date", "") <= cutoff and item.get("result") in result_map
+    ]
+    if not training:
+        raise RuntimeError(f"No 1X2 training rows available before {cutoff}.")
+    def feature_row(item):
         features, _, _ = build_features({
-            "league": row["league"],
-            "home_team": row["home_team"],
-            "away_team": row["away_team"],
-            "match_date": row["match_date"],
+            "league": item["league"], "home_team": item["home_team"],
+            "away_team": item["away_team"], "match_date": item["match_date"],
         })
-        output.append(probabilities(model, validate_features({"features": features})))
+        return validate_features({"features": features})
+    x_train = np.asarray([feature_row(item) for item in training], dtype=float)
+    y_train = np.asarray([result_map[item["result"]] for item in training])
+    model = RandomForestClassifier(
+        n_estimators=500, max_depth=10, min_samples_leaf=10,
+        max_features=0.8, class_weight=None, random_state=42, n_jobs=-1
+    )
+    model.fit(x_train, y_train)
+    class_index = {label: index for index, label in enumerate(model.classes_)}
+    output = []
+    for item in rows:
+        x = np.asarray(feature_row(item), dtype=float).reshape(1, -1)
+        raw = model.predict_proba(x)[0]
+        output.append({
+            label: float(raw[class_index[label]]) if label in class_index else 0.0
+            for label in RESULTS
+        })
     return output
 
 
@@ -91,8 +110,8 @@ test_y = np.asarray([row["htft_actual"] for row in test_rows])
 
 # The W8 full-time marginals are calculated once; all parameter comparisons
 # use identical, strictly pre-match inputs.
-validation_ft = get_ft_probabilities(validation_rows)
-test_ft = get_ft_probabilities(test_rows)
+validation_ft = get_ft_probabilities(validation_rows, validation_last, matches)
+test_ft = get_ft_probabilities(test_rows, train_last, matches)
 
 grid = [
     {
