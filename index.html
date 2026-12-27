@@ -48,6 +48,7 @@ th{color:#8fa8c7}
 <a href="#matches">HT proqnozu</a>
 <a href="#models">W8 / W7</a>
 <a href="#upcoming">Qarşıdakı oyunlar</a>
+<a href="#coupons">Avtomatik kuponlar</a>
 <a href="#archive">HT Arxivi</a>
 </nav>
 
@@ -101,6 +102,14 @@ th{color:#8fa8c7}
 <label for="countryFilter">Ölkə / turnir seç</label><select id="countryFilter" style="max-width:360px;margin:8px 0 14px"><option value="all">Bütün ölkələr və turnirlər</option></select><button id="refreshUpcoming" type="button">Oyunları yenilə</button>
 <p id="upcomingStatus" class="muted">Qarşıdakı oyunlar yüklənir...</p>
 <div id="upcomingList"></div>
+</section>
+
+<section id="coupons" class="card">
+<h2>Avtomatik kupon generatoru</h2>
+<p class="muted">Sistem qarşıdakı oyunları özü qiymətləndirir və 3 risk səviyyəsində kupon yaradır. Oyunları əl ilə seçmək lazım deyil.</p>
+<div id="couponStatus" class="muted">Oyunlar analiz olunur...</div>
+<div id="couponList"></div>
+<p class="note">Kuponlarda yalnız tarixi statistikası və W8/HTFT proqnozu olan oyunlar istifadə edilir. Bukmeker əmsalları bu sistemə qoşulmadığı üçün əmsal uydurulmur; göstərilən faizlər model ehtimalıdır, zəmanət deyil.</p>
 </section>
 
 <section id="archive" class="card">
@@ -230,6 +239,31 @@ function filterUpcomingCountry(){
  }
 }
 $('countryFilter').addEventListener('change',filterUpcomingCountry);
+function renderAutoCoupons(matches){
+ const usable=(matches||[]).filter(m=>m.statistics_available&&m.w8&&m.htft&&m.htft.probabilities);
+ const best1x2=p=>['1','X','2'].map(k=>({key:k,prob:Number(p[k]||0)})).sort((a,b)=>b.prob-a.prob)[0];
+ const bestHtft=h=>Object.entries(h.probabilities).map(([key,prob])=>({key,prob:Number(prob||0)})).sort((a,b)=>b.prob-a.prob)[0];
+ const makePick=(m,kind)=>{
+  const one=best1x2(m.w8), ht=bestHtft(m.htft);
+  if(kind==='safe') return {m,market:'1X2',selection:one.key,prob:one.prob};
+  if(kind==='balanced' && one.prob>=ht.prob) return {m,market:'1X2',selection:one.key,prob:one.prob};
+  return {m,market:'HT/FT',selection:ht.key,prob:ht.prob};
+ };
+ const configs=[
+  {id:'safe',title:'Ehtiyatlı kupon',desc:'Daha yüksək fərdi model ehtimalları · 1X2',min:0.40},
+  {id:'balanced',title:'Balanslı kupon',desc:'1X2 və HT/FT seçimlərinin müqayisəsi',min:0.22},
+  {id:'risky',title:'Riskli kupon',desc:'HT/FT ssenariləri · daha dəyişkən seçimlər',min:0.12}
+ ];
+ const coupons=configs.map(c=>{
+  let picks=usable.map(m=>makePick(m,c.id)).filter(p=>p.prob>=c.min);
+  if(c.id==='balanced') picks=usable.map(m=>makePick(m,'balanced')).filter(p=>p.prob>=c.min);
+  if(c.id==='risky') picks=usable.map(m=>makePick(m,'risky')).filter(p=>p.prob>=c.min);
+  picks.sort((a,b)=>b.prob-a.prob);
+  return {...c,picks:picks.slice(0,4)};
+ });
+ $('couponStatus').textContent='Statistikası uyğun oyun: '+usable.length+' / '+(matches||[]).length+' · Hər kuponda maksimum 4 seçim';
+ $('couponList').innerHTML=coupons.map(c=>'<div class="fixture"><div class="fixture-head"><b>'+c.title+'</b><small>'+c.picks.length+' seçim</small></div><p class="muted">'+c.desc+'</p>'+(c.picks.length?c.picks.map((p,i)=>'<div class="modelbox" style="margin:8px 0"><b>'+ (i+1)+'. '+esc(p.m.home_team)+' — '+esc(p.m.away_team)+'</b><div class="muted">'+esc(p.m.league_name)+' · '+esc(p.m.date)+' '+esc(p.m.time)+' (Bakı)</div><div>'+p.market+': <strong>'+esc(p.selection)+'</strong> · Model ehtimalı: <strong>'+(p.prob*100).toFixed(1)+'%</strong></div></div>').join(''):'<p class="fixture-warn">Bu risk səviyyəsi üçün kifayət qədər uyğun oyun tapılmadı.</p>')+'</div>').join('');
+}
 async function loadUpcoming(){
  const btn=$('refreshUpcoming'), status=$('upcomingStatus'), list=$('upcomingList');
  if(btn){btn.disabled=true;btn.textContent='Yüklənir...';}
@@ -240,6 +274,7 @@ async function loadUpcoming(){
   const data=await response.json();
   if(!response.ok||!data.ok) throw new Error(data.error||'Oyun siyahısı alınmadı');
   status.textContent='Tapılan oyun: '+data.count+' · Tarixi baza: '+data.dataset_as_of+' · Mənbə: ESPN təqvimi + Highlightly/Football Charts tarixi baza';
+  renderAutoCoupons(data.matches);
   if(!data.matches.length){
    list.innerHTML='<p class="note">Növbəti 7 gün üçün bu liqalarda başlamamış oyun tapılmadı.</p>';
   }else{
