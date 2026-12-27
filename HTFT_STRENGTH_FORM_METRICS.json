@@ -1,0 +1,101 @@
+{
+  "method": "chronological_opponent_strength_adjusted_form",
+  "train_last_date": "2026-03-09",
+  "test_dates": [
+    "2026-03-13",
+    "2026-12-21"
+  ],
+  "train_rows": 4794,
+  "test_rows": 1200,
+  "feature_count": 134,
+  "feature_groups": [
+    "pre_match_elo",
+    "last5_10_20_form",
+    "venue_form",
+    "opponent_elo_strength",
+    "opponent_adjusted_goal_difference_and_points",
+    "form_differences",
+    "league"
+  ],
+  "production_baseline": {
+    "accuracy": 0.29,
+    "macro_f1": 0.13767553179030298,
+    "log_loss": 2.0082100379635053,
+    "predicted_distribution": {
+      "X/X": 415,
+      "1/1": 474,
+      "X/1": 48,
+      "2/2": 220,
+      "1/X": 8,
+      "X/2": 26,
+      "2/X": 9
+    },
+    "reversal": {
+      "support": 66,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "auc": 0.5108759553203998,
+      "average_precision": 0.057654114841280385,
+      "mean_probability": 0.11802113749999998
+    },
+    "1_2_auc": 0.5049440016143678,
+    "2_1_auc": 0.48492348030821913
+  },
+  "experiments": {
+    "rf_strength_form": {
+      "accuracy": 0.26666666666666666,
+      "macro_f1": 0.15672655233890692,
+      "log_loss": 2.0202967694093696,
+      "predicted_distribution": {
+        "X/X": 165,
+        "1/1": 375,
+        "2/2": 328,
+        "X/2": 117,
+        "X/1": 104,
+        "2/X": 41,
+        "1/X": 24,
+        "1/2": 35,
+        "2/1": 11
+      },
+      "reversal": {
+        "support": 66,
+        "predicted": 46,
+        "precision": 0.043478260869565216,
+        "recall": 0.030303030303030304,
+        "auc": 0.5527764416653306,
+        "average_precision": 0.07233095109026697,
+        "mean_probability": 0.15038791750674457
+      },
+      "1_2_auc": 0.5357178892140047,
+      "2_1_auc": 0.5512093321917808
+    },
+    "hist_strength_form": {
+      "accuracy": 0.2816666666666667,
+      "macro_f1": 0.13829200107489434,
+      "log_loss": 1.991026583473124,
+      "predicted_distribution": {
+        "X/1": 103,
+        "1/1": 508,
+        "2/2": 287,
+        "1/X": 12,
+        "X/X": 163,
+        "X/2": 101,
+        "2/1": 5,
+        "2/X": 16,
+        "1/2": 5
+      },
+      "reversal": {
+        "support": 66,
+        "predicted": 10,
+        "precision": 0.0,
+        "recall": 0.0,
+        "auc": 0.5282988616321949,
+        "average_precision": 0.06164578046141027,
+        "mean_probability": 0.056814179478875244
+      },
+      "1_2_auc": 0.5192967409948541,
+      "2_1_auc": 0.575101669520548
+    }
+  }
+}
