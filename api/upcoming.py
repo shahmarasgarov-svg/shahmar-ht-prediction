@@ -11,7 +11,7 @@ from api.predict import (
     load_matches, build_features, validate_features,
     load_model, probabilities, W8_PATH, W7_PATH
 )
-from api.htft_model import predict_htft, predict_ht_goal
+from api.htft_model import predict_htft, predict_ht_goal, predict_ft_goals
 
 BAKU = ZoneInfo("Asia/Baku")
 LEAGUE_MAP = {
@@ -281,6 +281,7 @@ def analyze_fixture(match, team_index):
         match["w7"] = w7
         match["htft"] = predict_htft(home, away, match_date, w8)
         match["ht_goal"] = predict_ht_goal(home, away, match_date)
+        match["ft_goals"] = predict_ft_goals(home, away, match_date)
         match["history_counts"] = counts
     except Exception as exc:
         match["statistics_available"] = False
