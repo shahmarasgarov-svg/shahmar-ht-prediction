@@ -101,7 +101,7 @@ th{color:#8fa8c7}
 <p class="muted">Növbəti 7 günün başlamamış oyunları. Saatlar Bakı vaxtı ilə göstərilir. HT göstəriciləri 5 994 oyunluq birləşdirilmiş tarixi bazadan hesablanır.</p>
 <label for="countryFilter">Ölkə / turnir seç</label><select id="countryFilter" style="max-width:360px;margin:8px 0 14px"><option value="all">Bütün ölkələr və turnirlər</option></select><button id="refreshUpcoming" type="button">Oyunları yenilə</button>
 <p id="upcomingStatus" class="muted">Qarşıdakı oyunlar yüklənir...</p>
-<div id="upcomingList"></div>
+<label for="matchPicker">Kupon üçün oyunları özün seç (Ctrl ilə bir neçə oyun seçə bilərsən)</label><select id="matchPicker" multiple size="7" style="max-width:650px;margin:8px 0 14px"></select><p id="selectionStatus" class="muted">Hələ oyun seçilməyib.</p><div id="upcomingList"></div>
 </section>
 
 <section id="coupons" class="card">
@@ -223,17 +223,22 @@ function parseCSV(text){
  return rows;
 }
 
+let upcomingMatches=[];
+function selectedUpcomingMatches(){return [...$('matchPicker').selectedOptions].map(o=>upcomingMatches[Number(o.value)]).filter(Boolean);}
 function filterUpcomingCountry(){
  const selected=$('countryFilter').value;
+ const selectedIndexes=new Set([...$('matchPicker').selectedOptions].map(o=>Number(o.value)));
  const cards=[...document.querySelectorAll('#upcomingList .fixture')];
  let visible=0;
  cards.forEach(card=>{
-  const show=selected==='all'||card.dataset.country===selected;
+  const show=selectedIndexes.has(Number(card.dataset.matchIndex))&&(selected==='all'||card.dataset.country===selected);
   card.style.display=show?'':'none';
   if(show) visible++;
  });
  const dataCount=cards.length;
- $('upcomingStatus').textContent='Göstərilən oyun: '+visible+' / '+dataCount+' · '+(selected==='all'?'Bütün ölkələr':selected);
+ $('upcomingStatus').textContent='Seçilmiş və göstərilən oyun: '+visible+' / '+selectedIndexes.size+' · '+(selected==='all'?'Bütün ölkələr':selected);
+ $('selectionStatus').textContent=selectedIndexes.size?'Seçilmiş oyun sayı: '+selectedIndexes.size:'Hələ oyun seçilməyib. Oyunları siyahıdan seç.';
+ renderAutoCoupons(selectedUpcomingMatches());
  if(selected!=='all'&&visible===0){
   $('upcomingStatus').textContent='Seçilmiş ölkə / turnir üzrə növbəti 7 gündə başlamamış oyun tapılmadı.';
  }
@@ -273,8 +278,10 @@ async function loadUpcoming(){
   const response=await fetch('/api/upcoming');
   const data=await response.json();
   if(!response.ok||!data.ok) throw new Error(data.error||'Oyun siyahısı alınmadı');
-  status.textContent='Tapılan oyun: '+data.count+' · Tarixi baza: '+data.dataset_as_of+' · Mənbə: ESPN təqvimi + Highlightly/Football Charts tarixi baza';
-  renderAutoCoupons(data.matches);
+  upcomingMatches=data.matches||[];
+  status.textContent='Seçim üçün tapılan oyun: '+data.count+' · Tarixi baza: '+data.dataset_as_of+' · Mənbə: ESPN təqvimi + tarixi baza';
+  $('matchPicker').innerHTML=upcomingMatches.map((m,i)=>'<option value="'+i+'">'+esc(m.league_name)+' · '+esc(m.date)+' '+esc(m.time)+' · '+esc(m.home_team)+' — '+esc(m.away_team)+'</option>').join('');
+  renderAutoCoupons([]);
   if(!data.matches.length){
    list.innerHTML='<p class="note">Növbəti 7 gün üçün bu liqalarda başlamamış oyun tapılmadı.</p>';
   }else{
@@ -287,7 +294,7 @@ async function loadUpcoming(){
     const stats=m.statistics_available?
       '<div class="statsgrid"><div class="statbox"><b>'+esc(m.matched_home)+'</b><br>Son 5 HT: vurulan '+hs.last5_ht_scored.toFixed(2)+' · buraxılan '+hs.last5_ht_conceded.toFixed(2)+'<br>Son 20 HT: vurulan '+hs.last20_ht_scored.toFixed(2)+' · buraxılan '+hs.last20_ht_conceded.toFixed(2)+'<br>Ev HT: '+hs.home_venue_ht_scored.toFixed(2)+' / '+hs.home_venue_ht_conceded.toFixed(2)+'</div><div class="statbox"><b>'+esc(m.matched_away)+'</b><br>Son 5 HT: vurulan '+as.last5_ht_scored.toFixed(2)+' · buraxılan '+as.last5_ht_conceded.toFixed(2)+'<br>Son 20 HT: vurulan '+as.last20_ht_scored.toFixed(2)+' · buraxılan '+as.last20_ht_conceded.toFixed(2)+'<br>Səfər HT: '+as.away_venue_ht_scored.toFixed(2)+' / '+as.away_venue_ht_conceded.toFixed(2)+'</div></div><div class="modelrow">'+prob({name:'W8 əsas',value:m.w8})+prob({name:'W7 ehtiyat',value:m.w7})+'</div>'+htft+'<p class="muted">Tarixçə: ev sahibi '+m.history_counts.home_all+' oyun ('+m.history_counts.home_venue+' ev) · qonaq '+m.history_counts.away_all+' oyun ('+m.history_counts.away_venue+' səfər)</p>'+(m.history_warning?'<p class="fixture-warn">Tarixçə azdır; bu proqnozun etibarlılığı aşağı ola bilər.</p>':''):
       '<p class="fixture-warn">'+esc(m.statistics_note||'Tarixi statistika mövcud deyil. Proqnoz hesablanmadı.')+'</p>';
-    return '<article class="fixture" data-country="'+esc(m.country||'')+'"><div class="fixture-head"><small>'+esc(m.league_name)+'</small><small>'+esc(m.date)+' · '+esc(m.time)+' (Bakı)</small></div><div class="fixture-title">'+esc(m.home_team)+' — '+esc(m.away_team)+'</div>'+stats+'</article>';
+    return '<article class="fixture" data-match-index="'+upcomingMatches.indexOf(m)+'" data-country="'+esc(m.country||'')+'" style="display:none"><div class="fixture-head"><small>'+esc(m.league_name)+'</small><small>'+esc(m.date)+' · '+esc(m.time)+' (Bakı)</small></div><div class="fixture-title">'+esc(m.home_team)+' — '+esc(m.away_team)+'</div>'+stats+'</article>';
    }).join('');
   }
   const countrySelect=$('countryFilter');
