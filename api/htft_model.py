@@ -183,6 +183,82 @@ def predict_ht_goal(home_team, away_team, match_date, limit=10):
     }
 
 
+
+def predict_ft_goals(home_team, away_team, match_date, limit=10):
+    """Estimate full-time goal markets from strictly prior team results using Poisson rates."""
+    rows_by_team = {}
+    for match in load_matches():
+        day = str(match.get("match_date", ""))
+        if not day or day >= match_date:
+            continue
+        try:
+            fh, fa = float(match["ft_home"]), float(match["ft_away"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        hn = match.get("home_team", "").strip().casefold()
+        an = match.get("away_team", "").strip().casefold()
+        if hn:
+            rows_by_team.setdefault(hn, []).append((day, fh, fa, "home"))
+        if an:
+            rows_by_team.setdefault(an, []).append((day, fa, fh, "away"))
+
+    def sample(team, venue):
+        rows = rows_by_team.get(team.strip().casefold(), [])
+        all_rows = sorted(rows, key=lambda x: x[0], reverse=True)[:limit]
+        venue_rows = sorted((x for x in rows if x[3] == venue), key=lambda x: x[0], reverse=True)[:limit]
+        return all_rows, venue_rows
+
+    home_all, home_venue = sample(home_team, "home")
+    away_all, away_venue = sample(away_team, "away")
+    if not home_all or not away_all:
+        return {"available": False, "note": "Yekun qol bazarı üçün kifayət qədər tarixi oyun yoxdur."}
+
+    def weighted_avg(rows, idx):
+        weights = [1.0 / (1.0 + i / 6.0) for i in range(len(rows))]
+        return sum(row[idx] * weight for row, weight in zip(rows, weights)) / sum(weights)
+
+    def blended(all_rows, venue_rows, idx):
+        overall = weighted_avg(all_rows, idx)
+        venue_value = weighted_avg(venue_rows, idx) if venue_rows else None
+        return overall if venue_value is None else 0.4 * overall + 0.6 * venue_value
+
+    home_attack = blended(home_all, home_venue, 1)
+    home_defence = blended(home_all, home_venue, 2)
+    away_attack = blended(away_all, away_venue, 1)
+    away_defence = blended(away_all, away_venue, 2)
+    home_lambda = max(0.03, (home_attack + away_defence) / 2.0)
+    away_lambda = max(0.03, (away_attack + home_defence) / 2.0)
+    total_lambda = home_lambda + away_lambda
+
+    import math
+    p0 = math.exp(-total_lambda)
+    p1 = p0 * total_lambda
+    p2 = p1 * total_lambda / 2.0
+    p3 = p2 * total_lambda / 3.0
+    over15 = 1.0 - (p0 + p1)
+    over25 = 1.0 - (p0 + p1 + p2)
+    over35 = 1.0 - (p0 + p1 + p2 + p3)
+    home_scores = 1.0 - math.exp(-home_lambda)
+    away_scores = 1.0 - math.exp(-away_lambda)
+    btts = home_scores * away_scores
+    clamp = lambda p: round(min(0.99, max(0.01, p)), 4)
+    return {
+        "available": True,
+        "expected_home_goals": round(home_lambda, 3),
+        "expected_away_goals": round(away_lambda, 3),
+        "expected_total_goals": round(total_lambda, 3),
+        "over_1_5": clamp(over15), "under_1_5": clamp(1.0 - over15),
+        "over_2_5": clamp(over25), "under_2_5": clamp(1.0 - over25),
+        "over_3_5": clamp(over35), "under_3_5": clamp(1.0 - over35),
+        "btts_yes": clamp(btts), "btts_no": clamp(1.0 - btts),
+        "home_to_score": clamp(home_scores), "home_no_goal": clamp(1.0 - home_scores),
+        "away_to_score": clamp(away_scores), "away_no_goal": clamp(1.0 - away_scores),
+        "home_sample": len(home_all), "home_venue_sample": len(home_venue),
+        "away_sample": len(away_all), "away_venue_sample": len(away_venue),
+        "method": "weighted_recent_ft_goals_poisson_independent"
+    }
+
+
 def predict_htft(home_team, away_team, match_date, ft_probabilities=None, history_limit=20, venue_limit=20, smoothing=1.2, decay=12.0, all_weight=0.4, global_weight=0.0):
     home = _team_profile(home_team, match_date, "home", "home", history_limit, venue_limit, smoothing, decay, all_weight)
     away = _team_profile(away_team, match_date, "away", "away", history_limit, venue_limit, smoothing, decay, all_weight)
