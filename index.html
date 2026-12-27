@@ -106,7 +106,7 @@ th{color:#8fa8c7}
 
 <section id="coupons" class="card">
 <h2>Avtomatik kupon generatoru</h2>
-<p class="muted">Sistem bütün uyğun qarşıdakı oyunları özü qiymətləndirir və ilk hissədə qol ehtimalına görə 3 kupon yaradır. Kupon üçün oyun seçməyinə ehtiyac yoxdur.</p>
+<p class="muted">Sistem hər gün Bakı vaxtı ilə yalnız həmin günün başlamamış oyunlarını qiymətləndirir və ilk hissədə qol ehtimalına görə 3 kupon yaradır. Kupon üçün oyun seçməyinə ehtiyac yoxdur.</p>
 <div id="couponStatus" class="muted">Oyunlar analiz olunur...</div>
 <div id="couponList"></div>
 <p class="note">Kuponlarda ilk hissədə ən azı 1 qol ehtimalı son tarixi HT qol vurma/buraxma göstəricilərindən Poisson yanaşması ilə hesablanır. Bu statistik qiymətləndirmədir, real qol zəmanəti deyil. Bukmeker əmsalları qoşulmadığı üçün əmsal göstərilmir.</p>
@@ -249,7 +249,10 @@ function filterUpcomingCountry(){
 }
 $('countryFilter').addEventListener('change',filterUpcomingCountry);
 function renderAutoCoupons(matches){
- const usable=(matches||[]).filter(m=>m.statistics_available&&m.ht_goal&&m.ht_goal.available&&Number.isFinite(Number(m.ht_goal.probability_any_goal)));
+ // Kupon yalnız Bakı vaxtı ilə bugünkü başlamamış oyunlardan qurulur.
+ const bakuToday=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baku',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const todayMatches=(matches||[]).filter(m=>m.date===bakuToday);
+ const usable=todayMatches.filter(m=>m.statistics_available&&m.ht_goal&&m.ht_goal.available&&Number.isFinite(Number(m.ht_goal.probability_any_goal)));
  const configs=[
   {id:'safe',title:'Ehtiyatlı kupon',desc:'Birinci hissədə qol ehtimalı ən yüksək oyunlar',min:0.78},
   {id:'balanced',title:'Balanslı kupon',desc:'Birinci hissədə qol üçün orta-yüksək ehtimallı oyunlar',min:0.68},
@@ -261,7 +264,7 @@ function renderAutoCoupons(matches){
     .slice(0,4);
   return {...c,picks};
  });
- $('couponStatus').textContent='Sistem özü seçdi: '+usable.length+' uyğun oyun yoxlanıldı · Kuponlar bütün qarşıdakı oyunlar arasından hazırlanır';
+ $('couponStatus').textContent='Gündəlik kupon · '+bakuToday+' (Bakı vaxtı): '+todayMatches.length+' bugünkü oyun yoxlanıldı, '+usable.length+' oyunda HT statistikası mövcuddur';
  $('couponList').innerHTML=coupons.map(c=>'<div class="fixture"><div class="fixture-head"><b>'+c.title+'</b><small>'+c.picks.length+' oyun</small></div><p class="muted">'+c.desc+'</p>'+(c.picks.length?c.picks.map((m,i)=>'<div class="modelbox" style="margin:8px 0"><b>'+(i+1)+'. '+esc(m.home_team)+' — '+esc(m.away_team)+'</b><div class="muted">'+esc(m.league_name)+' · '+esc(m.date)+' '+esc(m.time)+' (Bakı)</div><div>Seçim: <strong>1-ci hissədə ən azı 1 qol</strong></div><div>Model ehtimalı: <strong>'+(Number(m.ht_goal.probability_any_goal)*100).toFixed(1)+'%</strong></div><div class="muted">Gözlənilən HT qolları: ev '+Number(m.ht_goal.expected_home_ht_goals).toFixed(2)+' · qonaq '+Number(m.ht_goal.expected_away_ht_goals).toFixed(2)+'</div></div>').join(''):'<p class="fixture-warn">Bu risk həddi üçün uyğun oyun tapılmadı. Sistem ehtimalı şişirtməyəcək.</p>')+'</div>').join('');
 }
 
