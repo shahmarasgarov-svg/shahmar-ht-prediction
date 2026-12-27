@@ -1,4 +1,5 @@
 import json
+import sys
 from collections import Counter
 from itertools import product
 from pathlib import Path
@@ -9,12 +10,15 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from api.predict import (
     build_features, load_matches, load_model, probabilities, validate_features, W8_PATH,
 )
 from api.htft_model import COMBOS, predict_htft
 
-ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ("1", "X", "2")
 LABELS = sorted(COMBOS)
 
