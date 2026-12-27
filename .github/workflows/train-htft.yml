@@ -1,4 +1,5 @@
 name: Train HTFT model
+# Includes strength/form probability-blend diagnostics.
 on:
   push:
     branches: [backend-ht-model]
