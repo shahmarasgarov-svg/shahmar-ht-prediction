@@ -1,3 +1,4 @@
+# Independent chronological holdout; model choice uses validation AP only.
 import sys, json, math
 from pathlib import Path
 from collections import Counter, defaultdict
