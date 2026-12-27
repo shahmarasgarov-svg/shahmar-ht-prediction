@@ -22,7 +22,7 @@ LEAGUE_MAP = {
     "fra.1": ("france1", "Fransa", "Ligue 1"),
     "ned.1": ("netherlands1", "Niderland", "Eredivisie"),
     "por.1": ("portugal1", "Portuqaliya", "Primeira Liga"),
-    "tur.1": ("turkey1", "Türkiyə", "Süper Lig"),
+    "tur.1": ("turkey1", "Türkiyə — Süper Lig", "Süper Lig"),
     "sco.1": ("scotland1", "Şotlandiya", "Premiership"),
     "bel.1": ("belgium1", "Belçika", "Pro League"),
     "usa.1": ("usa1", "ABŞ", "MLS"),
