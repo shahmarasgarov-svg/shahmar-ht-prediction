@@ -156,7 +156,7 @@ for kind in ("hist","rf"):
 report={
  "method":"two_stage_ht_then_conditional_ft_with_team_transition_history",
  "train_last_date":str(train_last),
- "test_dates":[str(row_dates[te].min()),str(row_dates[te].max())],
+ "test_dates":[str(sorted(set(row_dates[te]))[0]),str(sorted(set(row_dates[te]))[-1])],
  "train_rows":int(tr.sum()),"test_rows":int(te.sum()),
  "feature_count":int(X.shape[1]),
  "train_distribution":dict(Counter(ytr)),
