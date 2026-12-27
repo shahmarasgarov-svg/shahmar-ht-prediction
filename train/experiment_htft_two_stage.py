@@ -3,6 +3,7 @@ from pathlib import Path
 from collections import Counter, defaultdict
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from catboost import CatBoostClassifier
 from sklearn.metrics import accuracy_score, f1_score, log_loss, roc_auc_score, average_precision_score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,6 +154,38 @@ for kind in ("hist","rf"):
     matrix=run_two_stage(kind)
     results[f"two_stage_{kind}"]=score(kind,matrix)
     print(f"two_stage_{kind}",json.dumps(results[f"two_stage_{kind}"]))
+
+def cat_model(seed):
+    return CatBoostClassifier(
+        iterations=650, depth=5, learning_rate=0.035,
+        loss_function="MultiClass", auto_class_weights="SqrtBalanced",
+        l2_leaf_reg=6.0, random_seed=seed, verbose=False,
+        allow_writing_files=False, thread_count=-1
+    )
+
+# CatBoost direct nine-class and conditional two-stage candidates.
+direct_cb=cat_model(151)
+direct_cb.fit(Xtr,ytr)
+direct_raw=direct_cb.predict_proba(Xte)
+direct_probs=np.zeros((len(Xte),len(COMBOS)))
+for j,c in enumerate(direct_cb.classes_):
+    direct_probs[:,COMBOS.index(str(c))]=direct_raw[:,j]
+results["catboost_direct_9class"]=score("catboost_direct_9class",direct_probs)
+print("catboost_direct_9class",json.dumps(results["catboost_direct_9class"]))
+
+cb_ht=cat_model(152)
+cb_ht.fit(Xtr,ht_tr)
+cb_hp=aligned(cb_ht,Xte,list(RESULTS))
+cb_joint=np.zeros((len(Xte),len(COMBOS)))
+for hi,h in enumerate(RESULTS):
+    mask=ht_tr==h
+    cb_ft=cat_model(160+hi)
+    cb_ft.fit(Xtr[mask],ft_tr[mask])
+    cb_fp=aligned(cb_ft,Xte,list(RESULTS))
+    for fi,ft in enumerate(RESULTS):
+        cb_joint[:,COMBOS.index(f"{h}/{ft}")]=cb_hp[:,hi]*cb_fp[:,fi]
+results["two_stage_catboost"]=score("two_stage_catboost",cb_joint)
+print("two_stage_catboost",json.dumps(results["two_stage_catboost"]))
 report={
  "method":"two_stage_ht_then_conditional_ft_with_team_transition_history",
  "train_last_date":str(train_last),
