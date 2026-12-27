@@ -101,15 +101,15 @@ th{color:#8fa8c7}
 <p class="muted">Növbəti 7 günün başlamamış oyunları. Saatlar Bakı vaxtı ilə göstərilir. HT göstəriciləri 5 994 oyunluq birləşdirilmiş tarixi bazadan hesablanır.</p>
 <label for="countryFilter">Ölkə / turnir seç</label><select id="countryFilter" style="max-width:360px;margin:8px 0 14px"><option value="all">Bütün ölkələr və turnirlər</option></select><button id="refreshUpcoming" type="button">Oyunları yenilə</button>
 <p id="upcomingStatus" class="muted">Qarşıdakı oyunlar yüklənir...</p>
-<label for="matchPicker">Kupon üçün oyunları özün seç (Ctrl ilə bir neçə oyun seçə bilərsən)</label><select id="matchPicker" multiple size="7" style="max-width:650px;margin:8px 0 14px"></select><p id="selectionStatus" class="muted">Hələ oyun seçilməyib.</p><div id="upcomingList"></div>
+<label for="matchPicker">Matç siyahısında göstərmək istədiyin oyunları seç (Ctrl ilə bir neçə oyun)</label><select id="matchPicker" multiple size="7" style="max-width:650px;margin:8px 0 14px"></select><p id="selectionStatus" class="muted">Hələ oyun seçilməyib.</p><div id="upcomingList"></div>
 </section>
 
 <section id="coupons" class="card">
 <h2>Avtomatik kupon generatoru</h2>
-<p class="muted">Sistem qarşıdakı oyunları özü qiymətləndirir və 3 risk səviyyəsində kupon yaradır. Oyunları əl ilə seçmək lazım deyil.</p>
+<p class="muted">Sistem bütün uyğun qarşıdakı oyunları özü qiymətləndirir və ilk hissədə qol ehtimalına görə 3 kupon yaradır. Kupon üçün oyun seçməyinə ehtiyac yoxdur.</p>
 <div id="couponStatus" class="muted">Oyunlar analiz olunur...</div>
 <div id="couponList"></div>
-<p class="note">Kuponlarda yalnız tarixi statistikası və W8/HTFT proqnozu olan oyunlar istifadə edilir. Bukmeker əmsalları bu sistemə qoşulmadığı üçün əmsal uydurulmur; göstərilən faizlər model ehtimalıdır, zəmanət deyil.</p>
+<p class="note">Kuponlarda ilk hissədə ən azı 1 qol ehtimalı son tarixi HT qol vurma/buraxma göstəricilərindən Poisson yanaşması ilə hesablanır. Bu statistik qiymətləndirmədir, real qol zəmanəti deyil. Bukmeker əmsalları qoşulmadığı üçün əmsal göstərilmir.</p>
 </section>
 
 <section id="archive" class="card">
