@@ -32,7 +32,7 @@ def summarize(hist, venue):
     # Recent opponent strength and performance adjusted for the opponent faced.
     for n in (5, 10, 20):
         q = all_rows[-n:]
-        out += [mean(q, 9), mean(q, 10), mean(q, 11)]
+        out += [mean(q, 9), mean(q, 10), mean(q, 12)]
     return out
 
 rows = sorted(load_matches(), key=lambda r: (r.get("match_date", ""), r.get("time", "")))
@@ -91,8 +91,10 @@ for day in dates:
         hp = 3 if fh > fa else (1 if fh == fa else 0)
         ap = 3 if fa > fh else (1 if fa == fh else 0)
         # gf, ga, HT gf, HT ga, points, opponent Elo, adjusted GD, adjusted points, venue, adjusted GD, opponent rating, points
-        history[h].append((fh, fa, hh, ha, hp, ea, home_adj_gd, hp - 1.0, "H", home_adj_gd, ea, hp))
-        history[a].append((fa, fh, ha, hh, ap, eh, away_adj_gd, ap - 1.0, "A", away_adj_gd, eh, ap))
+        home_expected_points = 3.0 * exp_home
+        away_expected_points = 3.0 * (1.0 - exp_home)
+        history[h].append((fh, fa, hh, ha, hp, ea, home_adj_gd, hp - 1.0, "H", home_adj_gd, ea, hp, hp - home_expected_points))
+        history[a].append((fa, fh, ha, hh, ap, eh, away_adj_gd, ap - 1.0, "A", away_adj_gd, eh, ap, ap - away_expected_points))
 
 X = np.asarray(X, dtype=float)
 y = np.asarray(y)
