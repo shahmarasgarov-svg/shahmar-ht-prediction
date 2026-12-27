@@ -99,7 +99,13 @@ TEAM_ALIASES = {
     "newcastle utd": "Newcastle",
     "leicester": "Leicester",
     "ipswich": "Ipswich",
-    "coventry": "Coventry"
+    "coventry": "Coventry",
+    # Scotland: ESPN uses the full registered name while historical feeds
+    # commonly use the short club name. Applied only when present in dataset.
+    "heart of midlothian": "Hearts",
+    "hearts": "Hearts",
+    "hibernian fc": "Hibernian",
+    "hibs": "Hibernian"
 }
 
 def get_team_index():
@@ -204,7 +210,24 @@ def analyze_fixture(match, team_index):
     away = team_index.get(away_key)
     if not home or not away:
         match["statistics_available"] = False
-        match["statistics_note"] = "Komanda adı tarixi bazada dəqiq uyğun gəlmədi."
+        if match.get("league") == "scotland1":
+            match["statistics_note"] = (
+                "Şotlandiya Premiership komandaları üçün tarixi oyunlar "
+                "hazırkı 5 liqalı datasetdə yoxdur; ad aliası əlavə etmək "
+                "statistika yaratmır. Şotlandiya tarixi nəticələri əlavə "
+                "edilmədən proqnoz hesablanmayacaq."
+            )
+        else:
+            missing = []
+            if not home:
+                missing.append(match["home_team"])
+            if not away:
+                missing.append(match["away_team"])
+            match["statistics_note"] = (
+                "Tarixi bazada uyğun komanda tapılmadı: "
+                + ", ".join(missing)
+                + ". Ad variantları yoxlanıldı; uyğun tarixi oyun olmadığı üçün proqnoz hesablanmadı."
+            )
         match["home_history"] = None
         match["away_history"] = None
         match["w8"] = None
