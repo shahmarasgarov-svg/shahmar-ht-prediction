@@ -97,5 +97,135 @@
       "1_2_auc": 0.5192967409948541,
       "2_1_auc": 0.575101669520548
     }
+  },
+  "rf_blends": {
+    "production_plus_rf_0.05": {
+      "accuracy": 0.2875,
+      "macro_f1": 0.13430684449784702,
+      "log_loss": 2.005703403092808,
+      "predicted_distribution": {
+        "X/X": 408,
+        "1/1": 475,
+        "X/1": 44,
+        "2/2": 234,
+        "1/X": 6,
+        "X/2": 26,
+        "2/X": 7
+      },
+      "reversal": {
+        "support": 66,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "auc": 0.5151915985249319,
+        "average_precision": 0.0586122906756697,
+        "mean_probability": 0.11963947417084889
+      },
+      "1_2_auc": 0.5063565735041873,
+      "2_1_auc": 0.48809396404109584
+    },
+    "production_plus_rf_0.10": {
+      "accuracy": 0.29,
+      "macro_f1": 0.13379711646224823,
+      "log_loss": 2.00361058776115,
+      "predicted_distribution": {
+        "X/X": 407,
+        "1/1": 480,
+        "X/1": 39,
+        "2/2": 236,
+        "1/X": 5,
+        "X/2": 27,
+        "2/X": 6
+      },
+      "reversal": {
+        "support": 66,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "auc": 0.5186922131366576,
+        "average_precision": 0.059000374188565116,
+        "mean_probability": 0.12125781335816242
+      },
+      "1_2_auc": 0.508147512864494,
+      "2_1_auc": 0.4906624571917808
+    },
+    "production_plus_rf_0.15": {
+      "accuracy": 0.2891666666666667,
+      "macro_f1": 0.1332811418975202,
+      "log_loss": 2.0018970425180656,
+      "predicted_distribution": {
+        "X/X": 395,
+        "1/1": 479,
+        "X/1": 38,
+        "2/2": 248,
+        "1/X": 5,
+        "X/2": 29,
+        "2/X": 5,
+        "1/2": 1
+      },
+      "reversal": {
+        "support": 66,
+        "predicted": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "auc": 0.5228208005985784,
+        "average_precision": 0.05946567727205171,
+        "mean_probability": 0.12287615253832347
+      },
+      "1_2_auc": 0.5126626980123096,
+      "2_1_auc": 0.4943279109589041
+    },
+    "production_plus_rf_0.20": {
+      "accuracy": 0.28833333333333333,
+      "macro_f1": 0.13184457498417437,
+      "log_loss": 2.0005380141450924,
+      "predicted_distribution": {
+        "X/X": 383,
+        "1/1": 480,
+        "X/1": 37,
+        "2/2": 256,
+        "1/X": 5,
+        "X/2": 33,
+        "2/X": 5,
+        "1/2": 1
+      },
+      "reversal": {
+        "support": 66,
+        "predicted": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "auc": 0.5267623323178878,
+        "average_precision": 0.06001053430397476,
+        "mean_probability": 0.12449449171133198
+      },
+      "1_2_auc": 0.5176319241247098,
+      "2_1_auc": 0.497779323630137
+    },
+    "production_plus_rf_0.30": {
+      "accuracy": 0.2925,
+      "macro_f1": 0.13201523076253638,
+      "log_loss": 1.998813861096799,
+      "predicted_distribution": {
+        "X/X": 364,
+        "1/1": 481,
+        "2/2": 282,
+        "X/1": 33,
+        "X/2": 30,
+        "1/X": 4,
+        "2/X": 5,
+        "1/2": 1
+      },
+      "reversal": {
+        "support": 66,
+        "predicted": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "auc": 0.5338170060392283,
+        "average_precision": 0.06150036588717614,
+        "mean_probability": 0.12773117003589168
+      },
+      "1_2_auc": 0.5266118454242761,
+      "2_1_auc": 0.5084011130136986
+    }
   }
 }
