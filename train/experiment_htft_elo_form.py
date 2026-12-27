@@ -32,8 +32,8 @@ for day, grouped in groupby(rows, key=lambda r: r.get("match_date", "")):
   fh,fa,hh,ha=map(float,(r["ft_home"],r["ft_away"],r["ht_home"],r["ht_away"]))
   outcome=1 if fh>fa else (.5 if fh==fa else 0);k=20*(1+min(abs(fh-fa),3)*.15)
   ph=3 if fh>fa else (1 if fh==fa else 0);pa=3 if fa>fh else (1 if fa==fh else 0)
-  pending.append((h,a,fh,fa,hh,ha,he,ae,eh,outcome,k,ph,pa))
- for h,a,fh,fa,hh,ha,he,ae,eh,outcome,k,ph,pa in pending:
+  pending.append((L,h,a,fh,fa,hh,ha,he,ae,eh,outcome,k,ph,pa))
+ for L,h,a,fh,fa,hh,ha,he,ae,eh,outcome,k,ph,pa in pending:
   elo[h]=he+k*(outcome-eh);elo[a]=ae-k*(outcome-eh)
   form[h].append((fh,fa,hh,ha,ph));form[a].append((fa,fh,ha,hh,pa))
   venue[(h,"home")].append((fh,fa,hh,ha,ph));venue[(a,"away")].append((fa,fh,ha,hh,pa))
