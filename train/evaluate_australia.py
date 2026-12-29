@@ -38,12 +38,24 @@ def score(actual, predicted):
     brier = sum(sum((p.get(k,0.0) - (1.0 if k == a else 0.0))**2 for k in labels) for a,p in zip(actual,predicted)) / max(1,len(actual))
     return {"n":len(actual),"accuracy":round(accuracy,4),"logloss":round(logloss,4),"brier":round(brier,4)}
 
+def baseline_probs(labels, outcomes):
+    counts = {k: outcomes.count(k) for k in labels}
+    total = sum(counts.values())
+    return {k: counts[k] / total for k in labels}
+
+base_1x2 = baseline_probs(["1","X","2"], [("1" if int(r["home_goals"]) > int(r["away_goals"]) else ("2" if int(r["home_goals"]) < int(r["away_goals"]) else "X")) for r in train])
+base_htft = baseline_probs([f"{h}/{f}" for h in ("1","X","2") for f in ("1","X","2")], [
+    (("1" if int(r["ht_result"].split(":")[0]) > int(r["ht_result"].split(":")[1]) else ("2" if int(r["ht_result"].split(":")[0]) < int(r["ht_result"].split(":")[1]) else "X")) + "/" +
+     ("1" if int(r["home_goals"]) > int(r["away_goals"]) else ("2" if int(r["home_goals"]) < int(r["away_goals"]) else "X"))) for r in train
+])
 metrics = {
     "dataset_rows":len(rows),
     "train_seasons":["2023-2024","2024-2025"],
     "test_season":"2025-2026",
     "one_x_two":score(actual_1x2,pred_1x2),
+    "one_x_two_train_frequency_baseline":score(actual_1x2,[base_1x2 for _ in actual_1x2]),
     "htft_9class":score(actual_htft,pred_htft),
+    "htft_train_frequency_baseline":score(actual_htft,[base_htft for _ in actual_htft]),
 }
 Path("AUSTRALIA_ALEAGUE_METRICS.json").write_text(json.dumps(metrics,indent=2),encoding="utf-8")
 print(json.dumps(metrics,indent=2))
