@@ -222,7 +222,7 @@ def analyze_fixture(match, team_index):
             match["history_warning"] = result["history_warning"]
             match["w8"] = result["one_x_two"]
             match["w7"] = None
-            match["model_name"] = "Avstraliya A-League modeli"
+            match["model_name"] = "Avstraliya statistik modeli · eksperimental"
             match["htft"] = result["htft"]
             match["ht_goal"] = result["ht_goal"]
             match["ft_goals"] = result["ft_goals"]
