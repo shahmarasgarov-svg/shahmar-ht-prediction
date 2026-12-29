@@ -1,0 +1,30 @@
+name: Evaluate Australian A-League model
+on:
+  push:
+    branches: [backend-ht-model]
+    paths:
+      - "australia_a_league_2023_2026.csv"
+      - "api/australia_model.py"
+      - "api/upcoming.py"
+      - "train/evaluate_australia.py"
+      - ".github/workflows/test-australia.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: backend-ht-model
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: python -m py_compile api/australia_model.py api/upcoming.py
+      - run: python train/evaluate_australia.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: australia-a-league-evaluation
+          path: AUSTRALIA_ALEAGUE_METRICS.json
+          if-no-files-found: error
