@@ -142,7 +142,7 @@ def predict_australia(home_team, away_team, match_date):
             "reversal_total":sum(reversal.values()),"reversal_probabilities":reversal,
             "ht_marginal":ht_m,"ft_marginal":ft_m,"home_sample":len(hh),"away_sample":len(ah),
             "home_venue_sample":len(hv),"away_venue_sample":len(av),
-            "note":"Avstraliya A-League üçün ayrıca Poisson-statistik modeli; W8/W7 deyil."},
+            "note":"Eksperimental Avstraliya A-League Poisson-statistik modeli; W8/W7 deyil. 2025/26 testində nəticələr hələ tam kalibrasiya olunmayıb."},
         "ht_goal": {"available":True,"probability_any_goal":ht_goal_prob,
             "expected_home_ht_goals":ht_h,"expected_away_ht_goals":ht_a},
         "ft_goals": {"available":True,"over_1_5":over["1.5"],"under_1_5":1-over["1.5"],
