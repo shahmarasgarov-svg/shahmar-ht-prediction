@@ -29,6 +29,7 @@ LEAGUE_MAP = {
     "mex.1": ("mexico1", "Meksika", "Liga MX"),
     "bra.1": ("brazil1", "Braziliya", "Serie A"),
     "arg.1": ("argentina1", "Argentina", "Primera División"),
+    "aus.1": ("australia1", "Avstraliya", "A-League Men"),
     "uefa.champions": ("ucl", "Avropa", "UEFA Champions League"),
     "uefa.europa": ("uel", "Avropa", "UEFA Europa League"),
     "uefa.europa.conf": ("uecl", "Avropa", "UEFA Conference League"),
@@ -205,6 +206,18 @@ def fetch_league(item):
     return output
 
 def analyze_fixture(match, team_index):
+    if match.get("league") == "australia1":
+        match["statistics_available"] = False
+        match["statistics_note"] = (
+            "Avstraliya A-League üçün tarixi oyunlar hazırkı 5 994 oyunluq "
+            "top-5 liqa bazasında yoxdur; buna görə W8/W7 və HT/FT proqnozu "
+            "hesablanmır. Oyun cədvəldə təsdiqlənmiş fikstur kimi göstərilir."
+        )
+        match["home_history"] = None
+        match["away_history"] = None
+        match["w8"] = None
+        match["w7"] = None
+        return match
     home_key, away_key = norm(match["home_team"]), norm(match["away_team"])
     home = team_index.get(home_key)
     away = team_index.get(away_key)
