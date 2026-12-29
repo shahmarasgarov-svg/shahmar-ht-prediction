@@ -23,6 +23,7 @@ jobs:
           python-version: "3.11"
       - run: python -m py_compile api/australia_model.py api/upcoming.py
       - run: python train/evaluate_australia.py
+      - run: test -s AUSTRALIA_ALEAGUE_METRICS.json
       - uses: actions/upload-artifact@v4
         with:
           name: australia-a-league-evaluation
