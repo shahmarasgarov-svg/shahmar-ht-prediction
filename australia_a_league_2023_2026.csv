@@ -1,0 +1,493 @@
+league,league_name,country,season,match_date,time,kickoff_utc,home_team,away_team,ht_result,ft_result,home_goals,away_goals,total_goals,result,first_goal_time,all_goal_times
+australia,A-League,Australia,2023-2024,2023-10-20,08:45,2023-10-20T08:45:00Z,Adelaide United,Central Coast Mariners,1:0,3:0,3,0,3,H,38,"38,64,80"
+australia,A-League,Australia,2023-2024,2023-10-21,04:30,2023-10-21T04:30:00Z,Macarthur FC,Brisbane Roar,0:0,1:1,1,1,2,D,52,"52,73"
+australia,A-League,Australia,2023-2024,2023-10-21,06:30,2023-10-21T06:30:00Z,Melbourne City,Western United,0:0,1:2,1,2,3,A,60,"60,62,87"
+australia,A-League,Australia,2023-2024,2023-10-21,08:45,2023-10-21T08:45:00Z,Sydney FC,Melbourne Victory,0:0,0:2,0,2,2,A,62,"62,86"
+australia,A-League,Australia,2023-2024,2023-10-22,04:00,2023-10-22T04:00:00Z,WS Wanderers,Wellington Phoenix,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2023-2024,2023-10-22,08:45,2023-10-22T08:45:00Z,Perth Glory,Newcastle Jets,1:1,2:2,2,2,4,D,2,"2,14,64,92"
+australia,A-League,Australia,2023-2024,2023-10-27,08:45,2023-10-27T08:45:00Z,Brisbane Roar,Sydney FC,2:0,3:0,3,0,3,H,1,"1,21,51"
+australia,A-League,Australia,2023-2024,2023-10-28,08:45,2023-10-28T08:45:00Z,WS Wanderers,Western United,5:0,5:0,5,0,5,H,6,"6,13,34,39,48"
+australia,A-League,Australia,2023-2024,2023-10-28,04:30,2023-10-28T04:30:00Z,Wellington Phoenix,Perth Glory,1:0,2:1,2,1,3,H,9,"9,59,74"
+australia,A-League,Australia,2023-2024,2023-10-29,06:00,2023-10-29T06:00:00Z,Melbourne Victory,Newcastle Jets,4:1,5:3,5,3,8,H,6,"6,8,31,40,48,49,55,74"
+australia,A-League,Australia,2023-2024,2023-10-29,04:00,2023-10-29T04:00:00Z,Central Coast Mariners,Macarthur FC,0:0,1:2,1,2,3,A,57,"57,84,91"
+australia,A-League,Australia,2023-2024,2023-10-29,08:00,2023-10-29T08:00:00Z,Adelaide United,Melbourne City,2:0,6:0,6,0,6,H,14,"14,29,75,81,88,94"
+australia,A-League,Australia,2023-2024,2023-11-03,08:45,2023-11-03T08:45:00Z,Melbourne City,Sydney FC,1:0,2:0,2,0,2,H,45,"45,46"
+australia,A-League,Australia,2023-2024,2023-11-04,08:45,2023-11-04T08:45:00Z,Melbourne Victory,Adelaide United,1:0,1:1,1,1,2,D,28,"28,59"
+australia,A-League,Australia,2023-2024,2023-11-04,04:30,2023-11-04T04:30:00Z,Wellington Phoenix,Brisbane Roar,2:1,5:2,5,2,7,H,1,"1,24,32,53,58,63,92"
+australia,A-League,Australia,2023-2024,2023-11-04,10:45,2023-11-04T10:45:00Z,Perth Glory,Central Coast Mariners,0:0,2:0,2,0,2,H,52,"52,93"
+australia,A-League,Australia,2023-2024,2023-11-04,06:30,2023-11-04T06:30:00Z,Macarthur FC,Western United,0:0,1:0,1,0,1,H,93,93
+australia,A-League,Australia,2023-2024,2023-11-05,04:00,2023-11-05T04:00:00Z,Newcastle Jets,WS Wanderers,2:0,2:2,2,2,4,D,18,"18,37,61,81"
+australia,A-League,Australia,2023-2024,2023-11-10,08:45,2023-11-10T08:45:00Z,Melbourne Victory,Wellington Phoenix,1:1,1:1,1,1,2,D,14,"14,41"
+australia,A-League,Australia,2023-2024,2023-11-11,08:45,2023-11-11T08:45:00Z,Adelaide United,Sydney FC,0:4,1:5,1,5,6,A,4,"4,13,31,44,46,67"
+australia,A-League,Australia,2023-2024,2023-11-11,04:30,2023-11-11T04:30:00Z,Western United,Newcastle Jets,0:1,0:1,0,1,1,A,44,44
+australia,A-League,Australia,2023-2024,2023-11-11,06:30,2023-11-11T06:30:00Z,WS Wanderers,Perth Glory,0:0,2:0,2,0,2,H,50,"50,57"
+australia,A-League,Australia,2023-2024,2023-11-12,06:00,2023-11-12T06:00:00Z,Central Coast Mariners,Brisbane Roar,1:2,1:2,1,2,3,A,19,"19,31,41"
+australia,A-League,Australia,2023-2024,2023-11-12,04:00,2023-11-12T04:00:00Z,Melbourne City,Macarthur FC,0:0,3:3,3,3,6,D,58,"58,61,83,88,90,93"
+australia,A-League,Australia,2023-2024,2023-11-24,08:45,2023-11-24T08:45:00Z,Macarthur FC,Melbourne Victory,1:0,1:1,1,1,2,D,12,"12,95"
+australia,A-League,Australia,2023-2024,2023-11-25,08:45,2023-11-25T08:45:00Z,Sydney FC,WS Wanderers,0:0,0:1,0,1,1,A,72,72
+australia,A-League,Australia,2023-2024,2023-11-25,06:30,2023-11-25T06:30:00Z,Central Coast Mariners,Newcastle Jets,1:0,3:1,3,1,4,H,47,"47,57,76,93"
+australia,A-League,Australia,2023-2024,2023-11-25,03:30,2023-11-25T03:30:00Z,Wellington Phoenix,Melbourne City,0:0,1:0,1,0,1,H,48,48
+australia,A-League,Australia,2023-2024,2023-11-26,06:00,2023-11-26T06:00:00Z,Western United,Adelaide United,0:1,1:3,1,3,4,A,30,"30,53,56,63"
+australia,A-League,Australia,2023-2024,2023-11-26,04:00,2023-11-26T04:00:00Z,Brisbane Roar,Perth Glory,0:0,2:1,2,1,3,H,56,"56,65,94"
+australia,A-League,Australia,2023-2024,2023-12-01,08:45,2023-12-01T08:45:00Z,Brisbane Roar,WS Wanderers,2:0,2:2,2,2,4,D,13,"13,15,46,88"
+australia,A-League,Australia,2023-2024,2023-12-02,06:30,2023-12-02T06:30:00Z,Western United,Wellington Phoenix,0:0,0:1,0,1,1,A,79,79
+australia,A-League,Australia,2023-2024,2023-12-02,08:45,2023-12-02T08:45:00Z,Sydney FC,Perth Glory,2:0,3:2,3,2,5,H,33,"33,44,63,89,91"
+australia,A-League,Australia,2023-2024,2023-12-03,06:00,2023-12-03T06:00:00Z,Newcastle Jets,Melbourne City,0:1,0:2,0,2,2,A,12,"12,58"
+australia,A-League,Australia,2023-2024,2023-12-03,04:00,2023-12-03T04:00:00Z,Central Coast Mariners,Melbourne Victory,1:1,2:2,2,2,4,D,16,"16,46,52,73"
+australia,A-League,Australia,2023-2024,2023-12-04,08:00,2023-12-04T08:00:00Z,Macarthur FC,Adelaide United,2:2,4:3,4,3,7,H,8,"8,17,24,47,53,82,84"
+australia,A-League,Australia,2023-2024,2023-12-08,08:45,2023-12-08T08:45:00Z,Central Coast Mariners,Western United,3:0,4:0,4,0,4,H,11,"11,24,44,82"
+australia,A-League,Australia,2023-2024,2023-12-08,10:45,2023-12-08T10:45:00Z,Perth Glory,Melbourne City,1:1,1:2,1,2,3,A,38,"38,46,66"
+australia,A-League,Australia,2023-2024,2023-12-09,08:45,2023-12-09T08:45:00Z,Sydney FC,Macarthur FC,0:1,0:2,0,2,2,A,28,"28,86"
+australia,A-League,Australia,2023-2024,2023-12-09,06:30,2023-12-09T06:30:00Z,Wellington Phoenix,Newcastle Jets,0:2,0:3,0,3,3,A,4,"4,43,47"
+australia,A-League,Australia,2023-2024,2023-12-10,04:00,2023-12-10T04:00:00Z,Adelaide United,Brisbane Roar,0:0,0:2,0,2,2,A,48,"48,54"
+australia,A-League,Australia,2023-2024,2023-12-10,06:00,2023-12-10T06:00:00Z,WS Wanderers,Melbourne Victory,0:2,3:4,3,4,7,A,8,"8,46,51,57,74,88,91"
+australia,A-League,Australia,2023-2024,2023-12-15,07:00,2023-12-15T07:00:00Z,Western United,Brisbane Roar,0:0,2:1,2,1,3,H,69,"69,83,91"
+australia,A-League,Australia,2023-2024,2023-12-15,08:45,2023-12-15T08:45:00Z,WS Wanderers,Adelaide United,1:0,1:0,1,0,1,H,23,23
+australia,A-League,Australia,2023-2024,2023-12-16,07:00,2023-12-16T07:00:00Z,Newcastle Jets,Perth Glory,1:0,2:2,2,2,4,D,26,"26,47,55,97"
+australia,A-League,Australia,2023-2024,2023-12-16,08:45,2023-12-16T08:45:00Z,Melbourne Victory,Sydney FC,2:0,3:0,3,0,3,H,20,"20,24,57"
+australia,A-League,Australia,2023-2024,2023-12-17,06:00,2023-12-17T06:00:00Z,Melbourne City,Central Coast Mariners,1:0,3:3,3,3,6,D,2,"2,49,60,63,82,92"
+australia,A-League,Australia,2023-2024,2023-12-18,08:00,2023-12-18T08:00:00Z,Macarthur FC,Wellington Phoenix,0:1,0:3,0,3,3,A,40,"40,58,61"
+australia,A-League,Australia,2023-2024,2023-12-21,08:45,2023-12-21T08:45:00Z,Brisbane Roar,Central Coast Mariners,0:1,0:3,0,3,3,A,27,"27,56,97"
+australia,A-League,Australia,2023-2024,2023-12-22,08:45,2023-12-22T08:45:00Z,Adelaide United,Newcastle Jets,1:0,3:1,3,1,4,H,14,"14,68,70,89"
+australia,A-League,Australia,2023-2024,2023-12-23,06:30,2023-12-23T06:30:00Z,Sydney FC,Western United,2:1,4:2,4,2,6,H,5,"5,26,40,47,83,92"
+australia,A-League,Australia,2023-2024,2023-12-23,11:30,2023-12-23T11:30:00Z,Perth Glory,Macarthur FC,0:2,3:2,3,2,5,H,30,"30,42,48,65,93"
+australia,A-League,Australia,2023-2024,2023-12-23,08:45,2023-12-23T08:45:00Z,Melbourne City,Melbourne Victory,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2023-2024,2023-12-23,04:30,2023-12-23T04:30:00Z,Wellington Phoenix,WS Wanderers,0:0,2:0,2,0,2,H,91,"91,94"
+australia,A-League,Australia,2023-2024,2023-12-28,08:45,2023-12-28T08:45:00Z,Melbourne City,Brisbane Roar,3:0,8:1,8,1,9,H,10,"10,14,34,48,58,62,70,76,85"
+australia,A-League,Australia,2023-2024,2023-12-29,08:45,2023-12-29T08:45:00Z,Sydney FC,Wellington Phoenix,1:0,3:1,3,1,4,H,11,"11,81,86,94"
+australia,A-League,Australia,2023-2024,2023-12-30,08:45,2023-12-30T08:45:00Z,Melbourne Victory,Adelaide United,0:0,2:0,2,0,2,H,73,"73,90"
+australia,A-League,Australia,2023-2024,2023-12-30,06:30,2023-12-30T06:30:00Z,Newcastle Jets,Western United,2:0,2:0,2,0,2,H,9,"9,22"
+australia,A-League,Australia,2023-2024,2023-12-31,08:00,2023-12-31T08:00:00Z,Central Coast Mariners,Perth Glory,3:1,4:2,4,2,6,H,18,"18,28,39,49,52,91"
+australia,A-League,Australia,2023-2024,2024-01-01,06:00,2024-01-01T06:00:00Z,WS Wanderers,Macarthur FC,2:1,3:1,3,1,4,H,3,"3,12,20,84"
+australia,A-League,Australia,2023-2024,2024-01-04,08:45,2024-01-04T08:45:00Z,Adelaide United,Wellington Phoenix,1:1,2:2,2,2,4,D,15,"15,26,46,55"
+australia,A-League,Australia,2023-2024,2024-01-05,08:45,2024-01-05T08:45:00Z,Macarthur FC,Newcastle Jets,0:1,1:1,1,1,2,D,9,"9,99"
+australia,A-League,Australia,2023-2024,2024-01-06,06:30,2024-01-06T06:30:00Z,WS Wanderers,Central Coast Mariners,0:1,0:1,0,1,1,A,25,25
+australia,A-League,Australia,2023-2024,2024-01-06,08:45,2024-01-06T08:45:00Z,Brisbane Roar,Sydney FC,1:2,1:2,1,2,3,A,1,"1,41,49"
+australia,A-League,Australia,2023-2024,2024-01-06,10:45,2024-01-06T10:45:00Z,Perth Glory,Melbourne Victory,1:1,2:3,2,3,5,A,20,"20,42,82,89,96"
+australia,A-League,Australia,2023-2024,2024-01-07,06:00,2024-01-07T06:00:00Z,Western United,Melbourne City,1:0,1:2,1,2,3,A,13,"13,52,83"
+australia,A-League,Australia,2023-2024,2024-01-08,08:45,2024-01-08T08:45:00Z,Adelaide United,Macarthur FC,1:1,1:1,1,1,2,D,16,"16,32"
+australia,A-League,Australia,2023-2024,2024-01-12,09:15,2024-01-12T09:15:00Z,Melbourne City,WS Wanderers,0:1,0:1,0,1,1,A,27,27
+australia,A-League,Australia,2023-2024,2024-01-12,06:30,2024-01-12T06:30:00Z,Macarthur FC,Western United,1:1,3:3,3,3,6,D,3,"3,32,51,74,85,90"
+australia,A-League,Australia,2023-2024,2024-01-13,06:15,2024-01-13T06:15:00Z,Central Coast Mariners,Melbourne Victory,0:1,1:1,1,1,2,D,33,"33,89"
+australia,A-League,Australia,2023-2024,2024-01-13,09:00,2024-01-13T09:00:00Z,Adelaide United,Sydney FC,3:1,4:3,4,3,7,H,7,"7,24,34,50,73,76,95"
+australia,A-League,Australia,2023-2024,2024-01-14,08:45,2024-01-14T08:45:00Z,Perth Glory,Wellington Phoenix,1:2,3:4,3,4,7,A,7,"7,29,47,50,57,70,73"
+australia,A-League,Australia,2023-2024,2024-01-14,08:45,2024-01-14T08:45:00Z,Brisbane Roar,Newcastle Jets,0:1,3:2,3,2,5,H,18,"18,61,65,82,90"
+australia,A-League,Australia,2023-2024,2024-01-18,08:45,2024-01-18T08:45:00Z,Brisbane Roar,Macarthur FC,0:1,1:3,1,3,4,A,16,"16,53,59,62"
+australia,A-League,Australia,2023-2024,2024-01-19,06:00,2024-01-19T06:00:00Z,Wellington Phoenix,Melbourne Victory,0:0,1:1,1,1,2,D,79,"79,95"
+australia,A-League,Australia,2023-2024,2024-01-19,08:45,2024-01-19T08:45:00Z,Sydney FC,Newcastle Jets,1:0,4:0,4,0,4,H,40,"40,66,76,79"
+australia,A-League,Australia,2023-2024,2024-01-20,08:45,2024-01-20T08:45:00Z,WS Wanderers,Perth Glory,0:1,1:2,1,2,3,A,34,"34,87,96"
+australia,A-League,Australia,2023-2024,2024-01-21,07:00,2024-01-21T07:00:00Z,Central Coast Mariners,Melbourne City,0:0,2:1,2,1,3,H,50,"50,79,88"
+australia,A-League,Australia,2023-2024,2024-01-23,08:00,2024-01-23T08:00:00Z,Newcastle Jets,Brisbane Roar,1:0,3:1,3,1,4,H,29,"29,54,57,71"
+australia,A-League,Australia,2023-2024,2024-01-25,08:45,2024-01-25T08:45:00Z,Melbourne City,Adelaide United,1:0,1:0,1,0,1,H,5,5
+australia,A-League,Australia,2023-2024,2024-01-26,08:45,2024-01-26T08:45:00Z,Melbourne Victory,Sydney FC,1:1,1:1,1,1,2,D,10,"10,17"
+australia,A-League,Australia,2023-2024,2024-01-27,06:00,2024-01-27T06:00:00Z,Western United,WS Wanderers,0:1,0:1,0,1,1,A,35,35
+australia,A-League,Australia,2023-2024,2024-01-27,07:00,2024-01-27T07:00:00Z,Newcastle Jets,Wellington Phoenix,0:1,1:2,1,2,3,A,5,"5,80,87"
+australia,A-League,Australia,2023-2024,2024-01-27,08:45,2024-01-27T08:45:00Z,Central Coast Mariners,Brisbane Roar,1:0,2:0,2,0,2,H,38,"38,90"
+australia,A-League,Australia,2023-2024,2024-01-28,06:00,2024-01-28T06:00:00Z,Macarthur FC,Perth Glory,1:0,2:2,2,2,4,D,9,"9,72,82,93"
+australia,A-League,Australia,2023-2024,2024-02-02,10:45,2024-02-02T10:45:00Z,Perth Glory,Melbourne City,1:1,4:2,4,2,6,H,21,"21,49,60,68,70,98"
+australia,A-League,Australia,2023-2024,2024-02-02,08:45,2024-02-02T08:45:00Z,Brisbane Roar,Wellington Phoenix,0:0,1:1,1,1,2,D,51,"51,94"
+australia,A-League,Australia,2023-2024,2024-02-03,07:00,2024-02-03T07:00:00Z,Newcastle Jets,Melbourne Victory,0:1,1:1,1,1,2,D,20,"20,88"
+australia,A-League,Australia,2023-2024,2024-02-03,06:00,2024-02-03T06:00:00Z,Western United,Sydney FC,1:2,2:2,2,2,4,D,36,"36,43,48,53"
+australia,A-League,Australia,2023-2024,2024-02-03,08:45,2024-02-03T08:45:00Z,Adelaide United,Central Coast Mariners,0:3,0:4,0,4,4,A,31,"31,43,47,90"
+australia,A-League,Australia,2023-2024,2024-02-04,08:00,2024-02-04T08:00:00Z,Macarthur FC,WS Wanderers,3:3,4:3,4,3,7,H,18,"18,20,28,32,42,49,93"
+australia,A-League,Australia,2023-2024,2024-02-06,03:00,2024-02-06T03:00:00Z,Wellington Phoenix,Central Coast Mariners,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2023-2024,2024-02-09,08:45,2024-02-09T08:45:00Z,Adelaide United,Perth Glory,2:1,3:3,3,3,6,D,9,"9,17,31,63,82,98"
+australia,A-League,Australia,2023-2024,2024-02-10,07:00,2024-02-10T07:00:00Z,Brisbane Roar,Melbourne City,4:0,5:1,5,1,6,H,2,"2,30,33,39,46,73"
+australia,A-League,Australia,2023-2024,2024-02-10,04:30,2024-02-10T04:30:00Z,Wellington Phoenix,Western United,1:0,2:0,2,0,2,H,3,"3,47"
+australia,A-League,Australia,2023-2024,2024-02-10,08:45,2024-02-10T08:45:00Z,Central Coast Mariners,Sydney FC,0:3,1:3,1,3,4,A,4,"4,8,20,56"
+australia,A-League,Australia,2023-2024,2024-02-10,06:30,2024-02-10T06:30:00Z,Melbourne Victory,Macarthur FC,0:1,0:1,0,1,1,A,21,21
+australia,A-League,Australia,2023-2024,2024-02-11,06:00,2024-02-11T06:00:00Z,WS Wanderers,Newcastle Jets,2:1,3:3,3,3,6,D,5,"5,28,31,50,70,92"
+australia,A-League,Australia,2023-2024,2024-02-16,08:45,2024-02-16T08:45:00Z,Western United,Newcastle Jets,1:0,2:0,2,0,2,H,16,"16,55"
+australia,A-League,Australia,2023-2024,2024-02-17,08:45,2024-02-17T08:45:00Z,Melbourne City,Melbourne Victory,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2023-2024,2024-02-17,07:00,2024-02-17T07:00:00Z,Sydney FC,Adelaide United,1:0,2:1,2,1,3,H,27,"27,84,94"
+australia,A-League,Australia,2023-2024,2024-02-17,10:45,2024-02-17T10:45:00Z,Perth Glory,Brisbane Roar,1:2,3:2,3,2,5,H,24,"24,29,36,73,78"
+australia,A-League,Australia,2023-2024,2024-02-18,06:00,2024-02-18T06:00:00Z,Central Coast Mariners,WS Wanderers,0:0,1:0,1,0,1,H,83,83
+australia,A-League,Australia,2023-2024,2024-02-18,06:00,2024-02-18T06:00:00Z,Macarthur FC,Wellington Phoenix,0:1,1:2,1,2,3,A,31,"31,73,78"
+australia,A-League,Australia,2023-2024,2024-02-20,08:00,2024-02-20T08:00:00Z,Melbourne Victory,Western United,0:0,2:1,2,1,3,H,60,"60,95,98"
+australia,A-League,Australia,2023-2024,2024-02-23,08:45,2024-02-23T08:45:00Z,Brisbane Roar,Western United,0:1,2:2,2,2,4,D,6,"6,58,79,91"
+australia,A-League,Australia,2023-2024,2024-02-24,08:45,2024-02-24T08:45:00Z,Adelaide United,WS Wanderers,0:2,1:2,1,2,3,A,18,"18,35,94"
+australia,A-League,Australia,2023-2024,2024-02-24,06:30,2024-02-24T06:30:00Z,Sydney FC,Melbourne City,1:0,1:1,1,1,2,D,29,"29,61"
+australia,A-League,Australia,2023-2024,2024-02-24,10:45,2024-02-24T10:45:00Z,Perth Glory,Wellington Phoenix,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2023-2024,2024-02-25,06:00,2024-02-25T06:00:00Z,Newcastle Jets,Macarthur FC,0:0,2:2,2,2,4,D,69,"69,71,81,89"
+australia,A-League,Australia,2023-2024,2024-02-25,06:00,2024-02-25T06:00:00Z,Melbourne Victory,Central Coast Mariners,0:0,0:1,0,1,1,A,48,48
+australia,A-League,Australia,2023-2024,2024-03-01,08:45,2024-03-01T08:45:00Z,Macarthur FC,Melbourne City,0:0,2:0,2,0,2,H,47,"47,57"
+australia,A-League,Australia,2023-2024,2024-03-02,06:00,2024-03-02T06:00:00Z,Western United,Perth Glory,0:0,1:0,1,0,1,H,53,53
+australia,A-League,Australia,2023-2024,2024-03-02,08:45,2024-03-02T08:45:00Z,WS Wanderers,Sydney FC,0:2,1:4,1,4,5,A,3,"3,7,50,59,72"
+australia,A-League,Australia,2023-2024,2024-03-02,07:00,2024-03-02T07:00:00Z,Newcastle Jets,Central Coast Mariners,0:0,0:1,0,1,1,A,75,75
+australia,A-League,Australia,2023-2024,2024-03-03,04:00,2024-03-03T04:00:00Z,Wellington Phoenix,Adelaide United,1:0,3:2,3,2,5,H,34,"34,60,69,78,94"
+australia,A-League,Australia,2023-2024,2024-03-03,06:00,2024-03-03T06:00:00Z,Brisbane Roar,Melbourne Victory,1:1,3:2,3,2,5,H,23,"23,35,56,70,86"
+australia,A-League,Australia,2023-2024,2024-03-08,08:45,2024-03-08T08:45:00Z,WS Wanderers,Western United,0:0,1:3,1,3,4,A,52,"52,69,77,81"
+australia,A-League,Australia,2023-2024,2024-03-09,10:45,2024-03-09T10:45:00Z,Perth Glory,Newcastle Jets,0:1,2:2,2,2,4,D,40,"40,54,72,90"
+australia,A-League,Australia,2023-2024,2024-03-09,08:00,2024-03-09T08:00:00Z,Melbourne City,Wellington Phoenix,0:0,1:0,1,0,1,H,58,58
+australia,A-League,Australia,2023-2024,2024-03-09,09:15,2024-03-09T09:15:00Z,Adelaide United,Melbourne Victory,0:1,1:2,1,2,3,A,33,"33,51,57"
+australia,A-League,Australia,2023-2024,2024-03-10,06:00,2024-03-10T06:00:00Z,Sydney FC,Brisbane Roar,0:0,1:1,1,1,2,D,64,"64,67"
+australia,A-League,Australia,2023-2024,2024-03-10,06:00,2024-03-10T06:00:00Z,Macarthur FC,Central Coast Mariners,0:2,0:3,0,3,3,A,8,"8,19,55"
+australia,A-League,Australia,2023-2024,2024-03-12,08:00,2024-03-12T08:00:00Z,Melbourne City,WS Wanderers,4:0,7:0,7,0,7,H,30,"30,32,39,42,72,77,82"
+australia,A-League,Australia,2023-2024,2024-03-14,08:00,2024-03-14T08:00:00Z,Western United,Melbourne Victory,1:0,2:2,2,2,4,D,43,"43,70,79,90"
+australia,A-League,Australia,2023-2024,2024-03-15,08:45,2024-03-15T08:45:00Z,Newcastle Jets,Adelaide United,0:0,0:1,0,1,1,A,80,80
+australia,A-League,Australia,2023-2024,2024-03-16,05:00,2024-03-16T05:00:00Z,Brisbane Roar,Macarthur FC,1:2,1:2,1,2,3,A,14,"14,26,42"
+australia,A-League,Australia,2023-2024,2024-03-16,04:30,2024-03-16T04:30:00Z,Wellington Phoenix,Sydney FC,0:1,2:1,2,1,3,H,6,"6,54,69"
+australia,A-League,Australia,2023-2024,2024-03-16,08:45,2024-03-16T08:45:00Z,Perth Glory,WS Wanderers,1:1,1:2,1,2,3,A,11,"11,47,83"
+australia,A-League,Australia,2023-2024,2024-03-29,08:45,2024-03-29T08:45:00Z,Adelaide United,Western United,1:0,4:1,4,1,5,H,19,"19,46,48,50,80"
+australia,A-League,Australia,2023-2024,2024-03-30,08:45,2024-03-30T08:45:00Z,Sydney FC,Central Coast Mariners,0:0,2:0,2,0,2,H,74,"74,77"
+australia,A-League,Australia,2023-2024,2024-03-30,06:30,2024-03-30T06:30:00Z,Melbourne City,Newcastle Jets,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2023-2024,2024-03-31,00:00,2024-03-31T00:00:00Z,Wellington Phoenix,Brisbane Roar,1:0,1:0,1,0,1,H,2,2
+australia,A-League,Australia,2023-2024,2024-03-31,04:00,2024-03-31T04:00:00Z,Melbourne Victory,Perth Glory,1:0,2:1,2,1,3,H,16,"16,53,61"
+australia,A-League,Australia,2023-2024,2024-04-01,04:00,2024-04-01T04:00:00Z,Macarthur FC,WS Wanderers,0:0,1:3,1,3,4,A,57,"57,65,70,86"
+australia,A-League,Australia,2023-2024,2024-04-02,08:00,2024-04-02T08:00:00Z,Central Coast Mariners,Melbourne City,0:0,2:1,2,1,3,H,50,"50,54,93"
+australia,A-League,Australia,2023-2024,2024-04-03,10:45,2024-04-03T10:45:00Z,Perth Glory,Sydney FC,0:1,1:1,1,1,2,D,25,"25,72"
+australia,A-League,Australia,2023-2024,2024-04-05,08:45,2024-04-05T08:45:00Z,WS Wanderers,Brisbane Roar,0:1,1:2,1,2,3,A,32,"32,64,77"
+australia,A-League,Australia,2023-2024,2024-04-06,04:30,2024-04-06T04:30:00Z,Western United,Macarthur FC,0:2,4:2,4,2,6,H,17,"17,24,52,56,59,66"
+australia,A-League,Australia,2023-2024,2024-04-06,08:45,2024-04-06T08:45:00Z,Melbourne Victory,Melbourne City,1:1,2:1,2,1,3,H,4,"4,34,86"
+australia,A-League,Australia,2023-2024,2024-04-06,06:30,2024-04-06T06:30:00Z,Central Coast Mariners,Wellington Phoenix,0:0,2:1,2,1,3,H,61,"61,78,91"
+australia,A-League,Australia,2023-2024,2024-04-07,05:00,2024-04-07T05:00:00Z,Newcastle Jets,Sydney FC,2:1,3:1,3,1,4,H,19,"19,28,45,60"
+australia,A-League,Australia,2023-2024,2024-04-07,07:00,2024-04-07T07:00:00Z,Perth Glory,Adelaide United,2:3,2:4,2,4,6,A,22,"22,27,30,41,50,51"
+australia,A-League,Australia,2023-2024,2024-04-12,07:00,2024-04-12T07:00:00Z,Wellington Phoenix,Melbourne Victory,0:0,1:0,1,0,1,H,95,95
+australia,A-League,Australia,2023-2024,2024-04-12,09:45,2024-04-12T09:45:00Z,Adelaide United,Macarthur FC,1:0,1:2,1,2,3,A,20,"20,84,88"
+australia,A-League,Australia,2023-2024,2024-04-13,07:30,2024-04-13T07:30:00Z,Brisbane Roar,Newcastle Jets,0:0,0:2,0,2,2,A,53,"53,63"
+australia,A-League,Australia,2023-2024,2024-04-13,05:30,2024-04-13T05:30:00Z,Western United,Central Coast Mariners,0:0,0:2,0,2,2,A,51,"51,80"
+australia,A-League,Australia,2023-2024,2024-04-13,09:45,2024-04-13T09:45:00Z,Sydney FC,WS Wanderers,0:0,2:1,2,1,3,H,72,"72,95,98"
+australia,A-League,Australia,2023-2024,2024-04-14,05:00,2024-04-14T05:00:00Z,Melbourne City,Perth Glory,5:0,8:0,8,0,8,H,14,"14,16,19,26,29,60,73,86"
+australia,A-League,Australia,2023-2024,2024-04-16,09:00,2024-04-16T09:00:00Z,Western United,Adelaide United,2:1,3:3,3,3,6,D,19,"19,34,52,57,62,94"
+australia,A-League,Australia,2023-2024,2024-04-19,09:45,2024-04-19T09:45:00Z,Newcastle Jets,Wellington Phoenix,1:0,1:1,1,1,2,D,15,"15,71"
+australia,A-League,Australia,2023-2024,2024-04-20,05:30,2024-04-20T05:30:00Z,WS Wanderers,Melbourne City,0:2,1:2,1,2,3,A,28,"28,39,69"
+australia,A-League,Australia,2023-2024,2024-04-20,07:30,2024-04-20T07:30:00Z,Melbourne Victory,Brisbane Roar,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2023-2024,2024-04-20,09:45,2024-04-20T09:45:00Z,Macarthur FC,Sydney FC,1:0,1:0,1,0,1,H,49,49
+australia,A-League,Australia,2023-2024,2024-04-21,07:00,2024-04-21T07:00:00Z,Perth Glory,Western United,1:1,3:4,3,4,7,A,4,"4,23,47,65,74,92,93"
+australia,A-League,Australia,2023-2024,2024-04-26,09:45,2024-04-26T09:45:00Z,Brisbane Roar,Adelaide United,1:1,3:4,3,4,7,A,3,"3,39,47,64,74,78,83"
+australia,A-League,Australia,2023-2024,2024-04-27,07:15,2024-04-27T07:15:00Z,Newcastle Jets,Central Coast Mariners,0:1,1:3,1,3,4,A,21,"21,47,82,87"
+australia,A-League,Australia,2023-2024,2024-04-27,07:15,2024-04-27T07:15:00Z,Wellington Phoenix,Macarthur FC,2:0,3:0,3,0,3,H,22,"22,29,92"
+australia,A-League,Australia,2023-2024,2024-04-27,09:45,2024-04-27T09:45:00Z,Melbourne Victory,WS Wanderers,2:2,3:4,3,4,7,A,4,"4,15,20,35,55,73,87"
+australia,A-League,Australia,2023-2024,2024-04-28,05:00,2024-04-28T05:00:00Z,Sydney FC,Perth Glory,3:0,7:1,7,1,8,H,5,"5,41,47,58,68,74,81,91"
+australia,A-League,Australia,2023-2024,2024-04-28,07:00,2024-04-28T07:00:00Z,Melbourne City,Western United,1:0,1:0,1,0,1,H,19,19
+australia,A-League,Australia,2023-2024,2024-05-01,09:00,2024-05-01T09:00:00Z,Central Coast Mariners,Adelaide United,1:0,2:0,2,0,2,H,36,"36,76"
+australia,A-League,Australia,2024-2025,2024-10-18,08:35,2024-10-18T08:35:00Z,Central Coast Mariners,Melbourne Victory,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2024-2025,2024-10-19,06:00,2024-10-19T06:00:00Z,Newcastle Jets,Melbourne City,0:1,0:1,0,1,1,A,2,2
+australia,A-League,Australia,2024-2025,2024-10-19,08:35,2024-10-19T08:35:00Z,WS Wanderers,Sydney FC,0:1,1:2,1,2,3,A,17,"17,56,63"
+australia,A-League,Australia,2024-2025,2024-10-19,04:00,2024-10-19T04:00:00Z,Auckland FC,Brisbane Roar,1:0,2:0,2,0,2,H,8,"8,74"
+australia,A-League,Australia,2024-2025,2024-10-20,05:00,2024-10-20T05:00:00Z,Macarthur FC,Perth Glory,5:0,6:1,6,1,7,H,7,"7,10,21,30,46,61,74"
+australia,A-League,Australia,2024-2025,2024-10-20,03:00,2024-10-20T03:00:00Z,Wellington Phoenix,Western United,1:0,1:1,1,1,2,D,47,"47,76"
+australia,A-League,Australia,2024-2025,2024-10-25,08:35,2024-10-25T08:35:00Z,Macarthur FC,Newcastle Jets,1:0,1:2,1,2,3,A,19,"19,56,60"
+australia,A-League,Australia,2024-2025,2024-10-26,06:00,2024-10-26T06:00:00Z,Adelaide United,Central Coast Mariners,1:0,1:1,1,1,2,D,10,"10,62"
+australia,A-League,Australia,2024-2025,2024-10-26,10:45,2024-10-26T10:45:00Z,Perth Glory,Wellington Phoenix,0:1,0:2,0,2,2,A,39,"39,49"
+australia,A-League,Australia,2024-2025,2024-10-26,08:35,2024-10-26T08:35:00Z,Melbourne City,Melbourne Victory,0:3,1:3,1,3,4,A,5,"5,12,25,64"
+australia,A-League,Australia,2024-2025,2024-10-27,03:00,2024-10-27T03:00:00Z,Auckland FC,Sydney FC,0:0,1:0,1,0,1,H,97,97
+australia,A-League,Australia,2024-2025,2024-10-27,05:00,2024-10-27T05:00:00Z,Western United,WS Wanderers,0:1,1:1,1,1,2,D,14,"14,48"
+australia,A-League,Australia,2024-2025,2024-11-01,08:35,2024-11-01T08:35:00Z,Brisbane Roar,Sydney FC,0:0,2:3,2,3,5,A,51,"51,67,71,78,90"
+australia,A-League,Australia,2024-2025,2024-11-02,06:00,2024-11-02T06:00:00Z,Central Coast Mariners,Perth Glory,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2024-2025,2024-11-02,04:00,2024-11-02T04:00:00Z,Wellington Phoenix,Auckland FC,0:0,0:2,0,2,2,A,89,"89,96"
+australia,A-League,Australia,2024-2025,2024-11-02,08:35,2024-11-02T08:35:00Z,WS Wanderers,Adelaide United,1:3,3:4,3,4,7,A,4,"4,21,24,27,53,63,75"
+australia,A-League,Australia,2024-2025,2024-11-03,05:00,2024-11-03T05:00:00Z,Melbourne Victory,Macarthur FC,0:0,2:1,2,1,3,H,51,"51,69,75"
+australia,A-League,Australia,2024-2025,2024-11-04,08:00,2024-11-04T08:00:00Z,Western United,Melbourne City,0:0,0:1,0,1,1,A,49,49
+australia,A-League,Australia,2024-2025,2024-11-08,08:35,2024-11-08T08:35:00Z,WS Wanderers,Newcastle Jets,2:0,4:1,4,1,5,H,22,"22,33,55,67,75"
+australia,A-League,Australia,2024-2025,2024-11-09,06:00,2024-11-09T06:00:00Z,Melbourne Victory,Brisbane Roar,1:0,2:0,2,0,2,H,38,"38,76"
+australia,A-League,Australia,2024-2025,2024-11-09,08:35,2024-11-09T08:35:00Z,Adelaide United,Western United,1:1,2:1,2,1,3,H,10,"10,32,71"
+australia,A-League,Australia,2024-2025,2024-11-10,09:45,2024-11-10T09:45:00Z,Perth Glory,Melbourne City,0:2,0:5,0,5,5,A,39,"39,44,46,83,88"
+australia,A-League,Australia,2024-2025,2024-11-10,07:00,2024-11-10T07:00:00Z,Sydney FC,Macarthur FC,0:0,1:2,1,2,3,A,73,"73,88,96"
+australia,A-League,Australia,2024-2025,2024-11-10,05:00,2024-11-10T05:00:00Z,Central Coast Mariners,Wellington Phoenix,0:2,0:3,0,3,3,A,15,"15,38,53"
+australia,A-League,Australia,2024-2025,2024-11-22,09:00,2024-11-22T09:00:00Z,Newcastle Jets,Central Coast Mariners,0:0,1:2,1,2,3,A,64,"64,66,75"
+australia,A-League,Australia,2024-2025,2024-11-22,06:30,2024-11-22T06:30:00Z,Perth Glory,Western United,0:0,1:3,1,3,4,A,52,"52,60,65,76"
+australia,A-League,Australia,2024-2025,2024-11-23,06:00,2024-11-23T06:00:00Z,Brisbane Roar,Adelaide United,2:1,2:3,2,3,5,A,6,"6,33,43,47,62"
+australia,A-League,Australia,2024-2025,2024-11-23,08:35,2024-11-23T08:35:00Z,Sydney FC,WS Wanderers,1:1,4:2,4,2,6,H,33,"33,48,49,54,78,82"
+australia,A-League,Australia,2024-2025,2024-11-24,05:00,2024-11-24T05:00:00Z,Macarthur FC,Auckland FC,0:1,0:1,0,1,1,A,34,34
+australia,A-League,Australia,2024-2025,2024-11-24,02:30,2024-11-24T02:30:00Z,Wellington Phoenix,Melbourne Victory,0:0,1:0,1,0,1,H,82,82
+australia,A-League,Australia,2024-2025,2024-11-29,08:35,2024-11-29T08:35:00Z,Adelaide United,Perth Glory,0:1,2:2,2,2,4,D,48,"48,49,50,61"
+australia,A-League,Australia,2024-2025,2024-11-30,04:00,2024-11-30T04:00:00Z,Auckland FC,Newcastle Jets,0:0,2:0,2,0,2,H,83,"83,89"
+australia,A-League,Australia,2024-2025,2024-11-30,06:00,2024-11-30T06:00:00Z,Melbourne City,WS Wanderers,0:1,0:2,0,2,2,A,45,"45,81"
+australia,A-League,Australia,2024-2025,2024-11-30,08:35,2024-11-30T08:35:00Z,Macarthur FC,Brisbane Roar,1:2,4:4,4,4,8,D,5,"5,29,44,51,67,79,83,93"
+australia,A-League,Australia,2024-2025,2024-12-01,05:00,2024-12-01T05:00:00Z,Western United,Melbourne Victory,1:1,1:3,1,3,4,A,8,"8,19,48,69"
+australia,A-League,Australia,2024-2025,2024-12-06,08:35,2024-12-06T08:35:00Z,Brisbane Roar,Melbourne City,0:2,1:4,1,4,5,A,1,"1,18,70,77,82"
+australia,A-League,Australia,2024-2025,2024-12-07,04:00,2024-12-07T04:00:00Z,Auckland FC,Wellington Phoenix,1:0,2:1,2,1,3,H,31,"31,70,82"
+australia,A-League,Australia,2024-2025,2024-12-07,07:00,2024-12-07T07:00:00Z,Western United,Macarthur FC,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2024-2025,2024-12-07,07:00,2024-12-07T07:00:00Z,Newcastle Jets,Adelaide United,0:1,0:1,0,1,1,A,14,14
+australia,A-League,Australia,2024-2025,2024-12-08,07:00,2024-12-08T07:00:00Z,Central Coast Mariners,Sydney FC,0:0,2:1,2,1,3,H,58,"58,65,70"
+australia,A-League,Australia,2024-2025,2024-12-08,06:00,2024-12-08T06:00:00Z,Melbourne Victory,Perth Glory,1:0,2:0,2,0,2,H,7,"7,59"
+australia,A-League,Australia,2024-2025,2024-12-13,08:35,2024-12-13T08:35:00Z,Central Coast Mariners,Adelaide United,0:1,0:4,0,4,4,A,12,"12,49,60,73"
+australia,A-League,Australia,2024-2025,2024-12-14,08:35,2024-12-14T08:35:00Z,WS Wanderers,Brisbane Roar,2:2,2:2,2,2,4,D,10,"10,13,21,31"
+australia,A-League,Australia,2024-2025,2024-12-14,10:45,2024-12-14T10:45:00Z,Perth Glory,Newcastle Jets,0:3,0:4,0,4,4,A,8,"8,21,26,46"
+australia,A-League,Australia,2024-2025,2024-12-14,06:00,2024-12-14T06:00:00Z,Sydney FC,Western United,2:1,3:4,3,4,7,A,3,"3,37,46,47,62,68,87"
+australia,A-League,Australia,2024-2025,2024-12-14,04:00,2024-12-14T04:00:00Z,Wellington Phoenix,Macarthur FC,1:1,1:2,1,2,3,A,7,"7,44,75"
+australia,A-League,Australia,2024-2025,2024-12-15,06:00,2024-12-15T06:00:00Z,Melbourne City,Auckland FC,1:0,2:2,2,2,4,D,18,"18,53,79,95"
+australia,A-League,Australia,2024-2025,2024-12-20,08:35,2024-12-20T08:35:00Z,Adelaide United,Sydney FC,2:1,3:3,3,3,6,D,5,"5,16,25,54,89,95"
+australia,A-League,Australia,2024-2025,2024-12-21,06:00,2024-12-21T06:00:00Z,Brisbane Roar,Perth Glory,0:0,0:1,0,1,1,A,69,69
+australia,A-League,Australia,2024-2025,2024-12-21,04:00,2024-12-21T04:00:00Z,Auckland FC,Western United,0:3,0:4,0,4,4,A,17,"17,23,34,87"
+australia,A-League,Australia,2024-2025,2024-12-21,08:35,2024-12-21T08:35:00Z,Melbourne Victory,Melbourne City,0:1,1:1,1,1,2,D,16,"16,65"
+australia,A-League,Australia,2024-2025,2024-12-22,06:00,2024-12-22T06:00:00Z,WS Wanderers,Wellington Phoenix,2:0,4:1,4,1,5,H,1,"1,10,59,66,94"
+australia,A-League,Australia,2024-2025,2024-12-23,08:00,2024-12-23T08:00:00Z,Macarthur FC,Central Coast Mariners,1:0,1:1,1,1,2,D,11,"11,53"
+australia,A-League,Australia,2024-2025,2024-12-27,11:45,2024-12-27T11:45:00Z,Perth Glory,Macarthur FC,0:2,0:3,0,3,3,A,27,"27,33,73"
+australia,A-League,Australia,2024-2025,2024-12-27,08:35,2024-12-27T08:35:00Z,Adelaide United,WS Wanderers,2:1,2:3,2,3,5,A,31,"31,34,46,49,82"
+australia,A-League,Australia,2024-2025,2024-12-28,04:00,2024-12-28T04:00:00Z,Wellington Phoenix,Newcastle Jets,1:0,2:1,2,1,3,H,2,"2,59,73"
+australia,A-League,Australia,2024-2025,2024-12-28,06:00,2024-12-28T06:00:00Z,Central Coast Mariners,Auckland FC,1:3,1:4,1,4,5,A,12,"12,15,31,39,84"
+australia,A-League,Australia,2024-2025,2024-12-28,08:35,2024-12-28T08:35:00Z,Sydney FC,Melbourne Victory,2:0,3:0,3,0,3,H,2,"2,26,86"
+australia,A-League,Australia,2024-2025,2024-12-29,06:00,2024-12-29T06:00:00Z,Western United,Brisbane Roar,1:0,1:0,1,0,1,H,44,44
+australia,A-League,Australia,2024-2025,2024-12-31,08:00,2024-12-31T08:00:00Z,Central Coast Mariners,Melbourne City,0:1,1:1,1,1,2,D,33,"33,68"
+australia,A-League,Australia,2024-2025,2025-01-01,07:00,2025-01-01T07:00:00Z,WS Wanderers,Macarthur FC,1:3,2:3,2,3,5,A,13,"13,23,26,44,55"
+australia,A-League,Australia,2024-2025,2025-01-01,04:00,2025-01-01T04:00:00Z,Auckland FC,Melbourne Victory,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2024-2025,2025-01-03,06:00,2025-01-03T06:00:00Z,Melbourne City,Wellington Phoenix,1:0,2:0,2,0,2,H,7,"7,83"
+australia,A-League,Australia,2024-2025,2025-01-03,10:45,2025-01-03T10:45:00Z,Perth Glory,Western United,1:1,2:3,2,3,5,A,29,"29,33,66,91,95"
+australia,A-League,Australia,2024-2025,2025-01-03,08:35,2025-01-03T08:35:00Z,Brisbane Roar,Central Coast Mariners,0:1,1:3,1,3,4,A,11,"11,71,81,95"
+australia,A-League,Australia,2024-2025,2025-01-04,08:35,2025-01-04T08:35:00Z,Melbourne Victory,WS Wanderers,1:1,2:2,2,2,4,D,29,"29,45,76,87"
+australia,A-League,Australia,2024-2025,2025-01-04,06:00,2025-01-04T06:00:00Z,Newcastle Jets,Sydney FC,1:0,2:2,2,2,4,D,45,"45,72,78,89"
+australia,A-League,Australia,2024-2025,2025-01-06,08:00,2025-01-06T08:00:00Z,Macarthur FC,Adelaide United,0:0,1:2,1,2,3,A,80,"80,85,92"
+australia,A-League,Australia,2024-2025,2025-01-07,09:00,2025-01-07T09:00:00Z,Brisbane Roar,Newcastle Jets,0:0,0:1,0,1,1,A,74,74
+australia,A-League,Australia,2024-2025,2025-01-07,07:00,2025-01-07T07:00:00Z,Melbourne City,Western United,1:0,2:0,2,0,2,H,32,"32,59"
+australia,A-League,Australia,2024-2025,2025-01-08,08:00,2025-01-08T08:00:00Z,Sydney FC,Perth Glory,0:0,3:0,3,0,3,H,52,"52,70,88"
+australia,A-League,Australia,2024-2025,2025-01-10,08:35,2025-01-10T08:35:00Z,Melbourne Victory,Western United,2:1,3:4,3,4,7,A,9,"9,17,39,69,79,91,94"
+australia,A-League,Australia,2024-2025,2025-01-11,08:35,2025-01-11T08:35:00Z,Sydney FC,Central Coast Mariners,1:1,4:1,4,1,5,H,11,"11,40,72,83,94"
+australia,A-League,Australia,2024-2025,2025-01-11,10:45,2025-01-11T10:45:00Z,Perth Glory,Auckland FC,1:0,1:0,1,0,1,H,29,29
+australia,A-League,Australia,2024-2025,2025-01-11,06:00,2025-01-11T06:00:00Z,Melbourne City,Brisbane Roar,0:0,1:0,1,0,1,H,65,65
+australia,A-League,Australia,2024-2025,2025-01-11,04:00,2025-01-11T04:00:00Z,Wellington Phoenix,Adelaide United,0:1,1:2,1,2,3,A,7,"7,50,75"
+australia,A-League,Australia,2024-2025,2025-01-12,06:00,2025-01-12T06:00:00Z,Newcastle Jets,Macarthur FC,1:1,1:3,1,3,4,A,18,"18,23,59,91"
+australia,A-League,Australia,2024-2025,2025-01-14,10:45,2025-01-14T10:45:00Z,Perth Glory,WS Wanderers,0:1,1:2,1,2,3,A,4,"4,48,59"
+australia,A-League,Australia,2024-2025,2025-01-15,06:00,2025-01-15T06:00:00Z,Wellington Phoenix,Sydney FC,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2024-2025,2025-01-17,06:00,2025-01-17T06:00:00Z,Western United,Newcastle Jets,2:0,3:1,3,1,4,H,17,"17,37,54,58"
+australia,A-League,Australia,2024-2025,2025-01-17,08:35,2025-01-17T08:35:00Z,WS Wanderers,Central Coast Mariners,0:1,1:3,1,3,4,A,14,"14,69,85,94"
+australia,A-League,Australia,2024-2025,2025-01-18,06:00,2025-01-18T06:00:00Z,Sydney FC,Brisbane Roar,1:3,3:4,3,4,7,A,16,"16,21,31,41,71,84,87"
+australia,A-League,Australia,2024-2025,2025-01-18,08:35,2025-01-18T08:35:00Z,Adelaide United,Melbourne Victory,2:1,3:2,3,2,5,H,18,"18,31,46,66,71"
+australia,A-League,Australia,2024-2025,2025-01-18,04:00,2025-01-18T04:00:00Z,Auckland FC,Melbourne City,3:0,3:0,3,0,3,H,32,"32,40,48"
+australia,A-League,Australia,2024-2025,2025-01-20,08:00,2025-01-20T08:00:00Z,Macarthur FC,Wellington Phoenix,1:0,1:2,1,2,3,A,16,"16,65,71"
+australia,A-League,Australia,2024-2025,2025-01-22,08:30,2025-01-22T08:30:00Z,Adelaide United,Auckland FC,0:0,2:2,2,2,4,D,66,"66,81,95,99"
+australia,A-League,Australia,2024-2025,2025-01-24,08:35,2025-01-24T08:35:00Z,Melbourne Victory,Sydney FC,1:0,2:0,2,0,2,H,24,"24,90"
+australia,A-League,Australia,2024-2025,2025-01-25,06:00,2025-01-25T06:00:00Z,Newcastle Jets,Perth Glory,1:1,2:2,2,2,4,D,11,"11,37,78,84"
+australia,A-League,Australia,2024-2025,2025-01-25,08:35,2025-01-25T08:35:00Z,Macarthur FC,Melbourne City,0:0,1:0,1,0,1,H,62,62
+australia,A-League,Australia,2024-2025,2025-01-25,04:00,2025-01-25T04:00:00Z,Wellington Phoenix,Central Coast Mariners,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2024-2025,2025-01-26,06:00,2025-01-26T06:00:00Z,WS Wanderers,Auckland FC,0:0,0:1,0,1,1,A,95,95
+australia,A-League,Australia,2024-2025,2025-01-29,08:00,2025-01-29T08:00:00Z,Western United,Central Coast Mariners,1:2,2:2,2,2,4,D,33,"33,39,42,74"
+australia,A-League,Australia,2024-2025,2025-01-31,08:35,2025-01-31T08:35:00Z,Brisbane Roar,WS Wanderers,0:1,0:1,0,1,1,A,8,8
+australia,A-League,Australia,2024-2025,2025-02-01,04:00,2025-02-01T04:00:00Z,Auckland FC,Macarthur FC,1:1,2:1,2,1,3,H,9,"9,19,80"
+australia,A-League,Australia,2024-2025,2025-02-01,06:00,2025-02-01T06:00:00Z,Sydney FC,Adelaide United,1:0,4:1,4,1,5,H,36,"36,46,49,75,83"
+australia,A-League,Australia,2024-2025,2025-02-01,08:35,2025-02-01T08:35:00Z,Central Coast Mariners,Newcastle Jets,1:0,2:2,2,2,4,D,39,"39,50,59,87"
+australia,A-League,Australia,2024-2025,2025-02-01,10:45,2025-02-01T10:45:00Z,Perth Glory,Melbourne Victory,0:0,0:2,0,2,2,A,61,"61,66"
+australia,A-League,Australia,2024-2025,2025-02-06,04:00,2025-02-06T04:00:00Z,Wellington Phoenix,Brisbane Roar,0:0,1:1,1,1,2,D,61,"61,71"
+australia,A-League,Australia,2024-2025,2025-02-07,08:35,2025-02-07T08:35:00Z,Adelaide United,Melbourne City,0:0,1:0,1,0,1,H,52,52
+australia,A-League,Australia,2024-2025,2025-02-07,10:45,2025-02-07T10:45:00Z,Perth Glory,Central Coast Mariners,1:0,1:1,1,1,2,D,8,"8,61"
+australia,A-League,Australia,2024-2025,2025-02-08,08:35,2025-02-08T08:35:00Z,Sydney FC,WS Wanderers,1:2,3:3,3,3,6,D,7,"7,9,39,47,88,97"
+australia,A-League,Australia,2024-2025,2025-02-08,06:00,2025-02-08T06:00:00Z,Newcastle Jets,Melbourne Victory,0:0,3:0,3,0,3,H,99,"99,104,110"
+australia,A-League,Australia,2024-2025,2025-02-09,06:00,2025-02-09T06:00:00Z,Macarthur FC,Western United,1:2,2:2,2,2,4,D,23,"23,32,49,79"
+australia,A-League,Australia,2024-2025,2025-02-14,08:35,2025-02-14T08:35:00Z,Melbourne Victory,Wellington Phoenix,0:0,1:0,1,0,1,H,57,57
+australia,A-League,Australia,2024-2025,2025-02-15,07:00,2025-02-15T07:00:00Z,Western United,Auckland FC,0:2,0:2,0,2,2,A,44,"44,47"
+australia,A-League,Australia,2024-2025,2025-02-15,06:00,2025-02-15T06:00:00Z,Melbourne City,Perth Glory,1:0,1:0,1,0,1,H,37,37
+australia,A-League,Australia,2024-2025,2025-02-15,08:35,2025-02-15T08:35:00Z,Adelaide United,Newcastle Jets,1:1,1:2,1,2,3,A,37,"37,46,55"
+australia,A-League,Australia,2024-2025,2025-02-16,06:00,2025-02-16T06:00:00Z,WS Wanderers,Macarthur FC,0:0,2:1,2,1,3,H,56,"56,67,77"
+australia,A-League,Australia,2024-2025,2025-02-21,08:35,2025-02-21T08:35:00Z,Newcastle Jets,Brisbane Roar,2:1,3:1,3,1,4,H,21,"21,38,43,50"
+australia,A-League,Australia,2024-2025,2025-02-22,10:45,2025-02-22T10:45:00Z,Perth Glory,Sydney FC,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2024-2025,2025-02-22,06:00,2025-02-22T06:00:00Z,Central Coast Mariners,WS Wanderers,0:3,0:4,0,4,4,A,6,"6,13,40,72"
+australia,A-League,Australia,2024-2025,2025-02-22,04:00,2025-02-22T04:00:00Z,Auckland FC,Wellington Phoenix,3:0,6:1,6,1,7,H,31,"31,36,40,49,60,80,93"
+australia,A-League,Australia,2024-2025,2025-02-22,08:35,2025-02-22T08:35:00Z,Melbourne Victory,Melbourne City,1:1,2:2,2,2,4,D,5,"5,48,52,70"
+australia,A-League,Australia,2024-2025,2025-02-23,06:00,2025-02-23T06:00:00Z,Western United,Adelaide United,1:0,3:0,3,0,3,H,26,"26,59,88"
+australia,A-League,Australia,2024-2025,2025-02-28,08:35,2025-02-28T08:35:00Z,Central Coast Mariners,Western United,0:0,1:3,1,3,4,A,52,"52,76,81,97"
+australia,A-League,Australia,2024-2025,2025-02-28,06:30,2025-02-28T06:30:00Z,Wellington Phoenix,Melbourne City,0:0,0:1,0,1,1,A,51,51
+australia,A-League,Australia,2024-2025,2025-03-01,06:00,2025-03-01T06:00:00Z,Brisbane Roar,Melbourne Victory,1:0,1:1,1,1,2,D,20,"20,97"
+australia,A-League,Australia,2024-2025,2025-03-01,04:00,2025-03-01T04:00:00Z,Auckland FC,Adelaide United,2:1,4:4,4,4,8,D,10,"10,14,30,52,61,79,92,98"
+australia,A-League,Australia,2024-2025,2025-03-01,08:35,2025-03-01T08:35:00Z,Macarthur FC,Sydney FC,0:0,0:2,0,2,2,A,58,"58,72"
+australia,A-League,Australia,2024-2025,2025-03-02,06:00,2025-03-02T06:00:00Z,WS Wanderers,Perth Glory,2:1,4:1,4,1,5,H,5,"5,14,39,50,66"
+australia,A-League,Australia,2024-2025,2025-03-07,08:35,2025-03-07T08:35:00Z,Melbourne City,Macarthur FC,1:0,2:0,2,0,2,H,33,"33,74"
+australia,A-League,Australia,2024-2025,2025-03-08,07:00,2025-03-08T07:00:00Z,Western United,Wellington Phoenix,2:0,4:1,4,1,5,H,3,"3,33,51,62,82"
+australia,A-League,Australia,2024-2025,2025-03-08,08:35,2025-03-08T08:35:00Z,Melbourne Victory,Central Coast Mariners,2:0,3:0,3,0,3,H,9,"9,41,92"
+australia,A-League,Australia,2024-2025,2025-03-08,06:00,2025-03-08T06:00:00Z,Adelaide United,Brisbane Roar,1:0,1:1,1,1,2,D,48,"48,68"
+australia,A-League,Australia,2024-2025,2025-03-09,06:00,2025-03-09T06:00:00Z,Newcastle Jets,Auckland FC,1:1,1:1,1,1,2,D,12,"12,37"
+australia,A-League,Australia,2024-2025,2025-03-12,08:00,2025-03-12T08:00:00Z,Melbourne City,Newcastle Jets,0:0,0:1,0,1,1,A,69,69
+australia,A-League,Australia,2024-2025,2025-03-14,08:35,2025-03-14T08:35:00Z,Adelaide United,Macarthur FC,3:2,4:5,4,5,9,A,8,"8,10,13,19,42,53,57,73,83"
+australia,A-League,Australia,2024-2025,2025-03-15,08:30,2025-03-15T08:30:00Z,WS Wanderers,Melbourne Victory,1:2,4:2,4,2,6,H,34,"34,41,44,76,87,94"
+australia,A-League,Australia,2024-2025,2025-03-15,10:45,2025-03-15T10:45:00Z,Perth Glory,Brisbane Roar,1:1,1:3,1,3,4,A,7,"7,37,51,89"
+australia,A-League,Australia,2024-2025,2025-03-16,04:00,2025-03-16T04:00:00Z,Auckland FC,Central Coast Mariners,1:0,2:2,2,2,4,D,10,"10,71,78,90"
+australia,A-League,Australia,2024-2025,2025-03-16,06:00,2025-03-16T06:00:00Z,Newcastle Jets,Western United,0:4,2:6,2,6,8,A,6,"6,8,29,35,53,65,72,85"
+australia,A-League,Australia,2024-2025,2025-03-16,08:00,2025-03-16T08:00:00Z,Sydney FC,Wellington Phoenix,1:1,1:1,1,1,2,D,7,"7,38"
+australia,A-League,Australia,2024-2025,2025-03-28,08:35,2025-03-28T08:35:00Z,Macarthur FC,Newcastle Jets,0:2,3:3,3,3,6,D,2,"2,7,65,71,82,95"
+australia,A-League,Australia,2024-2025,2025-03-29,06:00,2025-03-29T06:00:00Z,Sydney FC,Melbourne City,2:2,2:3,2,3,5,A,5,"5,28,35,39,61"
+australia,A-League,Australia,2024-2025,2025-03-29,08:35,2025-03-29T08:35:00Z,Melbourne Victory,Adelaide United,2:1,5:3,5,3,8,H,12,"12,29,39,47,56,71,88,90"
+australia,A-League,Australia,2024-2025,2025-03-29,04:00,2025-03-29T04:00:00Z,Wellington Phoenix,WS Wanderers,1:1,2:2,2,2,4,D,21,"21,36,69,89"
+australia,A-League,Australia,2024-2025,2025-03-30,04:00,2025-03-30T04:00:00Z,Central Coast Mariners,Perth Glory,2:1,3:1,3,1,4,H,5,"5,10,21,58"
+australia,A-League,Australia,2024-2025,2025-03-30,06:00,2025-03-30T06:00:00Z,Brisbane Roar,Auckland FC,0:1,0:2,0,2,2,A,48,"48,83"
+australia,A-League,Australia,2024-2025,2025-04-04,08:35,2025-04-04T08:35:00Z,Brisbane Roar,Macarthur FC,1:1,1:5,1,5,6,A,28,"28,44,55,68,73,97"
+australia,A-League,Australia,2024-2025,2025-04-05,08:35,2025-04-05T08:35:00Z,Adelaide United,Sydney FC,0:1,2:3,2,3,5,A,18,"18,46,52,73,94"
+australia,A-League,Australia,2024-2025,2025-04-05,04:00,2025-04-05T04:00:00Z,Auckland FC,WS Wanderers,1:0,1:1,1,1,2,D,45,"45,51"
+australia,A-League,Australia,2024-2025,2025-04-05,06:00,2025-04-05T06:00:00Z,Melbourne City,Central Coast Mariners,1:0,1:0,1,0,1,H,29,29
+australia,A-League,Australia,2024-2025,2025-04-05,07:00,2025-04-05T07:00:00Z,Western United,Perth Glory,1:0,3:1,3,1,4,H,3,"3,55,65,86"
+australia,A-League,Australia,2024-2025,2025-04-06,07:00,2025-04-06T07:00:00Z,Newcastle Jets,Wellington Phoenix,0:2,1:2,1,2,3,A,34,"34,41,65"
+australia,A-League,Australia,2024-2025,2025-04-11,09:35,2025-04-11T09:35:00Z,Melbourne City,Brisbane Roar,0:1,3:2,3,2,5,H,9,"9,57,61,69,85"
+australia,A-League,Australia,2024-2025,2025-04-12,09:35,2025-04-12T09:35:00Z,Newcastle Jets,Central Coast Mariners,2:0,6:0,6,0,6,H,17,"17,45,48,50,73,92"
+australia,A-League,Australia,2024-2025,2025-04-12,11:45,2025-04-12T11:45:00Z,Perth Glory,Adelaide United,2:1,4:1,4,1,5,H,11,"11,19,24,73,80"
+australia,A-League,Australia,2024-2025,2025-04-12,07:00,2025-04-12T07:00:00Z,Sydney FC,Auckland FC,2:1,2:2,2,2,4,D,12,"12,32,35,68"
+australia,A-League,Australia,2024-2025,2025-04-12,05:00,2025-04-12T05:00:00Z,Wellington Phoenix,Melbourne Victory,1:2,2:3,2,3,5,A,4,"4,10,46,50,75"
+australia,A-League,Australia,2024-2025,2025-04-13,07:00,2025-04-13T07:00:00Z,WS Wanderers,Western United,1:0,2:0,2,0,2,H,45,"45,66"
+australia,A-League,Australia,2024-2025,2025-04-17,09:35,2025-04-17T09:35:00Z,Brisbane Roar,Western United,2:1,2:1,2,1,3,H,2,"2,24,45"
+australia,A-League,Australia,2024-2025,2025-04-18,09:35,2025-04-18T09:35:00Z,Adelaide United,Wellington Phoenix,2:2,3:2,3,2,5,H,8,"8,12,31,35,89"
+australia,A-League,Australia,2024-2025,2025-04-19,09:35,2025-04-19T09:35:00Z,WS Wanderers,Melbourne City,2:1,2:2,2,2,4,D,9,"9,13,36,86"
+australia,A-League,Australia,2024-2025,2025-04-19,07:00,2025-04-19T07:00:00Z,Melbourne Victory,Auckland FC,0:0,0:2,0,2,2,A,53,"53,89"
+australia,A-League,Australia,2024-2025,2025-04-20,05:00,2025-04-20T05:00:00Z,Sydney FC,Newcastle Jets,1:2,3:2,3,2,5,H,18,"18,22,36,55,83"
+australia,A-League,Australia,2024-2025,2025-04-20,07:00,2025-04-20T07:00:00Z,Central Coast Mariners,Macarthur FC,2:1,2:2,2,2,4,D,15,"15,22,29,49"
+australia,A-League,Australia,2024-2025,2025-04-22,09:00,2025-04-22T09:00:00Z,Brisbane Roar,Adelaide United,0:1,1:1,1,1,2,D,11,"11,59"
+australia,A-League,Australia,2024-2025,2025-04-25,09:35,2025-04-25T09:35:00Z,Macarthur FC,Melbourne Victory,0:2,1:2,1,2,3,A,4,"4,36,69"
+australia,A-League,Australia,2024-2025,2025-04-26,07:00,2025-04-26T07:00:00Z,Newcastle Jets,WS Wanderers,0:0,0:1,0,1,1,A,57,57
+australia,A-League,Australia,2024-2025,2025-04-26,09:35,2025-04-26T09:35:00Z,Melbourne City,Adelaide United,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2024-2025,2025-04-26,05:00,2025-04-26T05:00:00Z,Brisbane Roar,Wellington Phoenix,0:0,1:0,1,0,1,H,58,58
+australia,A-League,Australia,2024-2025,2025-04-27,07:00,2025-04-27T07:00:00Z,Western United,Sydney FC,1:0,1:0,1,0,1,H,4,4
+australia,A-League,Australia,2024-2025,2025-04-27,05:00,2025-04-27T05:00:00Z,Auckland FC,Perth Glory,0:0,1:0,1,0,1,H,62,62
+australia,A-League,Australia,2024-2025,2025-05-02,09:35,2025-05-02T09:35:00Z,Central Coast Mariners,Brisbane Roar,1:1,1:2,1,2,3,A,3,"3,17,50"
+australia,A-League,Australia,2024-2025,2025-05-03,08:00,2025-05-03T08:00:00Z,Western United,Auckland FC,2:0,4:2,4,2,6,H,18,"18,23,49,62,94,96"
+australia,A-League,Australia,2024-2025,2025-05-03,07:00,2025-05-03T07:00:00Z,Melbourne City,Sydney FC,3:0,5:1,5,1,6,H,5,"5,26,34,58,66,95"
+australia,A-League,Australia,2024-2025,2025-05-03,09:35,2025-05-03T09:35:00Z,Macarthur FC,WS Wanderers,1:1,1:3,1,3,4,A,4,"4,21,55,73"
+australia,A-League,Australia,2024-2025,2025-05-04,05:00,2025-05-04T05:00:00Z,Wellington Phoenix,Perth Glory,0:1,0:2,0,2,2,A,34,"34,92"
+australia,A-League,Australia,2024-2025,2025-05-04,07:00,2025-05-04T07:00:00Z,Melbourne Victory,Newcastle Jets,0:0,1:1,1,1,2,D,47,"47,83"
+australia,A-League,Australia,2025-2026,2025-10-17,08:00,2025-10-17T08:00:00Z,Adelaide United,Sydney FC,0:0,2:1,2,1,3,H,55,"55,65,91"
+australia,A-League,Australia,2025-2026,2025-10-17,10:05,2025-10-17T10:05:00Z,Brisbane Roar,Macarthur FC,1:0,1:0,1,0,1,H,37,37
+australia,A-League,Australia,2025-2026,2025-10-18,10:45,2025-10-18T10:45:00Z,Perth Glory,Wellington Phoenix,2:1,2:2,2,2,4,D,16,"16,26,48,69"
+australia,A-League,Australia,2025-2026,2025-10-18,06:00,2025-10-18T06:00:00Z,WS Wanderers,Melbourne City,1:1,1:1,1,1,2,D,11,"11,13"
+australia,A-League,Australia,2025-2026,2025-10-18,08:35,2025-10-18T08:35:00Z,Melbourne Victory,Auckland FC,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2025-2026,2025-10-19,04:00,2025-10-19T04:00:00Z,Central Coast Mariners,Newcastle Jets,2:1,3:2,3,2,5,H,14,"14,28,30,80,98"
+australia,A-League,Australia,2025-2026,2025-10-24,08:35,2025-10-24T08:35:00Z,Newcastle Jets,Melbourne Victory,3:1,5:2,5,2,7,H,14,"14,20,25,47,55,79,91"
+australia,A-League,Australia,2025-2026,2025-10-25,08:35,2025-10-25T08:35:00Z,Sydney FC,Central Coast Mariners,0:0,2:0,2,0,2,H,58,"58,90"
+australia,A-League,Australia,2025-2026,2025-10-25,06:00,2025-10-25T06:00:00Z,Melbourne City,Perth Glory,2:0,4:0,4,0,4,H,5,"5,36,84,91"
+australia,A-League,Australia,2025-2026,2025-10-25,04:00,2025-10-25T04:00:00Z,Auckland FC,WS Wanderers,1:0,1:0,1,0,1,H,21,21
+australia,A-League,Australia,2025-2026,2025-10-26,02:00,2025-10-26T02:00:00Z,Wellington Phoenix,Brisbane Roar,0:1,2:1,2,1,3,H,42,"42,76,96"
+australia,A-League,Australia,2025-2026,2025-10-27,08:00,2025-10-27T08:00:00Z,Macarthur FC,Adelaide United,1:1,2:1,2,1,3,H,11,"11,46,64"
+australia,A-League,Australia,2025-2026,2025-10-31,08:35,2025-10-31T08:35:00Z,Brisbane Roar,Melbourne City,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2025-2026,2025-10-31,10:45,2025-10-31T10:45:00Z,Perth Glory,Melbourne Victory,0:1,0:2,0,2,2,A,11,"11,54"
+australia,A-League,Australia,2025-2026,2025-11-01,06:00,2025-11-01T06:00:00Z,Newcastle Jets,Sydney FC,1:1,1:4,1,4,5,A,8,"8,11,51,58,74"
+australia,A-League,Australia,2025-2026,2025-11-01,08:35,2025-11-01T08:35:00Z,Macarthur FC,WS Wanderers,1:0,1:1,1,1,2,D,2,"2,82"
+australia,A-League,Australia,2025-2026,2025-11-01,04:00,2025-11-01T04:00:00Z,Auckland FC,Adelaide United,1:1,2:1,2,1,3,H,25,"25,45,79"
+australia,A-League,Australia,2025-2026,2025-11-02,06:00,2025-11-02T06:00:00Z,Central Coast Mariners,Wellington Phoenix,0:1,1:1,1,1,2,D,4,"4,52"
+australia,A-League,Australia,2025-2026,2025-11-07,08:35,2025-11-07T08:35:00Z,Adelaide United,WS Wanderers,0:0,2:0,2,0,2,H,63,"63,68"
+australia,A-League,Australia,2025-2026,2025-11-07,10:45,2025-11-07T10:45:00Z,Perth Glory,Central Coast Mariners,0:0,0:1,0,1,1,A,57,57
+australia,A-League,Australia,2025-2026,2025-11-08,06:00,2025-11-08T06:00:00Z,Wellington Phoenix,Auckland FC,1:2,1:2,1,2,3,A,1,"1,9,34"
+australia,A-League,Australia,2025-2026,2025-11-08,08:35,2025-11-08T08:35:00Z,Melbourne Victory,Melbourne City,0:1,0:2,0,2,2,A,2,"2,55"
+australia,A-League,Australia,2025-2026,2025-11-09,04:00,2025-11-09T04:00:00Z,Sydney FC,Macarthur FC,0:0,2:0,2,0,2,H,76,"76,93"
+australia,A-League,Australia,2025-2026,2025-11-09,06:00,2025-11-09T06:00:00Z,Brisbane Roar,Newcastle Jets,1:0,3:0,3,0,3,H,31,"31,79,89"
+australia,A-League,Australia,2025-2026,2025-11-21,08:35,2025-11-21T08:35:00Z,Adelaide United,Melbourne City,2:1,4:1,4,1,5,H,12,"12,15,40,79,84"
+australia,A-League,Australia,2025-2026,2025-11-22,04:00,2025-11-22T04:00:00Z,Wellington Phoenix,Macarthur FC,0:0,0:1,0,1,1,A,83,83
+australia,A-League,Australia,2025-2026,2025-11-22,06:00,2025-11-22T06:00:00Z,WS Wanderers,Central Coast Mariners,3:2,3:2,3,2,5,H,1,"1,9,11,23,39"
+australia,A-League,Australia,2025-2026,2025-11-22,08:35,2025-11-22T08:35:00Z,Sydney FC,Melbourne Victory,0:0,3:0,3,0,3,H,58,"58,70,76"
+australia,A-League,Australia,2025-2026,2025-11-23,06:00,2025-11-23T06:00:00Z,Newcastle Jets,Perth Glory,1:1,1:2,1,2,3,A,15,"15,38,79"
+australia,A-League,Australia,2025-2026,2025-11-23,02:00,2025-11-23T02:00:00Z,Auckland FC,Brisbane Roar,1:1,1:1,1,1,2,D,18,"18,47"
+australia,A-League,Australia,2025-2026,2025-11-28,08:35,2025-11-28T08:35:00Z,Brisbane Roar,Melbourne Victory,1:0,1:0,1,0,1,H,3,3
+australia,A-League,Australia,2025-2026,2025-11-29,08:35,2025-11-29T08:35:00Z,WS Wanderers,Sydney FC,0:0,1:0,1,0,1,H,51,51
+australia,A-League,Australia,2025-2026,2025-11-29,06:00,2025-11-29T06:00:00Z,Central Coast Mariners,Melbourne City,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2025-2026,2025-11-29,04:00,2025-11-29T04:00:00Z,Wellington Phoenix,Adelaide United,1:0,2:1,2,1,3,H,13,"13,52,74"
+australia,A-League,Australia,2025-2026,2025-11-30,07:00,2025-11-30T07:00:00Z,Macarthur FC,Perth Glory,0:0,0:2,0,2,2,A,66,"66,88"
+australia,A-League,Australia,2025-2026,2025-11-30,02:00,2025-11-30T02:00:00Z,Auckland FC,Newcastle Jets,1:2,1:2,1,2,3,A,3,"3,14,41"
+australia,A-League,Australia,2025-2026,2025-12-05,10:45,2025-12-05T10:45:00Z,Perth Glory,WS Wanderers,1:0,1:0,1,0,1,H,30,30
+australia,A-League,Australia,2025-2026,2025-12-05,08:35,2025-12-05T08:35:00Z,Macarthur FC,Melbourne Victory,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2025-2026,2025-12-06,06:00,2025-12-06T06:00:00Z,Newcastle Jets,Melbourne City,0:1,0:1,0,1,1,A,27,27
+australia,A-League,Australia,2025-2026,2025-12-06,08:35,2025-12-06T08:35:00Z,Central Coast Mariners,Sydney FC,1:1,1:2,1,2,3,A,10,"10,29,68"
+australia,A-League,Australia,2025-2026,2025-12-06,04:00,2025-12-06T04:00:00Z,Auckland FC,Wellington Phoenix,1:0,3:1,3,1,4,H,7,"7,55,72,80"
+australia,A-League,Australia,2025-2026,2025-12-07,08:35,2025-12-07T08:35:00Z,Adelaide United,Brisbane Roar,0:0,0:1,0,1,1,A,95,95
+australia,A-League,Australia,2025-2026,2025-12-12,08:35,2025-12-12T08:35:00Z,Central Coast Mariners,Auckland FC,1:1,1:2,1,2,3,A,20,"20,33,58"
+australia,A-League,Australia,2025-2026,2025-12-13,06:00,2025-12-13T06:00:00Z,WS Wanderers,Brisbane Roar,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2025-2026,2025-12-13,08:35,2025-12-13T08:35:00Z,Melbourne Victory,Adelaide United,1:0,2:1,2,1,3,H,24,"24,46,86"
+australia,A-League,Australia,2025-2026,2025-12-13,10:45,2025-12-13T10:45:00Z,Perth Glory,Sydney FC,0:1,0:1,0,1,1,A,5,5
+australia,A-League,Australia,2025-2026,2025-12-14,02:00,2025-12-14T02:00:00Z,Wellington Phoenix,Newcastle Jets,0:0,1:3,1,3,4,A,50,"50,54,57,69"
+australia,A-League,Australia,2025-2026,2025-12-19,09:00,2025-12-19T09:00:00Z,WS Wanderers,Auckland FC,0:0,0:2,0,2,2,A,57,"57,74"
+australia,A-League,Australia,2025-2026,2025-12-19,07:00,2025-12-19T07:00:00Z,Macarthur FC,Brisbane Roar,0:0,2:1,2,1,3,H,48,"48,66,73"
+australia,A-League,Australia,2025-2026,2025-12-20,08:35,2025-12-20T08:35:00Z,Melbourne City,Melbourne Victory,0:0,0:1,0,1,1,A,91,91
+australia,A-League,Australia,2025-2026,2025-12-20,06:00,2025-12-20T06:00:00Z,Newcastle Jets,Sydney FC,0:0,2:0,2,0,2,H,66,"66,84"
+australia,A-League,Australia,2025-2026,2025-12-20,10:45,2025-12-20T10:45:00Z,Perth Glory,Adelaide United,0:1,0:1,0,1,1,A,12,12
+australia,A-League,Australia,2025-2026,2025-12-21,02:00,2025-12-21T02:00:00Z,Wellington Phoenix,Central Coast Mariners,1:1,3:1,3,1,4,H,36,"36,49,51,52"
+australia,A-League,Australia,2025-2026,2025-12-23,08:15,2025-12-23T08:15:00Z,Melbourne City,Macarthur FC,1:1,1:1,1,1,2,D,25,"25,36"
+australia,A-League,Australia,2025-2026,2025-12-26,08:35,2025-12-26T08:35:00Z,Newcastle Jets,Macarthur FC,1:2,4:5,4,5,9,A,15,"15,42,46,48,50,68,75,83,96"
+australia,A-League,Australia,2025-2026,2025-12-27,08:35,2025-12-27T08:35:00Z,Adelaide United,WS Wanderers,1:0,3:2,3,2,5,H,31,"31,55,67,71,93"
+australia,A-League,Australia,2025-2026,2025-12-28,08:00,2025-12-28T08:00:00Z,Melbourne City,Perth Glory,0:2,1:3,1,3,4,A,10,"10,22,80,93"
+australia,A-League,Australia,2025-2026,2025-12-29,08:00,2025-12-29T08:00:00Z,Melbourne Victory,Wellington Phoenix,2:1,5:1,5,1,6,H,7,"7,29,42,47,55,90"
+australia,A-League,Australia,2025-2026,2025-12-31,08:00,2025-12-31T08:00:00Z,Central Coast Mariners,Brisbane Roar,1:1,1:2,1,2,3,A,22,"22,29,92"
+australia,A-League,Australia,2025-2026,2026-01-01,08:00,2026-01-01T08:00:00Z,WS Wanderers,Macarthur FC,0:1,0:1,0,1,1,A,41,41
+australia,A-League,Australia,2025-2026,2026-01-01,04:00,2026-01-01T04:00:00Z,Auckland FC,Newcastle Jets,1:2,1:3,1,3,4,A,7,"7,13,16,96"
+australia,A-League,Australia,2025-2026,2026-01-02,08:35,2026-01-02T08:35:00Z,Melbourne Victory,Perth Glory,1:1,3:2,3,2,5,H,12,"12,50,53,69,79"
+australia,A-League,Australia,2025-2026,2026-01-03,06:00,2026-01-03T06:00:00Z,Brisbane Roar,Wellington Phoenix,0:1,0:3,0,3,3,A,6,"6,59,91"
+australia,A-League,Australia,2025-2026,2026-01-03,08:35,2026-01-03T08:35:00Z,Melbourne City,Sydney FC,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2025-2026,2026-01-04,08:35,2026-01-04T08:35:00Z,Adelaide United,Central Coast Mariners,0:3,0:4,0,4,4,A,8,"8,20,22,55"
+australia,A-League,Australia,2025-2026,2026-01-05,08:00,2026-01-05T08:00:00Z,Macarthur FC,Auckland FC,0:1,1:1,1,1,2,D,41,"41,70"
+australia,A-League,Australia,2025-2026,2026-01-06,08:00,2026-01-06T08:00:00Z,Melbourne City,Brisbane Roar,1:0,1:0,1,0,1,H,11,11
+australia,A-League,Australia,2025-2026,2026-01-09,08:35,2026-01-09T08:35:00Z,Brisbane Roar,Auckland FC,0:1,0:2,0,2,2,A,6,"6,73"
+australia,A-League,Australia,2025-2026,2026-01-10,08:35,2026-01-10T08:35:00Z,Macarthur FC,Sydney FC,0:1,0:3,0,3,3,A,31,"31,48,62"
+australia,A-League,Australia,2025-2026,2026-01-10,06:00,2026-01-10T06:00:00Z,Melbourne Victory,WS Wanderers,0:1,0:1,0,1,1,A,29,29
+australia,A-League,Australia,2025-2026,2026-01-10,10:45,2026-01-10T10:45:00Z,Perth Glory,Central Coast Mariners,2:0,3:0,3,0,3,H,24,"24,46,54"
+australia,A-League,Australia,2025-2026,2026-01-11,02:00,2026-01-11T02:00:00Z,Wellington Phoenix,Adelaide United,0:2,2:2,2,2,4,D,14,"14,44,56,65"
+australia,A-League,Australia,2025-2026,2026-01-11,06:00,2026-01-11T06:00:00Z,Melbourne City,Newcastle Jets,0:0,0:1,0,1,1,A,67,67
+australia,A-League,Australia,2025-2026,2026-01-16,08:35,2026-01-16T08:35:00Z,Melbourne City,Auckland FC,0:1,2:1,2,1,3,H,47,"47,70,81"
+australia,A-League,Australia,2025-2026,2026-01-16,10:45,2026-01-16T10:45:00Z,Perth Glory,Brisbane Roar,1:1,1:2,1,2,3,A,19,"19,30,50"
+australia,A-League,Australia,2025-2026,2026-01-17,06:00,2026-01-17T06:00:00Z,WS Wanderers,Newcastle Jets,0:2,1:2,1,2,3,A,15,"15,38,83"
+australia,A-League,Australia,2025-2026,2026-01-17,08:35,2026-01-17T08:35:00Z,Adelaide United,Melbourne Victory,1:0,2:1,2,1,3,H,6,"6,75,97"
+australia,A-League,Australia,2025-2026,2026-01-18,06:00,2026-01-18T06:00:00Z,Sydney FC,Wellington Phoenix,0:1,0:2,0,2,2,A,29,"29,63"
+australia,A-League,Australia,2025-2026,2026-01-17,07:00,2026-01-17T07:00:00Z,Central Coast Mariners,Macarthur FC,0:0,1:1,1,1,2,D,67,"67,77"
+australia,A-League,Australia,2025-2026,2026-01-23,08:35,2026-01-23T08:35:00Z,Newcastle Jets,Wellington Phoenix,1:0,4:1,4,1,5,H,1,"1,56,70,86,89"
+australia,A-League,Australia,2025-2026,2026-01-24,04:00,2026-01-24T04:00:00Z,Auckland FC,Central Coast Mariners,1:1,2:2,2,2,4,D,15,"15,44,57,88"
+australia,A-League,Australia,2025-2026,2026-01-24,08:35,2026-01-24T08:35:00Z,Macarthur FC,Melbourne City,3:1,6:2,6,2,8,H,7,"7,9,24,35,62,70,85,93"
+australia,A-League,Australia,2025-2026,2026-01-24,06:00,2026-01-24T06:00:00Z,Brisbane Roar,Adelaide United,1:0,2:3,2,3,5,A,41,"41,56,60,70,92"
+australia,A-League,Australia,2025-2026,2026-01-25,06:00,2026-01-25T06:00:00Z,WS Wanderers,Perth Glory,0:0,1:0,1,0,1,H,92,92
+australia,A-League,Australia,2025-2026,2026-01-26,06:40,2026-01-26T06:40:00Z,Melbourne Victory,Sydney FC,0:0,4:0,4,0,4,H,53,"53,64,79,82"
+australia,A-League,Australia,2025-2026,2026-01-30,08:35,2026-01-30T08:35:00Z,Adelaide United,Macarthur FC,1:0,1:1,1,1,2,D,37,"37,57"
+australia,A-League,Australia,2025-2026,2026-01-30,06:00,2026-01-30T06:00:00Z,Wellington Phoenix,Melbourne City,1:0,2:2,2,2,4,D,23,"23,52,73,77"
+australia,A-League,Australia,2025-2026,2026-01-31,08:35,2026-01-31T08:35:00Z,Sydney FC,WS Wanderers,1:1,4:1,4,1,5,H,1,"1,10,49,55,68"
+australia,A-League,Australia,2025-2026,2026-01-31,06:00,2026-01-31T06:00:00Z,Newcastle Jets,Brisbane Roar,1:0,4:1,4,1,5,H,18,"18,52,62,64,91"
+australia,A-League,Australia,2025-2026,2026-01-31,10:45,2026-01-31T10:45:00Z,Perth Glory,Auckland FC,0:1,2:1,2,1,3,H,42,"42,75,90"
+australia,A-League,Australia,2025-2026,2026-02-01,06:00,2026-02-01T06:00:00Z,Central Coast Mariners,Melbourne Victory,1:0,1:0,1,0,1,H,35,35
+australia,A-League,Australia,2025-2026,2026-02-06,06:00,2026-02-06T06:00:00Z,Wellington Phoenix,Melbourne Victory,1:2,2:3,2,3,5,A,10,"10,39,44,77,84"
+australia,A-League,Australia,2025-2026,2026-02-06,08:35,2026-02-06T08:35:00Z,Macarthur FC,Perth Glory,0:1,2:2,2,2,4,D,36,"36,60,71,90"
+australia,A-League,Australia,2025-2026,2026-02-07,08:35,2026-02-07T08:35:00Z,WS Wanderers,Melbourne City,0:0,1:1,1,1,2,D,65,"65,77"
+australia,A-League,Australia,2025-2026,2026-02-07,06:00,2026-02-07T06:00:00Z,Brisbane Roar,Central Coast Mariners,1:1,1:2,1,2,3,A,44,"44,47,79"
+australia,A-League,Australia,2025-2026,2026-02-07,04:00,2026-02-07T04:00:00Z,Auckland FC,Sydney FC,1:0,1:0,1,0,1,H,20,20
+australia,A-League,Australia,2025-2026,2026-02-08,06:00,2026-02-08T06:00:00Z,Adelaide United,Newcastle Jets,0:1,2:3,2,3,5,A,47,"47,51,53,64,72"
+australia,A-League,Australia,2025-2026,2026-02-13,10:45,2026-02-13T10:45:00Z,Perth Glory,Newcastle Jets,0:1,1:3,1,3,4,A,15,"15,48,81,91"
+australia,A-League,Australia,2025-2026,2026-02-13,08:35,2026-02-13T08:35:00Z,WS Wanderers,Wellington Phoenix,2:0,2:2,2,2,4,D,17,"17,43,68,71"
+australia,A-League,Australia,2025-2026,2026-02-14,06:00,2026-02-14T06:00:00Z,Melbourne Victory,Brisbane Roar,1:0,1:1,1,1,2,D,13,"13,76"
+australia,A-League,Australia,2025-2026,2026-02-14,08:35,2026-02-14T08:35:00Z,Sydney FC,Adelaide United,1:1,1:2,1,2,3,A,14,"14,18,87"
+australia,A-League,Australia,2025-2026,2026-02-17,08:00,2026-02-17T08:00:00Z,Sydney FC,Auckland FC,0:0,1:1,1,1,2,D,84,"84,95"
+australia,A-League,Australia,2025-2026,2026-02-20,08:35,2026-02-20T08:35:00Z,Adelaide United,Perth Glory,2:0,4:0,4,0,4,H,12,"12,29,48,91"
+australia,A-League,Australia,2025-2026,2026-02-21,06:00,2026-02-21T06:00:00Z,Sydney FC,Brisbane Roar,0:0,1:0,1,0,1,H,54,54
+australia,A-League,Australia,2025-2026,2026-02-21,04:00,2026-02-21T04:00:00Z,Wellington Phoenix,Auckland FC,0:4,0:5,0,5,5,A,24,"24,30,41,50,74"
+australia,A-League,Australia,2025-2026,2026-02-21,08:35,2026-02-21T08:35:00Z,Melbourne City,Melbourne Victory,1:1,1:3,1,3,4,A,20,"20,32,64,89"
+australia,A-League,Australia,2025-2026,2026-02-22,06:00,2026-02-22T06:00:00Z,Central Coast Mariners,WS Wanderers,0:1,3:2,3,2,5,H,8,"8,55,69,77,89"
+australia,A-League,Australia,2025-2026,2026-02-22,07:00,2026-02-22T07:00:00Z,Newcastle Jets,Macarthur FC,0:0,1:0,1,0,1,H,54,54
+australia,A-League,Australia,2025-2026,2026-02-27,08:35,2026-02-27T08:35:00Z,Melbourne Victory,Adelaide United,1:1,1:1,1,1,2,D,26,"26,35"
+australia,A-League,Australia,2025-2026,2026-02-28,06:00,2026-02-28T06:00:00Z,Central Coast Mariners,Newcastle Jets,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2025-2026,2026-02-28,07:00,2026-02-28T07:00:00Z,Brisbane Roar,Perth Glory,1:1,1:1,1,1,2,D,16,"16,19"
+australia,A-League,Australia,2025-2026,2026-02-28,08:35,2026-02-28T08:35:00Z,Macarthur FC,WS Wanderers,0:3,0:4,0,4,4,A,6,"6,24,43,70"
+australia,A-League,Australia,2025-2026,2026-02-28,04:00,2026-02-28T04:00:00Z,Auckland FC,Melbourne City,1:0,3:0,3,0,3,H,43,"43,59,66"
+australia,A-League,Australia,2025-2026,2026-03-01,02:00,2026-03-01T02:00:00Z,Wellington Phoenix,Sydney FC,0:0,0:1,0,1,1,A,49,49
+australia,A-League,Australia,2025-2026,2026-03-04,08:00,2026-03-04T08:00:00Z,Macarthur FC,Central Coast Mariners,0:1,1:3,1,3,4,A,37,"37,65,67,84"
+australia,A-League,Australia,2025-2026,2026-03-06,08:35,2026-03-06T08:35:00Z,Adelaide United,Wellington Phoenix,0:1,1:1,1,1,2,D,35,"35,55"
+australia,A-League,Australia,2025-2026,2026-03-07,06:00,2026-03-07T06:00:00Z,Newcastle Jets,WS Wanderers,0:1,2:1,2,1,3,H,20,"20,47,77"
+australia,A-League,Australia,2025-2026,2026-03-07,08:35,2026-03-07T08:35:00Z,Sydney FC,Melbourne Victory,0:1,2:2,2,2,4,D,34,"34,69,73,75"
+australia,A-League,Australia,2025-2026,2026-03-08,02:00,2026-03-08T02:00:00Z,Auckland FC,Perth Glory,1:1,2:2,2,2,4,D,7,"7,39,57,61"
+australia,A-League,Australia,2025-2026,2026-03-13,08:00,2026-03-13T08:00:00Z,Brisbane Roar,WS Wanderers,1:2,2:2,2,2,4,D,5,"5,35,49,74"
+australia,A-League,Australia,2025-2026,2026-03-14,04:00,2026-03-14T04:00:00Z,Central Coast Mariners,Adelaide United,0:0,1:1,1,1,2,D,59,"59,88"
+australia,A-League,Australia,2025-2026,2026-03-14,06:00,2026-03-14T06:00:00Z,Newcastle Jets,Auckland FC,1:1,1:2,1,2,3,A,15,"15,28,52"
+australia,A-League,Australia,2025-2026,2026-03-14,02:00,2026-03-14T02:00:00Z,Wellington Phoenix,Perth Glory,0:0,2:0,2,0,2,H,55,"55,84"
+australia,A-League,Australia,2025-2026,2026-03-15,08:00,2026-03-15T08:00:00Z,Melbourne Victory,Macarthur FC,2:1,4:1,4,1,5,H,11,"11,25,37,63,66"
+australia,A-League,Australia,2025-2026,2026-03-17,08:00,2026-03-17T08:00:00Z,Sydney FC,Melbourne City,0:0,0:1,0,1,1,A,53,53
+australia,A-League,Australia,2025-2026,2026-03-20,08:35,2026-03-20T08:35:00Z,WS Wanderers,Adelaide United,1:2,2:4,2,4,6,A,9,"9,22,46,55,63,71"
+australia,A-League,Australia,2025-2026,2026-03-21,06:10,2026-03-21T06:10:00Z,Melbourne Victory,Central Coast Mariners,0:1,4:1,4,1,5,H,7,"7,50,54,91,94"
+australia,A-League,Australia,2025-2026,2026-03-21,02:00,2026-03-21T02:00:00Z,Auckland FC,Macarthur FC,0:2,1:2,1,2,3,A,11,"11,44,93"
+australia,A-League,Australia,2025-2026,2026-03-21,04:00,2026-03-21T04:00:00Z,Brisbane Roar,Wellington Phoenix,1:1,1:2,1,2,3,A,14,"14,36,86"
+australia,A-League,Australia,2025-2026,2026-03-22,08:00,2026-03-22T08:00:00Z,Perth Glory,Melbourne City,0:1,1:1,1,1,2,D,21,"21,91"
+australia,A-League,Australia,2025-2026,2026-03-22,04:00,2026-03-22T04:00:00Z,Sydney FC,Newcastle Jets,0:1,1:2,1,2,3,A,32,"32,67,93"
+australia,A-League,Australia,2025-2026,2026-04-02,08:35,2026-04-02T08:35:00Z,Macarthur FC,Newcastle Jets,2:2,3:2,3,2,5,H,10,"10,13,23,50,68"
+australia,A-League,Australia,2025-2026,2026-04-02,10:00,2026-04-02T10:00:00Z,Brisbane Roar,Sydney FC,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2025-2026,2026-04-03,08:35,2026-04-03T08:35:00Z,Adelaide United,Auckland FC,1:0,1:1,1,1,2,D,25,"25,48"
+australia,A-League,Australia,2025-2026,2026-04-04,08:35,2026-04-04T08:35:00Z,Melbourne City,WS Wanderers,2:0,3:0,3,0,3,H,23,"23,33,49"
+australia,A-League,Australia,2025-2026,2026-04-04,06:00,2026-04-04T06:00:00Z,Central Coast Mariners,Perth Glory,1:2,2:2,2,2,4,D,14,"14,17,37,66"
+australia,A-League,Australia,2025-2026,2026-04-05,05:00,2026-04-05T05:00:00Z,Melbourne Victory,Wellington Phoenix,0:0,0:1,0,1,1,A,89,89
+australia,A-League,Australia,2025-2026,2026-04-07,09:00,2026-04-07T09:00:00Z,Melbourne City,Central Coast Mariners,1:0,2:1,2,1,3,H,22,"22,67,94"
+australia,A-League,Australia,2025-2026,2026-04-10,09:35,2026-04-10T09:35:00Z,Central Coast Mariners,Brisbane Roar,0:1,2:2,2,2,4,D,4,"4,51,58,93"
+australia,A-League,Australia,2025-2026,2026-04-11,09:35,2026-04-11T09:35:00Z,WS Wanderers,Sydney FC,0:1,0:2,0,2,2,A,20,"20,83"
+australia,A-League,Australia,2025-2026,2026-04-11,05:00,2026-04-11T05:00:00Z,Auckland FC,Melbourne Victory,1:1,2:2,2,2,4,D,23,"23,49,53,82"
+australia,A-League,Australia,2025-2026,2026-04-11,07:00,2026-04-11T07:00:00Z,Newcastle Jets,Adelaide United,0:0,1:1,1,1,2,D,73,"73,94"
+australia,A-League,Australia,2025-2026,2026-04-12,05:00,2026-04-12T05:00:00Z,Melbourne City,Wellington Phoenix,1:0,2:0,2,0,2,H,27,"27,76"
+australia,A-League,Australia,2025-2026,2026-04-12,09:00,2026-04-12T09:00:00Z,Perth Glory,Macarthur FC,0:0,3:1,3,1,4,H,48,"48,68,76,95"
+australia,A-League,Australia,2025-2026,2026-04-17,09:35,2026-04-17T09:35:00Z,Melbourne Victory,Newcastle Jets,2:1,2:2,2,2,4,D,19,"19,31,34,89"
+australia,A-League,Australia,2025-2026,2026-04-18,05:00,2026-04-18T05:00:00Z,Wellington Phoenix,WS Wanderers,1:1,2:1,2,1,3,H,16,"16,41,56"
+australia,A-League,Australia,2025-2026,2026-04-18,07:00,2026-04-18T07:00:00Z,Brisbane Roar,Melbourne City,1:0,2:3,2,3,5,A,44,"44,61,67,80,92"
+australia,A-League,Australia,2025-2026,2026-04-18,09:35,2026-04-18T09:35:00Z,Sydney FC,Perth Glory,0:0,0:0,0,0,0,D,,
+australia,A-League,Australia,2025-2026,2026-04-19,03:00,2026-04-19T03:00:00Z,Auckland FC,Central Coast Mariners,0:1,0:1,0,1,1,A,19,19
+australia,A-League,Australia,2025-2026,2026-04-19,05:30,2026-04-19T05:30:00Z,Adelaide United,Macarthur FC,0:1,3:1,3,1,4,H,7,"7,63,75,89"
+australia,A-League,Australia,2025-2026,2026-04-24,09:35,2026-04-24T09:35:00Z,Macarthur FC,Wellington Phoenix,3:0,4:0,4,0,4,H,6,"6,22,34,80"
+australia,A-League,Australia,2025-2026,2026-04-25,09:35,2026-04-25T09:35:00Z,WS Wanderers,Melbourne Victory,0:0,0:2,0,2,2,A,71,"71,92"
+australia,A-League,Australia,2025-2026,2026-04-25,07:00,2026-04-25T07:00:00Z,Newcastle Jets,Central Coast Mariners,3:0,4:0,4,0,4,H,21,"21,25,44,86"
+australia,A-League,Australia,2025-2026,2026-04-25,11:45,2026-04-25T11:45:00Z,Perth Glory,Brisbane Roar,1:0,2:1,2,1,3,H,8,"8,65,76"
+australia,A-League,Australia,2025-2026,2026-04-26,05:00,2026-04-26T05:00:00Z,Sydney FC,Auckland FC,0:0,2:2,2,2,4,D,56,"56,67,85,90"
+australia,A-League,Australia,2025-2026,2026-04-26,07:30,2026-04-26T07:30:00Z,Melbourne City,Adelaide United,1:0,1:2,1,2,3,A,17,"17,79,98"
+australia,A-League,Australia,2025-2026,2026-05-02,09:40,2026-05-02T09:40:00Z,Melbourne Victory,Sydney FC,0:0,0:1,0,1,1,A,80,80
+australia,A-League,Australia,2025-2026,2026-05-09,09:40,2026-05-09T09:40:00Z,Sydney FC,Newcastle Jets,0:0,1:1,1,1,2,D,50,"50,58"
+australia,A-League,Australia,2025-2026,2026-05-09,06:00,2026-05-09T06:00:00Z,Auckland FC,Adelaide United,1:0,1:1,1,1,2,D,24,"24,63"
+australia,A-League,Australia,2025-2026,2026-05-15,09:35,2026-05-15T09:35:00Z,Adelaide United,Auckland FC,0:1,0:3,0,3,3,A,44,"44,58,86"
+australia,A-League,Australia,2025-2026,2026-05-23,08:10,2026-05-23T08:10:00Z,Auckland FC,Sydney FC,0:0,1:0,1,0,1,H,60,60
