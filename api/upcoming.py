@@ -12,6 +12,7 @@ from api.predict import (
     load_model, probabilities, W8_PATH, W7_PATH
 )
 from api.htft_model import predict_htft, predict_ht_goal, predict_ft_goals
+from api.australia_model import predict_australia
 
 BAKU = ZoneInfo("Asia/Baku")
 LEAGUE_MAP = {
@@ -207,17 +208,33 @@ def fetch_league(item):
 
 def analyze_fixture(match, team_index):
     if match.get("league") == "australia1":
-        match["statistics_available"] = False
-        match["statistics_note"] = (
-            "Avstraliya A-League üçün tarixi oyunlar hazırkı 5 994 oyunluq "
-            "top-5 liqa bazasında yoxdur; buna görə W8/W7 və HT/FT proqnozu "
-            "hesablanmır. Oyun cədvəldə təsdiqlənmiş fikstur kimi göstərilir."
-        )
-        match["home_history"] = None
-        match["away_history"] = None
-        match["w8"] = None
-        match["w7"] = None
-        return match
+        try:
+            result = predict_australia(match["home_team"], match["away_team"], match["date"])
+            if not result.get("available"):
+                raise RuntimeError(result.get("note") or "Avstraliya tarixi statistikası kifayət deyil.")
+            match["statistics_available"] = True
+            match["statistics_note"] = None
+            match["matched_home"] = result["matched_home"]
+            match["matched_away"] = result["matched_away"]
+            match["home_history"] = result["home_history"]
+            match["away_history"] = result["away_history"]
+            match["history_counts"] = result["history_counts"]
+            match["history_warning"] = result["history_warning"]
+            match["w8"] = result["one_x_two"]
+            match["w7"] = None
+            match["model_name"] = "Avstraliya A-League modeli"
+            match["htft"] = result["htft"]
+            match["ht_goal"] = result["ht_goal"]
+            match["ft_goals"] = result["ft_goals"]
+            return match
+        except Exception as exc:
+            match["statistics_available"] = False
+            match["statistics_note"] = "Avstraliya statistikası hesablanmadı: " + str(exc)
+            match["home_history"] = None
+            match["away_history"] = None
+            match["w8"] = None
+            match["w7"] = None
+            return match
     home_key, away_key = norm(match["home_team"]), norm(match["away_team"])
     home = team_index.get(home_key)
     away = team_index.get(away_key)
