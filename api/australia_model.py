@@ -8,7 +8,7 @@ _INDEX = None
 ALIASES = {
     "western sydney wanderers": "ws wanderers",
     "western sydney wanderers fc": "ws wanderers",
-    "macarthur": "macarthur fc",
+    "macarthur": "macarthur",
     "central coast": "central coast mariners",
     "newcastle united jets": "newcastle jets",
 }
@@ -49,7 +49,7 @@ def _history(team, before, venue=None):
     key = _norm(team)
     key = ALIASES.get(key, key)
     entries = [x for x in _INDEX.get(key, []) if x[0] < before and (venue is None or x[5] == venue)]
-    return entries[-10:]
+    return entries[-10:][::-1]
 
 def _avg(rows, i):
     return sum(x[i] for x in rows) / len(rows) if rows else None
