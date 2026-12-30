@@ -1,27 +1,22 @@
 name: Train HTFT model
-# Includes strength/form probability-blend diagnostics.
+# Production regression checks only. Research experiments are run separately on demand.
 on:
   push:
     branches: [backend-ht-model]
     paths:
+      - "api/upcoming.py"
       - "api/htft_model.py"
-      - "train/evaluate_independent_joint.py"
+      - "api/australia_model.py"
+      - "train/test_upcoming_runtime.py"
       - "train/test_htft_runtime.py"
       - "train/evaluate_runtime_htft.py"
-      - "train/experiment_htft_direct_models.py"
-      - "train/evaluate_elo_1x2.py"
-      - "train/experiment_htft_elo_form.py"
-      - "train/experiment_htft_strength_form.py"
-      - "train/tune_htft_transition.py"
-      - "train/experiment_htft_two_stage.py"
-      - "train/experiment_htft_reversal_specialists.py"
       - "W8_MAIN_5994.json"
       - "metadata_5994.json"
-      - ".github/workflows/train-htft.yml"
       - "htft_top5_leagues_dataset_CLEAN_5994.csv"
+      - ".github/workflows/train-htft.yml"
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   evaluate:
     runs-on: ubuntu-latest
@@ -33,29 +28,18 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install numpy scikit-learn catboost
-      - run: python train/test_htft_runtime.py
-      - run: python train/evaluate_runtime_htft.py
-      - run: python train/evaluate_independent_joint.py
-      - run: python train/experiment_htft_direct_models.py
-      - run: python train/evaluate_elo_1x2.py
-      - run: python train/experiment_htft_elo_form.py
-      - run: python train/experiment_htft_strength_form.py
-      - run: python train/tune_htft_transition.py
-      - run: python train/experiment_htft_two_stage.py
-      - run: python train/experiment_htft_reversal_specialists.py
-      - name: Save evaluation metrics
+      - name: Compile production API modules
+        run: python -m py_compile api/predict.py api/htft_model.py api/australia_model.py api/upcoming.py
+      - name: Test upcoming fixtures coverage and safeguards
+        run: python -m unittest train.test_upcoming_runtime
+      - name: Test HTFT runtime
+        run: python train/test_htft_runtime.py
+      - name: Evaluate HTFT runtime
+        run: python train/evaluate_runtime_htft.py
+      - name: Save runtime metrics
         uses: actions/upload-artifact@v4
         with:
-          name: htft-evaluation-metrics
+          name: htft-runtime-metrics
           if-no-files-found: error
           retention-days: 30
-          path: |
-            HTFT_RUNTIME_METRICS.json
-            HTFT_INDEPENDENT_METRICS.json
-            HTFT_DIRECT_MODELS_METRICS.json
-            ELO_1X2_METRICS.json
-            HTFT_ELO_FORM_METRICS.json
-            HTFT_STRENGTH_FORM_METRICS.json
-            HTFT_TRANSITION_TUNING_METRICS.json
-            HTFT_TWO_STAGE_METRICS.json
-            HTFT_REVERSAL_SPECIALISTS_METRICS.json
+          path: HTFT_RUNTIME_METRICS.json
