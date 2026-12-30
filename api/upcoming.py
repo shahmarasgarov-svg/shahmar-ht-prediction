@@ -15,6 +15,10 @@ from api.htft_model import predict_htft, predict_ht_goal, predict_ft_goals
 from api.australia_model import predict_australia
 
 BAKU = ZoneInfo("Asia/Baku")
+SUPPORTED_MODEL_LEAGUES = {"premier", "spain1", "italy1", "germany1", "france1"}
+_UPCOMING_RESPONSE_CACHE = None
+_UPCOMING_RESPONSE_CACHE_AT = 0.0
+_UPCOMING_CACHE_TTL_SECONDS = 120
 LEAGUE_MAP = {
     "eng.1": ("premier", "İngiltərə", "Premier League"),
     "esp.1": ("spain1", "İspaniya", "La Liga"),
@@ -235,6 +239,17 @@ def analyze_fixture(match, team_index):
             match["w8"] = None
             match["w7"] = None
             return match
+    if match.get("league") not in SUPPORTED_MODEL_LEAGUES:
+        match["statistics_available"] = False
+        match["statistics_note"] = (
+            "Bu liqa üçün təsdiqlənmiş tarixi model bazası yoxdur. "
+            "W8/W7 və HT/FT ehtimalları hesablanmır; rəqəm uydurulmur."
+        )
+        match["home_history"] = None
+        match["away_history"] = None
+        match["w8"] = None
+        match["w7"] = None
+        return match
     home_key, away_key = norm(match["home_team"]), norm(match["away_team"])
     home = team_index.get(home_key)
     away = team_index.get(away_key)
@@ -338,7 +353,16 @@ class handler(BaseHTTPRequestHandler):
         self._send(200, {"ok": True})
 
     def do_GET(self):
+        global _UPCOMING_RESPONSE_CACHE, _UPCOMING_RESPONSE_CACHE_AT
         try:
+            now_ts = datetime.now(timezone.utc).timestamp()
+            if (
+                _UPCOMING_RESPONSE_CACHE is not None
+                and now_ts - _UPCOMING_RESPONSE_CACHE_AT < _UPCOMING_CACHE_TTL_SECONDS
+            ):
+                self._send(200, _UPCOMING_RESPONSE_CACHE)
+                return
+
             now = datetime.now(BAKU)
             start = now.strftime("%Y%m%d")
             end = (now + timedelta(days=7)).strftime("%Y%m%d")
@@ -352,10 +376,18 @@ class handler(BaseHTTPRequestHandler):
                         fixtures.extend(future.result())
                     except Exception as exc:
                         errors.append(str(exc))
+
             team_index = get_team_index()
-            analyzed = [analyze_fixture(m, team_index) for m in fixtures]
+            analyzed = []
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                futures = [pool.submit(analyze_fixture, match, team_index) for match in fixtures]
+                for future in as_completed(futures):
+                    try:
+                        analyzed.append(future.result())
+                    except Exception as exc:
+                        errors.append("Fixture analysis: " + str(exc))
             analyzed.sort(key=lambda x: x["kickoff_baku"])
-            self._send(200, {
+            response = {
                 "ok": True,
                 "source": "ESPN fixtures + merged Highlightly/Football Charts historical dataset",
                 "dataset_as_of": max(m["match_date"] for m in load_matches()),
@@ -364,7 +396,10 @@ class handler(BaseHTTPRequestHandler):
                 "countries": sorted({info[1] for info in LEAGUE_MAP.values()}),
                 "matches": analyzed,
                 "source_errors": errors
-            })
+            }
+            _UPCOMING_RESPONSE_CACHE = response
+            _UPCOMING_RESPONSE_CACHE_AT = now_ts
+            self._send(200, response)
         except Exception as exc:
             self._send(500, {"ok": False, "error": str(exc)})
 
