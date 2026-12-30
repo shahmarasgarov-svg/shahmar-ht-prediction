@@ -5,6 +5,34 @@ COMBOS = tuple(f"{ht}/{ft}" for ht in RESULTS for ft in RESULTS)
 # Cached historical index keeps multi-fixture analysis from rescanning the CSV.
 _HISTORY_CACHE = None
 _GLOBAL_PRIOR_CACHE = {}
+_GOAL_HISTORY_CACHE = None
+
+
+def _goal_history_index():
+    """Build a shared, date-sorted HT/FT goal history index once per server instance."""
+    global _GOAL_HISTORY_CACHE
+    if _GOAL_HISTORY_CACHE is not None:
+        return _GOAL_HISTORY_CACHE
+    index = {}
+    for match in load_matches():
+        day = str(match.get("match_date", ""))
+        if not day:
+            continue
+        try:
+            hh, ha = float(match["ht_home"]), float(match["ht_away"])
+            fh, fa = float(match["ft_home"]), float(match["ft_away"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        home = match.get("home_team", "").strip().casefold()
+        away = match.get("away_team", "").strip().casefold()
+        if home:
+            index.setdefault(home, []).append((day, hh, ha, fh, fa, "home"))
+        if away:
+            index.setdefault(away, []).append((day, ha, hh, fa, fh, "away"))
+    for rows in index.values():
+        rows.sort(key=lambda row: row[0], reverse=True)
+    _GOAL_HISTORY_CACHE = index
+    return index
 
 def _history_index():
     global _HISTORY_CACHE
@@ -119,33 +147,18 @@ def _team_profile(team, before_date, role, venue, history_limit=20, venue_limit=
     return ht_prob, conditional, len(all_rows), len(venue_rows)
 
 
+def _goal_samples(team, venue, match_date, limit):
+    rows = _goal_history_index().get(team.strip().casefold(), ())
+    eligible = [row for row in rows if row[0] < match_date]
+    all_rows = eligible[:limit]
+    venue_rows = [row for row in eligible if row[5] == venue][:limit]
+    return all_rows, venue_rows
+
+
 def predict_ht_goal(home_team, away_team, match_date, limit=10):
-    """Estimate probability of at least one first-half goal from strictly prior team results."""
-    rows_by_team = {}
-    for match in load_matches():
-        day = str(match.get("match_date", ""))
-        if not day or day >= match_date:
-            continue
-        try:
-            hh, ha = float(match["ht_home"]), float(match["ht_away"])
-        except (KeyError, TypeError, ValueError):
-            continue
-        hn = match.get("home_team", "").strip().casefold()
-        an = match.get("away_team", "").strip().casefold()
-        if hn:
-            rows_by_team.setdefault(hn, []).append((day, hh, ha, "home"))
-        if an:
-            rows_by_team.setdefault(an, []).append((day, ha, hh, "away"))
-
-    def sample(team, venue):
-        rows = rows_by_team.get(team.strip().casefold(), [])
-        all_rows = sorted(rows, key=lambda x: x[0], reverse=True)[:limit]
-        venue_rows = [x for x in rows if x[3] == venue]
-        venue_rows = sorted(venue_rows, key=lambda x: x[0], reverse=True)[:limit]
-        return all_rows, venue_rows
-
-    home_all, home_venue = sample(home_team, "home")
-    away_all, away_venue = sample(away_team, "away")
+    """Estimate first-half goal probability using cached, strictly prior team results."""
+    home_all, home_venue = _goal_samples(home_team, "home", match_date, limit)
+    away_all, away_venue = _goal_samples(away_team, "away", match_date, limit)
     if not home_all or not away_all:
         return {"available": False, "note": "İlk hissə qol statistikası üçün kifayət qədər tarixi oyun yoxdur."}
 
@@ -183,33 +196,10 @@ def predict_ht_goal(home_team, away_team, match_date, limit=10):
     }
 
 
-
 def predict_ft_goals(home_team, away_team, match_date, limit=10):
-    """Estimate full-time goal markets from strictly prior team results using Poisson rates."""
-    rows_by_team = {}
-    for match in load_matches():
-        day = str(match.get("match_date", ""))
-        if not day or day >= match_date:
-            continue
-        try:
-            fh, fa = float(match["ft_home"]), float(match["ft_away"])
-        except (KeyError, TypeError, ValueError):
-            continue
-        hn = match.get("home_team", "").strip().casefold()
-        an = match.get("away_team", "").strip().casefold()
-        if hn:
-            rows_by_team.setdefault(hn, []).append((day, fh, fa, "home"))
-        if an:
-            rows_by_team.setdefault(an, []).append((day, fa, fh, "away"))
-
-    def sample(team, venue):
-        rows = rows_by_team.get(team.strip().casefold(), [])
-        all_rows = sorted(rows, key=lambda x: x[0], reverse=True)[:limit]
-        venue_rows = sorted((x for x in rows if x[3] == venue), key=lambda x: x[0], reverse=True)[:limit]
-        return all_rows, venue_rows
-
-    home_all, home_venue = sample(home_team, "home")
-    away_all, away_venue = sample(away_team, "away")
+    """Estimate full-time goal markets using cached, strictly prior team results."""
+    home_all, home_venue = _goal_samples(home_team, "home", match_date, limit)
+    away_all, away_venue = _goal_samples(away_team, "away", match_date, limit)
     if not home_all or not away_all:
         return {"available": False, "note": "Yekun qol bazarı üçün kifayət qədər tarixi oyun yoxdur."}
 
@@ -222,10 +212,10 @@ def predict_ft_goals(home_team, away_team, match_date, limit=10):
         venue_value = weighted_avg(venue_rows, idx) if venue_rows else None
         return overall if venue_value is None else 0.4 * overall + 0.6 * venue_value
 
-    home_attack = blended(home_all, home_venue, 1)
-    home_defence = blended(home_all, home_venue, 2)
-    away_attack = blended(away_all, away_venue, 1)
-    away_defence = blended(away_all, away_venue, 2)
+    home_attack = blended(home_all, home_venue, 3)
+    home_defence = blended(home_all, home_venue, 4)
+    away_attack = blended(away_all, away_venue, 3)
+    away_defence = blended(away_all, away_venue, 4)
     home_lambda = max(0.03, (home_attack + away_defence) / 2.0)
     away_lambda = max(0.03, (away_attack + home_defence) / 2.0)
     total_lambda = home_lambda + away_lambda
